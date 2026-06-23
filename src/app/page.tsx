@@ -1,12 +1,12 @@
-"use client";
+'use client'
 
 import {
   SectionAbout,
   SectionCertifications,
   SectionExperience,
   SectionHome,
-  SectionProjects,
-} from "@/components/home";
+  SectionProjects
+} from '@/components/home'
 
 export default function Home() {
   return (
@@ -17,5 +17,5 @@ export default function Home() {
       <SectionExperience />
       <SectionCertifications />
     </div>
-  );
+  )
 }

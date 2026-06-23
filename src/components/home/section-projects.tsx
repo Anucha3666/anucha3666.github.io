@@ -1,12 +1,49 @@
 "use client";
 
 import Image from "next/image";
+import { useState } from "react";
+import { DeviceFrameset } from "react-device-frameset";
+import "react-device-frameset/styles/marvel-devices.min.css";
 import { Card, Carousel } from "../ui/apple-cards-carousel";
 
 export const SectionProjects = () => {
   const DummyContent = () => {
+    const [device, setDevice] = useState("iPhone X");
+
     return (
-      <>
+      <div className=' w-full flex flex-col gap-2 items-center'>
+        <button
+          onClick={() =>
+            setDevice(device === "iPhone X" ? "MacBook Pro" : "iPhone X")
+          }>
+          {device}
+        </button>
+        {device === "iPhone X" ? (
+          <div className=' w-full h-[40rem] flex relative justify-center items-start overflow-hidden'>
+            <div className=' absolute scale-[70%]'>
+              <DeviceFrameset device='iPhone X'>
+                <iframe
+                  src='https://saraburi-souvenir.vercel.app/th'
+                  className=' w-full h-full'
+                  style={{ zoom: 0.8 }}
+                />
+              </DeviceFrameset>
+            </div>
+          </div>
+        ) : (
+          <div className=' w-full h-[40rem] flex relative justify-center items-start overflow-hidden'>
+            <div className=' absolute scale-[70%]'>
+              <DeviceFrameset device='MacBook Pro'>
+                <iframe
+                  src='https://saraburi-souvenir.vercel.app/th'
+                  className=' w-full h-full'
+                  style={{ zoom: 0.6 }}
+                />
+              </DeviceFrameset>
+            </div>
+          </div>
+        )}
+
         {[...new Array(3).fill(1)].map((_, index) => {
           return (
             <div
@@ -32,11 +69,17 @@ export const SectionProjects = () => {
             </div>
           );
         })}
-      </>
+      </div>
     );
   };
 
   const data = [
+    {
+      category: "Souvenirs E-Commerce",
+      title: "SS | Saraburi Souvenirs",
+      src: "/images/projects/ss/home.png",
+      content: <DummyContent />,
+    },
     {
       category: "Management System",
       title: "PTMS | Part Tag Management System",

@@ -5,6 +5,71 @@ import { TStickyScrollCertificationProps } from "./sticky-scroll-reveal-certific
 export const DATA_CERTIFICATIONS: TStickyScrollCertificationProps["content"] = [
   {
     title:
+      "Certificate of Training - สร้าง AI Chatbots สำหรับองค์กรด้วย LangChain.js & Next.js & Supabase",
+    tags: ["tech", "training_course"],
+    date_issue: "18/09/2025",
+    link: "https://www.itgenius.co.th/online-courses/ai-chatbot-for-enterprises-with-langchain-nextjs-supabase.html",
+    description: (
+      <div className='relative'>
+        <p className='indent-4 leading-relaxed'>
+          ได้ผ่านการอบรมหลักสูตร{" "}
+          {`"สร้าง AI Chatbots สำหรับองค์กรด้วย
+          LangChain.js & Next.js & Supabase"`}{" "}
+          จากบริษัท ไอที จีเนียส เอ็นจิเนียริ่ง จำกัด เมื่อวันที่ 18 กันยายน
+          2568 ซึ่งเป็นหลักสูตรที่มุ่งเน้นการพัฒนาทักษะด้านการสร้าง AI Chatbot
+          สำหรับองค์กร
+        </p>
+        <p className='indent-4 leading-relaxed mt-3'>
+          หลักสูตรนี้ครอบคลุมการใช้เทคโนโลยีที่ทันสมัย ได้แก่ LangChain.js
+          สำหรับการจัดการ AI และ Large Language Models, Next.js สำหรับการพัฒนา
+          Web Application แบบ Full-stack, และ Supabase
+          สำหรับการจัดการฐานข้อมูลแบบ Real-time ทำให้สามารถสร้าง Chatbot
+          ที่มีประสิทธิภาพสูงและตอบสนองความต้องการขององค์กรได้อย่างครบถ้วน
+        </p>
+      </div>
+    ),
+    content: (
+      <ImageCertification
+        src={
+          "https://res.cloudinary.com/dqj0esw62/image/upload/v1758244535/AI_Chatbot_LangChain_Nextjs_shaceq.png"
+        }
+      />
+    ),
+  },
+  {
+    title: "Gemini Certified Educator - Google AI in Education",
+    tags: ["tech"],
+    date_issue: "16/09/2025",
+    // date_expire: "15/09/2028",
+    link: "https://educertifications.google/?fbclid=IwdGRjcAM0wfJleHRuA2FlbQIxMQABHniFM2TK6c5ZqqBVUA0pUkbRioZj_o-PuVFy9LBkD49ZJKoNNeNb_WNvXj4y_aem_EEAmo4EUzvAgtoSSWZTSMA",
+    description: (
+      <div className='relative'>
+        <p className='indent-4 leading-relaxed'>
+          ได้รับการรับรองเป็น Gemini Certified Educator จาก Google for Education
+          เมื่อวันที่ 16 กันยายน 2025 โดยแสดงถึงความรู้ ทักษะ
+          และความสามารถพื้นฐาน ในการนำ Google AI มาใช้ในการศึกษา
+          ใบรับรองนี้มีอายุ 3 ปี จนถึงวันที่ 15 กันยายน 2028
+        </p>
+        <p className='indent-4 leading-relaxed mt-3'>
+          การได้รับประกาศนียบัตรนี้แสดงถึงความเชี่ยวชาญในการใช้ Gemini AI ของ
+          Google เพื่อพัฒนาประสบการณ์การเรียนรู้
+          สร้างเนื้อหาการศึกษาที่มีประสิทธิภาพ และประยุกต์ใช้เทคโนโลยี AI
+          เพื่อส่งเสริมการเรียนการสอนในยุคดิจิทัล
+          รวมถึงความสามารถในการออกแบบกิจกรรมการเรียนรู้ที่ผสมผสาน AI
+          อย่างเหมาะสม
+        </p>
+      </div>
+    ),
+    content: (
+      <ImageCertification
+        src={
+          "https://res.cloudinary.com/dqj0esw62/image/upload/v1758244391/gemini_z376ir.png"
+        }
+      />
+    ),
+  },
+  {
+    title:
       "ใบประกาศนียบัตรมาตรฐานฝีมือแรงงานแห่งชาติ สาขาช่างเดินสายไฟฟ้าในอาคาร",
     tags: ["licenses"],
     date_issue: "07/04/2021",
