@@ -1,22 +1,21 @@
-"use client";
+'use client'
 
-import { DATA_WORK_EXPERIENCE } from "@/constants";
-import { useState } from "react";
-import { DATA_EDUCATION_EXPERIENCE } from "../experiences";
-import { Cover } from "../ui/cover";
-import { Timeline } from "../ui/timeline";
-import { Vortex } from "../ui/vortex";
+import { useState } from 'react'
+import { DATA_EDUCATION_EXPERIENCE, DATA_WORK_EXPERIENCE } from '../experiences'
+import { Cover } from '../ui/cover'
+import { Timeline } from '../ui/timeline'
+import { Vortex } from '../ui/vortex'
 
 export const SectionExperience = () => {
-  const [experience, setExperience] = useState("Work");
+  const [experience, setExperience] = useState('Work')
 
-  const isWorkExperience = experience === "Work";
+  const isWorkExperience = experience === 'Work'
 
   return (
     <section
       id='experience'
       className='flex flex-col w-full gap-10 overflow-hidden justify-center items-center px-4 md:px-6 pt-[5rem]'
-      style={{ height: "calc(100dvh)" }}>
+      style={{ height: 'calc(100dvh)' }}>
       <Vortex
         backgroundColor='#FFFFFF00'
         className='flex items-center flex-col justify-center w-full h-full pb-8'>
@@ -43,17 +42,17 @@ export const SectionExperience = () => {
 
             <div
               onClick={() =>
-                setExperience(isWorkExperience ? "Education" : "Work")
+                setExperience(isWorkExperience ? 'Education' : 'Work')
               }>
               {isWorkExperience ? (
                 <Cover
-                  key={"work"}
+                  key={'work'}
                   className=' text-4xl font-bold cursor-pointer select-none'>
                   Work
                 </Cover>
               ) : (
                 <Cover
-                  key={"education"}
+                  key={'education'}
                   className=' text-4xl font-bold cursor-pointer select-none'>
                   Education
                 </Cover>
@@ -63,8 +62,8 @@ export const SectionExperience = () => {
           </div>
           <p className=' w-full text-center'>
             {isWorkExperience
-              ? "My professional journey in the tech industry, showcasing my roles and responsibilities."
-              : "My academic background, highlighting my studies, achievements, and areas of focus throughout my educational journey."}
+              ? 'My professional journey in the tech industry, showcasing my roles and responsibilities.'
+              : 'My academic background, highlighting my studies, achievements, and areas of focus throughout my educational journey.'}
           </p>
         </div>
 
@@ -75,5 +74,5 @@ export const SectionExperience = () => {
         />
       </Vortex>
     </section>
-  );
-};
+  )
+}
