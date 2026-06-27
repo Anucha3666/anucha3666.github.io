@@ -1,40 +1,40 @@
-"use client";
-import { motion } from "framer-motion";
-import React, { useEffect, useRef, useState } from "react";
+'use client'
+import { motion } from 'framer-motion'
+import React, { useEffect, useRef, useState } from 'react'
 
 interface TimelineEntry {
-  title: string | React.ReactNode;
-  content: React.ReactNode;
+  title: string | React.ReactNode
+  content: React.ReactNode
 }
 
 export const Timeline = ({ data }: { data: TimelineEntry[] }) => {
-  const containerRef = useRef<HTMLDivElement>(null);
-  const contentRef = useRef<HTMLDivElement>(null);
-  const [height, setHeight] = useState(0);
-  const [heightContainer, setHeightContainer] = useState(0);
-  const [scrollTop, setScrollTop] = useState(0);
+  const containerRef = useRef<HTMLDivElement>(null)
+  const contentRef = useRef<HTMLDivElement>(null)
+  const [height, setHeight] = useState(0)
+  const [heightContainer, setHeightContainer] = useState(0)
+  const [scrollTop, setScrollTop] = useState(0)
 
   useEffect(() => {
-    const container = containerRef.current;
-    const content = contentRef.current;
-    if (!content || !container) return;
-    if (heightContainer === 0) setHeightContainer(container?.scrollHeight);
-    if (height === 0) setHeight(content?.scrollHeight);
+    const container = containerRef.current
+    const content = contentRef.current
+    if (!content || !container) return
+    if (heightContainer === 0) setHeightContainer(container?.scrollHeight)
+    if (height === 0) setHeight(content?.scrollHeight)
     const handleScroll = () => {
-      setScrollTop(content.scrollTop);
-    };
+      setScrollTop(content.scrollTop)
+    }
 
-    content.addEventListener("scroll", handleScroll);
-    return () => content.removeEventListener("scroll", handleScroll);
-  }, [height, heightContainer]);
+    content.addEventListener('scroll', handleScroll)
+    return () => content.removeEventListener('scroll', handleScroll)
+  }, [height, heightContainer])
 
   return (
     <div
       ref={containerRef}
-      className='w-full h-full overflow-hidden bg-[#FFFFFF05] backdrop-blur-md rounded-2xl shadow-xl border-[1px] border-[#00000005]'>
+      className='max-w-7xl h-full overflow-hidden bg-[#FFFFFF05] backdrop-blur-md rounded-2xl shadow-xl border-[1px] border-[#00000005]'>
       <div
         ref={contentRef}
-        className='w-full h-full justify-center items-center overflow-auto pt-4 px-4 pb-8 font-sans md:px-10 '>
+        className='w-full h-full justify-center items-center overflow-auto font-sans'>
         <div className='w-full h-max font-sans md:px-10'>
           <div className='relative max-w-7xl mx-auto pb-20 pt-6'>
             {data?.map((item, index) => (
@@ -60,7 +60,7 @@ export const Timeline = ({ data }: { data: TimelineEntry[] }) => {
               <motion.div
                 style={{
                   height:
-                    scrollTop + heightContainer * (scrollTop === 0 ? 0.3 : 0.5),
+                    scrollTop + heightContainer * (scrollTop === 0 ? 0.3 : 0.5)
                 }}
                 className='absolute inset-x-0 top-0 w-[2px] bg-gradient-to-t from-purple-500 via-blue-500 to-transparent from-[0%] via-[40%] rounded-full'
               />
@@ -69,5 +69,5 @@ export const Timeline = ({ data }: { data: TimelineEntry[] }) => {
         </div>
       </div>
     </div>
-  );
-};
+  )
+}

@@ -1,5 +1,5 @@
-@import "tailwindcss";
-@import "tw-animate-css";
+@import 'tailwindcss';
+@import 'tw-animate-css';
 
 @custom-variant dark (&:is(.dark *));
 
@@ -131,4 +131,30 @@ html {
 
 .no-visible-scrollbar::-webkit-scrollbar {
   display: none;
+}
+
+@font-face {
+  font-family: 'upclb';
+  src: url('https://static.wfonts.com/data/2016/03/29/lilyupc/upclb.ttf')
+    format('truetype');
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'upclb';
+  src: url('https://static.wfonts.com/data/2016/03/29/lilyupc/upclb.ttf')
+    format('truetype');
+  font-display: swap;
+}
+
+.snc-logo {
+  font-family:
+    'upclb',
+    system-ui,
+    -apple-system,
+    BlinkMacSystemFont,
+    'Segoe UI',
+    sans-serif;
+  color: #ff0000;
+  font-style: italic;
 }

@@ -1,32 +1,49 @@
-import Image from "next/image";
-import { FC } from "react";
+import { cn } from '@/lib/utils'
+import Image from 'next/image'
+import { FC } from 'react'
 
 export type TExperienceHeaderProps = {
-  logoUrl?: string;
-  label?: string;
-  placeName?: string;
-  location?: string;
-};
+  text?: string
+  logoUrl?: string
+  label?: string
+  placeName?: string
+  location?: string
+  isCompany?: boolean
+}
 
 export const ExperienceHeader: FC<TExperienceHeaderProps> = ({
+  text,
   logoUrl,
   label,
   placeName,
   location,
+  isCompany
 }) => {
   return (
     <div className=' w-full h-min flex justify-between'>
-      <div className=' flex gap-2 items-center'>
+      <div className=' flex gap-4 items-center'>
         {logoUrl && (
-          <div className='w-[3.4rem] h-[3.4rem] flex justify-center items-center overflow-hidden '>
+          <div
+            className={cn(
+              `h-[3.4rem] flex justify-center items-center overflow-hidden`,
+              isCompany ? 'w-[5rem]' : 'w-[3.4rem]'
+            )}>
             <Image
               src={logoUrl}
               alt='icon-snc'
               width={64}
               height={64}
-              className='w-min h-full object-cover rounded-full'
+              className={
+                isCompany
+                  ? 'w-full h-min object-cover'
+                  : 'w-min h-full object-cover rounded-full'
+              }
             />
           </div>
+        )}
+
+        {text && (
+          <p className=' snc-logo text-4xl w-[5rem] text-center'>{text}</p>
         )}
         <div>
           {label && (
@@ -41,5 +58,5 @@ export const ExperienceHeader: FC<TExperienceHeaderProps> = ({
         <p className='text-xl font-bold text-neutral-800'>{location}</p>
       )}
     </div>
-  );
-};
+  )
+}
