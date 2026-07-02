@@ -75,13 +75,19 @@ export const SectionProjects = () => {
 
   const data = [
     {
-      category: 'Souvenirs E-Commerce',
+      category: 'Freemium Resource Platform',
+      title: 'Warelit',
+      src: '/images/projects/warelit/home.jpg',
+      content: <DummyContent />
+    },
+    {
+      category: 'AI Personality Assessment',
       title: 'iEnnea AI',
       src: '/images/projects/iennea-ai/home.jpg',
       content: <DummyContent />
     },
     {
-      category: 'Souvenirs E-Commerce',
+      category: 'E-Commerce Platform',
       title: 'SS | Saraburi Souvenirs',
       src: '/images/projects/ss/home.jpg',
       content: <DummyContent />
@@ -92,9 +98,8 @@ export const SectionProjects = () => {
       src: '/images/projects/ptms/login.png',
       content: <DummyContent />
     },
-
     {
-      category: 'Management System',
+      category: 'Logistics Management System',
       title: 'SDE | Speed Drone Express',
       src: '/images/projects/sde/login.png',
       content: <DummyContent />
@@ -118,13 +123,13 @@ export const SectionProjects = () => {
       content: <DummyContent />
     },
     {
-      category: 'Management System',
+      category: 'Web Application',
       title: 'WPD | Pokedex',
       src: '/images/projects/pokedex/home.png',
       content: <DummyContent />
     },
     {
-      category: 'Management System',
+      category: 'Food Ordering Platform',
       title: 'OFO | Online Food Ordering System',
       src: '/images/projects/ofo/home.png',
       content: <DummyContent />
