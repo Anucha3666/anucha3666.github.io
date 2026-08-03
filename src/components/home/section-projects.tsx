@@ -1,160 +1,377 @@
 'use client'
 
+import { cn } from '@/lib/utils'
+import {
+  ArrowUpRight,
+  Expand,
+  Laptop,
+  MonitorSmartphone,
+  Smartphone,
+  Sparkles
+} from 'lucide-react'
 import Image from 'next/image'
-import { useState } from 'react'
+import { useState, type ReactNode } from 'react'
 import { DeviceFrameset } from 'react-device-frameset'
 import 'react-device-frameset/styles/marvel-devices.min.css'
 import { Card, Carousel } from '../ui/apple-cards-carousel'
 
-export const SectionProjects = () => {
-  const DummyContent = () => {
-    const [device, setDevice] = useState('iPhone X')
+type DeviceMode = 'mobile' | 'desktop'
 
+type Project = {
+  category: string
+  title: string
+  src: string
+  description?: string
+  demoUrl?: string
+}
+
+type ProjectCard = Project & {
+  content: ReactNode
+}
+
+const projects: Project[] = [
+  {
+    category: 'Freemium Resource Platform',
+    title: 'Warelit',
+    src: '/images/projects/warelit/home.jpg',
+    description:
+      'A modern web application designed to provide a simple and efficient user experience.'
+  },
+  {
+    category: 'AI Personality Assessment',
+    title: 'iEnnea AI',
+    src: '/images/projects/iennea-ai/home.jpg',
+    description:
+      'An AI-powered personality assessment experience presented through a clean and accessible interface.'
+  },
+  {
+    category: 'E-Commerce Platform',
+    title: 'SS | Saraburi Souvenirs',
+    src: '/images/projects/ss/home.jpg',
+    description:
+      'An e-commerce experience for discovering and purchasing souvenirs from Saraburi.',
+    demoUrl: 'https://saraburi-souvenir.vercel.app/th'
+  },
+  {
+    category: 'Management System',
+    title: 'PTMS | Part Tag Management System',
+    src: '/images/projects/ptms/login.png',
+    description:
+      'A management system focused on organizing and tracking part-tag information.'
+  },
+  {
+    category: 'Logistics Management System',
+    title: 'SDE | Speed Drone Express',
+    src: '/images/projects/sde/login.png',
+    description:
+      'A logistics management interface designed to support delivery and operational workflows.'
+  },
+  {
+    category: 'Game',
+    title: 'CGG | Color Guessing Game',
+    src: '/images/projects/ccg/home.png',
+    description:
+      'An interactive color guessing game with a playful and responsive interface.'
+  },
+  {
+    category: 'Developer Tools',
+    title: 'KC | Key Codes',
+    src: '/images/projects/kc/home.jpg',
+    description:
+      'A lightweight developer utility for viewing keyboard keys and their corresponding key codes.'
+  },
+  {
+    category: 'Game',
+    title: 'TTT | Tic Tac Toe',
+    src: '/images/projects/ttt/home.png',
+    description:
+      'A modern browser-based version of the classic Tic Tac Toe game.'
+  },
+  {
+    category: 'Web Application',
+    title: 'WPD | Pokedex',
+    src: '/images/projects/pokedex/home.png',
+    description:
+      'A web-based Pokédex for browsing and exploring Pokémon information.'
+  },
+  {
+    category: 'Food Ordering Platform',
+    title: 'OFO | Online Food Ordering System',
+    src: '/images/projects/ofo/home.png',
+    description:
+      'An online food ordering interface designed around a simple customer journey.'
+  }
+]
+
+const DevicePreview = ({
+  project,
+  mode
+}: {
+  project: Project
+  mode: DeviceMode
+}) => {
+  const content = project.demoUrl ? (
+    <iframe
+      key={`${project.title}-${mode}`}
+      src={project.demoUrl}
+      title={`${project.title} live preview`}
+      loading='lazy'
+      className='h-full w-full border-0 bg-white'
+      style={{
+        zoom: mode === 'mobile' ? 0.82 : 0.7
+      }}
+    />
+  ) : (
+    <div className='relative h-full w-full overflow-hidden bg-zinc-100'>
+      <Image
+        src={project.src}
+        alt={`${project.title} preview`}
+        fill
+        sizes={mode === 'mobile' ? '375px' : '1000px'}
+        className='object-cover object-top'
+      />
+    </div>
+  )
+
+  if (mode === 'mobile') {
     return (
-      <div className=' w-full flex flex-col gap-2 items-center'>
-        <button
-          onClick={() =>
-            setDevice(device === 'iPhone X' ? 'MacBook Pro' : 'iPhone X')
-          }>
-          {device}
-        </button>
-        {device === 'iPhone X' ? (
-          <div className=' w-full h-[40rem] flex relative justify-center items-start overflow-hidden'>
-            <div className=' absolute scale-[70%]'>
-              <DeviceFrameset device='iPhone X'>
-                <iframe
-                  src='https://saraburi-souvenir.vercel.app/th'
-                  className=' w-full h-full'
-                  style={{ zoom: 0.8 }}
-                />
-              </DeviceFrameset>
-            </div>
-          </div>
-        ) : (
-          <div className=' w-full h-[40rem] flex relative justify-center items-start overflow-hidden'>
-            <div className=' absolute scale-[70%]'>
-              <DeviceFrameset device='MacBook Pro'>
-                <iframe
-                  src='https://saraburi-souvenir.vercel.app/th'
-                  className=' w-full h-full'
-                  style={{ zoom: 0.6 }}
-                />
-              </DeviceFrameset>
-            </div>
-          </div>
-        )}
-
-        {[...new Array(3).fill(1)].map((_, index) => {
-          return (
-            <div
-              key={'dummy-content' + index}
-              className='bg-[#F5F5F7] dark:bg-neutral-800 p-8 md:p-14 rounded-3xl mb-4'>
-              <p className='text-neutral-600 dark:text-neutral-400 text-base md:text-2xl font-sans max-w-3xl mx-auto'>
-                <span className='font-bold text-neutral-700 dark:text-neutral-200'>
-                  The first rule of Apple club is that you boast about Apple
-                  club.
-                </span>{' '}
-                Keep a journal, quickly jot down a grocery list, and take
-                amazing class notes. Want to convert those notes to text? No
-                problem. Langotiya jeetu ka mara hua yaar is ready to capture
-                every thought.
-              </p>
-              <Image
-                src='https://assets.aceternity.com/macbook.png'
-                alt='Macbook mockup from Aceternity UI'
-                width={64}
-                height={64}
-                className='md:w-1/2 md:h-1/2 h-full w-full mx-auto object-contain'
-              />
-            </div>
-          )
-        })}
+      <div className='relative flex h-[39rem] w-full items-start justify-center overflow-hidden sm:h-[43rem]'>
+        <div
+          className={cn(
+            'absolute top-2 origin-top',
+            'scale-[0.67] sm:scale-[0.76] md:scale-[0.8]'
+          )}>
+          <DeviceFrameset device='iPhone X'>{content}</DeviceFrameset>
+        </div>
       </div>
     )
   }
 
-  const data = [
-    {
-      category: 'Freemium Resource Platform',
-      title: 'Warelit',
-      src: '/images/projects/warelit/home.jpg',
-      content: <DummyContent />
-    },
-    {
-      category: 'AI Personality Assessment',
-      title: 'iEnnea AI',
-      src: '/images/projects/iennea-ai/home.jpg',
-      content: <DummyContent />
-    },
-    {
-      category: 'E-Commerce Platform',
-      title: 'SS | Saraburi Souvenirs',
-      src: '/images/projects/ss/home.jpg',
-      content: <DummyContent />
-    },
-    {
-      category: 'Management System',
-      title: 'PTMS | Part Tag Management System',
-      src: '/images/projects/ptms/login.png',
-      content: <DummyContent />
-    },
-    {
-      category: 'Logistics Management System',
-      title: 'SDE | Speed Drone Express',
-      src: '/images/projects/sde/login.png',
-      content: <DummyContent />
-    },
-    {
-      category: 'Game',
-      title: 'CGG | Color Guessing Game',
-      src: '/images/projects/ccg/home.png',
-      content: <DummyContent />
-    },
-    {
-      category: 'Developer Tools',
-      title: 'KC | Key Codes',
-      src: '/images/projects/kc/home.jpg',
-      content: <DummyContent />
-    },
-    {
-      category: 'Game',
-      title: 'TTT | Tic Tac Toe',
-      src: '/images/projects/ttt/home.png',
-      content: <DummyContent />
-    },
-    {
-      category: 'Web Application',
-      title: 'WPD | Pokedex',
-      src: '/images/projects/pokedex/home.png',
-      content: <DummyContent />
-    },
-    {
-      category: 'Food Ordering Platform',
-      title: 'OFO | Online Food Ordering System',
-      src: '/images/projects/ofo/home.png',
-      content: <DummyContent />
-    }
-  ]
+  return (
+    <div className='relative flex h-[25rem] w-full items-start justify-center overflow-hidden sm:h-[32rem] lg:h-[38rem]'>
+      <div
+        className={cn(
+          'absolute top-6 origin-top',
+          'scale-[0.3] sm:scale-[0.4] md:scale-[0.52] lg:scale-[0.61]'
+        )}>
+        <DeviceFrameset device='MacBook Pro'>{content}</DeviceFrameset>
+      </div>
+    </div>
+  )
+}
 
-  const cards = data.map((card, index) => (
-    <Card key={card.src} card={card} index={index} />
+const ProjectContent = ({ project }: { project: Project }) => {
+  const [deviceMode, setDeviceMode] = useState<DeviceMode>('desktop')
+
+  return (
+    <div className='w-full'>
+      {/* Project header */}
+      <div className='mb-8 flex flex-col gap-5 border-b border-zinc-200/80 pb-8 dark:border-white/10 md:flex-row md:items-end md:justify-between'>
+        <div>
+          <div className='mb-3 inline-flex items-center gap-2 rounded-full border border-violet-200 bg-violet-50 px-3 py-1.5 text-xs font-bold uppercase tracking-wider text-violet-600 dark:border-violet-400/20 dark:bg-violet-400/10 dark:text-violet-300'>
+            <Sparkles className='h-3.5 w-3.5' />
+            {project.category}
+          </div>
+
+          <h3 className='text-3xl font-black tracking-tight text-zinc-950 dark:text-white md:text-5xl'>
+            {project.title}
+          </h3>
+
+          {project.description && (
+            <p className='mt-4 max-w-2xl text-base leading-7 text-zinc-600 dark:text-zinc-400 md:text-lg'>
+              {project.description}
+            </p>
+          )}
+        </div>
+
+        {project.demoUrl && (
+          <a
+            href={project.demoUrl}
+            target='_blank'
+            rel='noreferrer'
+            className={cn(
+              'group inline-flex shrink-0 items-center justify-center gap-2',
+              'rounded-full bg-zinc-950 px-5 py-3',
+              'text-sm font-bold text-white',
+              'transition-all duration-300',
+              'hover:-translate-y-1 hover:shadow-xl',
+              'dark:bg-white dark:text-zinc-950'
+            )}>
+            View live project
+            <ArrowUpRight className='h-4 w-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5' />
+          </a>
+        )}
+      </div>
+
+      {/* Preview card */}
+      <div
+        className={cn(
+          'relative overflow-hidden rounded-[2rem]',
+          'border border-zinc-200/80 bg-zinc-100/80',
+          'shadow-[0_30px_100px_-45px_rgba(0,0,0,0.5)]',
+          'dark:border-white/10 dark:bg-[#0d1018]'
+        )}>
+        {/* Preview background */}
+        <div className='pointer-events-none absolute inset-0'>
+          <div className='absolute -left-32 -top-32 h-80 w-80 rounded-full bg-cyan-400/20 blur-3xl' />
+
+          <div className='absolute -right-32 bottom-0 h-96 w-96 rounded-full bg-violet-500/20 blur-3xl' />
+
+          <div
+            className='absolute inset-0 opacity-[0.04] dark:opacity-[0.08]'
+            style={{
+              backgroundImage:
+                'radial-gradient(currentColor 1px, transparent 1px)',
+              backgroundSize: '24px 24px'
+            }}
+          />
+        </div>
+
+        {/* Toolbar */}
+        <div className='relative z-20 flex flex-col gap-4 border-b border-zinc-200/70 bg-white/60 p-4 backdrop-blur-xl dark:border-white/10 dark:bg-black/20 sm:flex-row sm:items-center sm:justify-between'>
+          <div className='flex items-center gap-3'>
+            <div className='flex gap-1.5'>
+              <span className='h-3 w-3 rounded-full bg-red-400' />
+              <span className='h-3 w-3 rounded-full bg-amber-400' />
+              <span className='h-3 w-3 rounded-full bg-emerald-400' />
+            </div>
+
+            <div className='hidden h-7 w-px bg-zinc-200 dark:bg-white/10 sm:block' />
+
+            <div className='flex items-center gap-2 text-sm font-semibold text-zinc-600 dark:text-zinc-300'>
+              <MonitorSmartphone className='h-4 w-4' />
+              Responsive preview
+            </div>
+          </div>
+
+          {/* Device switch */}
+          <div className='grid grid-cols-2 rounded-xl border border-zinc-200 bg-zinc-100 p-1 dark:border-white/10 dark:bg-white/5'>
+            <button
+              type='button'
+              onClick={() => setDeviceMode('mobile')}
+              className={cn(
+                'flex items-center justify-center gap-2 rounded-lg px-4 py-2',
+                'text-sm font-semibold transition-all duration-200',
+                deviceMode === 'mobile'
+                  ? 'bg-white text-zinc-950 shadow-sm dark:bg-white dark:text-zinc-950'
+                  : 'text-zinc-500 hover:text-zinc-950 dark:text-zinc-400 dark:hover:text-white'
+              )}>
+              <Smartphone className='h-4 w-4' />
+              Mobile
+            </button>
+
+            <button
+              type='button'
+              onClick={() => setDeviceMode('desktop')}
+              className={cn(
+                'flex items-center justify-center gap-2 rounded-lg px-4 py-2',
+                'text-sm font-semibold transition-all duration-200',
+                deviceMode === 'desktop'
+                  ? 'bg-white text-zinc-950 shadow-sm dark:bg-white dark:text-zinc-950'
+                  : 'text-zinc-500 hover:text-zinc-950 dark:text-zinc-400 dark:hover:text-white'
+              )}>
+              <Laptop className='h-4 w-4' />
+              Desktop
+            </button>
+          </div>
+        </div>
+
+        {/* Device */}
+        <div className='relative z-10'>
+          <DevicePreview project={project} mode={deviceMode} />
+        </div>
+
+        {/* Bottom status */}
+        <div className='relative z-20 flex flex-col gap-3 border-t border-zinc-200/70 bg-white/60 px-5 py-4 backdrop-blur-xl dark:border-white/10 dark:bg-black/20 sm:flex-row sm:items-center sm:justify-between'>
+          <div className='flex items-center gap-2 text-sm text-zinc-500 dark:text-zinc-400'>
+            <span className='relative flex h-2.5 w-2.5'>
+              <span className='absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-50' />
+              <span className='relative inline-flex h-2.5 w-2.5 rounded-full bg-emerald-500' />
+            </span>
+
+            {project.demoUrl
+              ? 'Interactive live preview'
+              : 'Project interface preview'}
+          </div>
+
+          <div className='flex items-center gap-2 text-sm font-medium text-zinc-500 dark:text-zinc-400'>
+            <Expand className='h-4 w-4' />
+
+            {deviceMode === 'mobile'
+              ? 'iPhone X viewport'
+              : 'MacBook Pro viewport'}
+          </div>
+        </div>
+      </div>
+    </div>
+  )
+}
+
+export const SectionProjects = () => {
+  const cards: ProjectCard[] = projects.map((project) => ({
+    ...project,
+    content: <ProjectContent project={project} />
+  }))
+
+  const carouselItems = cards.map((card, index) => (
+    <Card key={card.title} card={card} index={index} />
   ))
 
   return (
     <section
       id='projects'
-      className='flex flex-col w-full gap-10 justify-center items-center px-4 md:px-6 pt-[5rem]'
-      style={{ height: 'calc(100dvh)' }}>
-      <div className=' flex flex-col gap-2 justify-center items-center'>
-        <p className=' text-4xl font-bold'>My Projects</p>
-        <p className=' w-full text-center'>
-          {
-            "Here are some of the projects I've worked on. Each one represents a unique challenge and learning opportunity."
-          }
-        </p>
+      className={cn(
+        'relative isolate min-h-screen w-full overflow-hidden',
+        'bg-white px-4 py-24 text-zinc-950',
+        'dark:bg-[#07090f] dark:text-white',
+        'sm:px-6 lg:px-8 lg:py-32'
+      )}>
+      {/* Background */}
+      <div
+        aria-hidden='true'
+        className='pointer-events-none absolute inset-0 -z-10'>
+        <div className='absolute -left-48 top-32 h-[28rem] w-[28rem] rounded-full bg-cyan-400/10 blur-3xl' />
+
+        <div className='absolute -right-40 top-1/3 h-[34rem] w-[34rem] rounded-full bg-violet-500/10 blur-3xl' />
+
+        <div className='absolute bottom-0 left-1/3 h-80 w-80 rounded-full bg-pink-500/10 blur-3xl' />
+
+        <div
+          className='absolute inset-0 opacity-[0.025] dark:opacity-[0.055]'
+          style={{
+            backgroundImage:
+              'radial-gradient(currentColor 1px, transparent 1px)',
+            backgroundSize: '30px 30px'
+          }}
+        />
       </div>
-      <div className=' w-full overflow-hidden flex gap-10 h-min justify-center items-center'>
-        <Carousel items={cards} />
+
+      <div className='mx-auto w-full max-w-[100rem]'>
+        {/* Section header */}
+        <div className='mx-auto mb-10 max-w-3xl text-center lg:mb-14'>
+          <div className='mb-5 inline-flex items-center gap-2 rounded-full border border-zinc-200/80 bg-white/70 px-4 py-2 text-sm font-semibold text-zinc-700 shadow-sm backdrop-blur-xl dark:border-white/10 dark:bg-white/5 dark:text-zinc-300'>
+            <Sparkles className='h-4 w-4 text-violet-500' />
+            Selected Work
+          </div>
+
+          <h2 className='text-balance text-4xl font-black tracking-tight sm:text-5xl lg:text-6xl'>
+            My{' '}
+            <span className='bg-gradient-to-r from-cyan-500 via-violet-500 to-pink-500 bg-clip-text text-transparent'>
+              Projects
+            </span>
+          </h2>
+
+          <p className='mx-auto mt-6 max-w-2xl text-pretty text-base leading-8 text-zinc-600 dark:text-zinc-400 sm:text-lg'>
+            Here are some of the projects I&apos;ve worked on. Each project
+            represents a unique challenge, creative process and learning
+            opportunity.
+          </p>
+        </div>
+
+        {/* Carousel */}
+        <div className='relative w-full overflow-hidden'>
+          <Carousel items={carouselItems} />
+        </div>
       </div>
     </section>
   )
