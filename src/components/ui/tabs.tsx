@@ -1,104 +1,104 @@
-"use client";
+'use client'
 
-import { cn } from "@/lib/utils";
-import { Maximize2, X } from "lucide-react";
-import { AnimatePresence, motion } from "motion/react";
-import { useEffect, useState } from "react";
+import { cn } from '@/lib/utils'
+import { ChevronLeft, ChevronRight, Maximize2, X } from 'lucide-react'
+import { AnimatePresence, motion } from 'motion/react'
+import { useEffect, useState } from 'react'
 
 type Tab = {
-  title: string;
-  value: string;
-  length: number;
-  content?: string | React.ReactNode;
-};
+  title: string
+  value: string
+  length: number
+  content?: string | React.ReactNode
+}
 
 export const Tabs = ({
   tabs: propTabs,
   containerClassName,
   activeTabClassName,
   tabClassName,
-  contentClassName,
+  contentClassName
 }: {
-  tabs: Tab[];
-  containerClassName?: string;
-  activeTabClassName?: string;
-  tabClassName?: string;
-  contentClassName?: string;
+  tabs: Tab[]
+  containerClassName?: string
+  activeTabClassName?: string
+  tabClassName?: string
+  contentClassName?: string
 }) => {
-  const [active, setActive] = useState<Tab>(propTabs[0]);
-  const [tabs, setTabs] = useState<Tab[]>(propTabs);
-  const [isPopupOpen, setIsPopupOpen] = useState(false);
-  const [popupContent, setPopupContent] = useState<Tab | null>(null);
+  const [active, setActive] = useState<Tab>(propTabs[0])
+  const [tabs, setTabs] = useState<Tab[]>(propTabs)
+  const [isPopupOpen, setIsPopupOpen] = useState(false)
+  const [popupContent, setPopupContent] = useState<Tab | null>(null)
 
   const moveSelectedTabToTop = (idx: number) => {
-    const newTabs = [...propTabs];
-    const selectedTab = newTabs.splice(idx, 1);
-    newTabs.unshift(selectedTab[0]);
-    setTabs(newTabs);
-    setActive(newTabs[0]);
-  };
+    const newTabs = [...propTabs]
+    const selectedTab = newTabs.splice(idx, 1)
+    newTabs.unshift(selectedTab[0])
+    setTabs(newTabs)
+    setActive(newTabs[0])
+  }
 
-  const [hovering, setHovering] = useState(false);
+  const [hovering, setHovering] = useState(false)
 
   const handleMaximize = (tab: Tab) => {
-    setPopupContent(tab);
-    setIsPopupOpen(true);
-  };
+    setPopupContent(tab)
+    setIsPopupOpen(true)
+  }
 
   const closePopup = () => {
-    setIsPopupOpen(false);
-    setPopupContent(null);
-  };
+    setIsPopupOpen(false)
+    setPopupContent(null)
+  }
 
   // Close popup with Escape key
   useEffect(() => {
     const handleEscape = (e: KeyboardEvent) => {
-      if (e.key === "Escape" && isPopupOpen) {
-        closePopup();
+      if (e.key === 'Escape' && isPopupOpen) {
+        closePopup()
       }
-    };
+    }
 
     if (isPopupOpen) {
-      document.addEventListener("keydown", handleEscape);
-      return () => document.removeEventListener("keydown", handleEscape);
+      document.addEventListener('keydown', handleEscape)
+      return () => document.removeEventListener('keydown', handleEscape)
     }
-  }, [isPopupOpen]);
+  }, [isPopupOpen])
 
   return (
     <>
       <div
         className={cn(
-          "flex flex-row items-center justify-start [perspective:1000px] relative overflow-auto sm:overflow-visible no-visible-scrollbar max-w-full w-full",
+          'flex flex-row items-center justify-start [perspective:1000px] relative overflow-auto sm:overflow-visible no-visible-scrollbar max-w-full w-full',
           containerClassName
         )}>
         {propTabs.map((tab, idx) => (
           <button
             key={tab.title}
             onClick={() => {
-              moveSelectedTabToTop(idx);
+              moveSelectedTabToTop(idx)
             }}
             onMouseEnter={() => setHovering(true)}
             onMouseLeave={() => setHovering(false)}
             className={cn(
-              "relative px-4 py-2 rounded-full hover:bg-[#FFFFFFA0]",
+              'relative px-4 py-2 rounded-full hover:bg-[#FFFFFFA0]',
               tabClassName
             )}
             style={{
-              transformStyle: "preserve-3d",
+              transformStyle: 'preserve-3d'
             }}>
             {active.value === tab.value && (
               <motion.div
                 layoutId='clickedbutton'
-                transition={{ type: "spring", bounce: 0.3, duration: 0.6 }}
+                transition={{ type: 'spring', bounce: 0.3, duration: 0.6 }}
                 className={cn(
-                  "absolute inset-0 bg-gray-200 dark:bg-zinc-800 rounded-full",
+                  'absolute inset-0 bg-gray-200 dark:bg-zinc-800 rounded-full',
                   activeTabClassName
                 )}
               />
             )}
 
             <span className='relative block text-black dark:text-white cursor-pointer'>
-              {tab?.title ?? ""}
+              {tab?.title ?? ''}
             </span>
 
             {tab?.length > 0 && (
@@ -115,7 +115,7 @@ export const Tabs = ({
         active={active}
         key={active.value}
         hovering={hovering}
-        className={cn("mt-8", contentClassName)}
+        className={cn('mt-8', contentClassName)}
         onMaximize={handleMaximize}
       />
 
@@ -129,18 +129,18 @@ export const Tabs = ({
             className='popup-overlay'
             onClick={closePopup}
             style={{
-              position: "fixed",
-              top: "0",
-              left: "0",
-              right: "0",
-              bottom: "0",
-              width: "100vw",
-              height: "100vh",
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
-              zIndex: "50",
-              boxSizing: "border-box",
+              position: 'fixed',
+              top: '0',
+              left: '0',
+              right: '0',
+              bottom: '0',
+              width: '100vw',
+              height: '100vh',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              zIndex: '50',
+              boxSizing: 'border-box'
             }}>
             <motion.div
               initial={{ scale: 0.8, opacity: 0 }}
@@ -149,34 +149,51 @@ export const Tabs = ({
               transition={{ duration: 0.3 }}
               onClick={(e) => e.stopPropagation()}
               style={{
-                backgroundColor: "white",
-                borderRadius: "0px",
-                width: "100vw",
-                height: "100vh",
-                maxWidth: "none",
-                maxHeight: "none",
-                display: "flex",
-                flexDirection: "column",
-                overflow: "hidden",
-                margin: "0",
-                position: "relative",
+                backgroundColor: 'white',
+                borderRadius: '0px',
+                width: '100vw',
+                height: '100vh',
+                maxWidth: 'none',
+                maxHeight: 'none',
+                display: 'flex',
+                flexDirection: 'column',
+                overflow: 'hidden',
+                margin: '0',
+                position: 'relative'
               }}>
               {/* Content */}
               <div
                 style={{
                   flex: 1,
-                  overflow: "auto",
+                  overflow: 'auto'
                 }}>
                 <div
                   style={{
-                    width: "100%",
-                    height: "100%",
+                    width: '100%',
+                    height: '100%'
                   }}
                   className=' relative bg-black'>
                   {popupContent.content}
-                  <div className='absolute top-6 left-6 flex text-white'>
+                  <div className='absolute top-6 left-6 flex text-white justify-center items-center gap-4'>
+                    <ChevronLeft
+                      className=' cursor-pointer hover:scale-110 active:scale-90 '
+                      onClick={() => {
+                        const newIndex =
+                          propTabs.findIndex(
+                            ({ title }) => popupContent.title === title
+                          ) - 1
+
+                        if (newIndex !== -1) {
+                          setPopupContent(propTabs[newIndex])
+                          setActive(propTabs[newIndex])
+                        } else {
+                          setPopupContent(propTabs[propTabs?.length - 1])
+                          setActive(propTabs[propTabs?.length - 1])
+                        }
+                      }}
+                    />
                     <span className='relative block text-4xl text-white font-bold'>
-                      {popupContent?.title ?? ""}
+                      {popupContent?.title ?? ''}
                     </span>
 
                     {popupContent?.length > 0 && (
@@ -184,6 +201,24 @@ export const Tabs = ({
                         {popupContent?.length}
                       </div>
                     )}
+
+                    <ChevronRight
+                      className=' cursor-pointer hover:scale-110 active:scale-90 '
+                      onClick={() => {
+                        const newIndex =
+                          propTabs.findIndex(
+                            ({ title }) => popupContent.title === title
+                          ) + 1
+
+                        if (newIndex !== propTabs?.length) {
+                          setPopupContent(propTabs[newIndex])
+                          setActive(propTabs[newIndex])
+                        } else {
+                          setPopupContent(propTabs[0])
+                          setActive(propTabs[0])
+                        }
+                      }}
+                    />
                   </div>
                   <div
                     onClick={closePopup}
@@ -197,25 +232,25 @@ export const Tabs = ({
         )}
       </AnimatePresence>
     </>
-  );
-};
+  )
+}
 
 export const FadeInDiv = ({
   className,
   tabs,
   hovering,
-  onMaximize,
+  onMaximize
 }: {
-  className?: string;
-  key?: string;
-  tabs: Tab[];
-  active: Tab;
-  hovering?: boolean;
-  onMaximize?: (tab: Tab) => void;
+  className?: string
+  key?: string
+  tabs: Tab[]
+  active: Tab
+  hovering?: boolean
+  onMaximize?: (tab: Tab) => void
 }) => {
   const isActive = (tab: Tab) => {
-    return tab.value === tabs[0].value;
-  };
+    return tab.value === tabs[0].value
+  }
 
   return (
     <div className='relative w-full h-full'>
@@ -227,13 +262,13 @@ export const FadeInDiv = ({
             scale: 1 - idx * 0.1,
             top: hovering ? idx * -50 : 0,
             zIndex: -idx,
-            opacity: idx < 3 ? 1 - idx * 0.1 : 0,
+            opacity: idx < 3 ? 1 - idx * 0.1 : 0
           }}
           animate={{
-            y: isActive(tab) ? [0, 40, 0] : 0,
+            y: isActive(tab) ? [0, 40, 0] : 0
           }}
           className={cn(
-            "w-full h-full absolute top-0 left-0 rounded-b-md overflow-hidden shadow-lg",
+            'w-full h-full absolute top-0 left-0 rounded-b-md overflow-hidden shadow-lg',
             className
           )}>
           {tab.content}
@@ -245,5 +280,5 @@ export const FadeInDiv = ({
         </motion.div>
       ))}
     </div>
-  );
-};
+  )
+}
