@@ -1,15 +1,30 @@
 'use client'
 
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { DATA_EDUCATION_EXPERIENCE, DATA_WORK_EXPERIENCE } from '../experiences'
 import { Cover } from '../ui/cover'
 import { Timeline } from '../ui/timeline'
 import { Vortex } from '../ui/vortex'
 
 export const SectionExperience = () => {
+  const [rangeY, setRangeY] = useState(0)
   const [experience, setExperience] = useState('Work')
 
   const isWorkExperience = experience === 'Work'
+
+  useEffect(() => {
+    const updateRangeY = () => {
+      setRangeY(window.innerHeight / 2)
+    }
+
+    updateRangeY()
+
+    window.addEventListener('resize', updateRangeY)
+
+    return () => {
+      window.removeEventListener('resize', updateRangeY)
+    }
+  }, [])
 
   return (
     <section
@@ -17,7 +32,7 @@ export const SectionExperience = () => {
       className='flex flex-col w-full gap-10 overflow-hidden justify-center items-center px-4 md:px-6 pt-[5rem]'
       style={{ height: 'calc(100dvh)' }}>
       <Vortex
-        rangeY={window.innerHeight / 2}
+        rangeY={rangeY}
         backgroundColor='#FFFFFF00'
         className='flex items-center flex-col justify-center w-full h-full pb-8 gap-4'>
         <div className=' flex flex-col h-min gap-2 pt-8 justify-center items-center'>
@@ -34,7 +49,11 @@ export const SectionExperience = () => {
                   fill='transparent'
                 />
               </defs>
-              <text fontSize='16' fontWeight='bold' fill='black'>
+              <text
+                fontSize='16'
+                fontWeight='bold'
+                fill='currentColor'
+                className='text-black dark:text-white'>
                 <textPath href='#curve' startOffset='30%' textAnchor='middle'>
                   Click me
                 </textPath>

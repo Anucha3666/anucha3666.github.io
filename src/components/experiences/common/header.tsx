@@ -33,29 +33,36 @@ export const ExperienceHeader: FC<TExperienceHeaderProps> = ({
               alt='icon-snc'
               width={64}
               height={64}
-              className={
+              className={cn(
+                ' bg-transparent',
                 isCompany
                   ? 'w-full h-min object-cover'
                   : 'w-min h-full object-cover rounded-full'
-              }
+              )}
             />
           </div>
         )}
 
         {text && (
-          <p className=' snc-logo text-4xl w-[5rem] text-center'>{text}</p>
+          <p className=' snc-logo text-4xl w-[5rem] text-center '>{text}</p>
         )}
         <div>
           {label && (
-            <p className='text-xl font-bold text-neutral-800'>{label}</p>
+            <p className='text-xl font-bold text-neutral-800 dark:text-neutral-100'>
+              {label}
+            </p>
           )}
           {placeName && (
-            <p className='text-lg font-normal text-neutral-800'>{placeName}</p>
+            <p className='text-lg font-normal text-neutral-800 dark:text-neutral-100'>
+              {placeName}
+            </p>
           )}
         </div>
       </div>
       {location && (
-        <p className='text-xl font-bold text-neutral-800'>{location}</p>
+        <p className='text-xl font-bold text-neutral-800 dark:text-neutral-100'>
+          {location}
+        </p>
       )}
     </div>
   )

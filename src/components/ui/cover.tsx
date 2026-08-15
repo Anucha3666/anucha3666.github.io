@@ -1,43 +1,43 @@
-"use client";
-import { SparklesCore } from "@/components/ui/sparkles";
-import { cn } from "@/lib/utils";
-import { AnimatePresence, motion } from "motion/react";
-import React, { useEffect, useId, useRef, useState } from "react";
+'use client'
+import { SparklesCore } from '@/components/ui/sparkles'
+import { cn } from '@/lib/utils'
+import { AnimatePresence, motion } from 'motion/react'
+import React, { useEffect, useId, useRef, useState } from 'react'
 
 export const Cover = ({
   children,
-  className,
+  className
 }: {
-  children?: React.ReactNode;
-  className?: string;
+  children?: React.ReactNode
+  className?: string
 }) => {
-  const [hovered, setHovered] = useState(false);
+  const [hovered, setHovered] = useState(false)
 
-  const ref = useRef<HTMLDivElement>(null);
+  const ref = useRef<HTMLDivElement>(null)
 
-  const [containerWidth, setContainerWidth] = useState(0);
-  const [beamPositions, setBeamPositions] = useState<number[]>([]);
+  const [containerWidth, setContainerWidth] = useState(0)
+  const [beamPositions, setBeamPositions] = useState<number[]>([])
 
   useEffect(() => {
     if (ref.current) {
-      setContainerWidth(ref.current?.clientWidth ?? 0);
+      setContainerWidth(ref.current?.clientWidth ?? 0)
 
-      const height = ref.current?.clientHeight ?? 0;
-      const numberOfBeams = Math.floor(height / 10); // Adjust the divisor to control the spacing
+      const height = ref.current?.clientHeight ?? 0
+      const numberOfBeams = Math.floor(height / 10) // Adjust the divisor to control the spacing
       const positions = Array.from(
         { length: numberOfBeams },
         (_, i) => (i + 1) * (height / (numberOfBeams + 1))
-      );
-      setBeamPositions(positions);
+      )
+      setBeamPositions(positions)
     }
-  }, []);
+  }, [])
 
   return (
     <div
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
       ref={ref}
-      className='relative hover:bg-neutral-900  group/cover inline-block bg-neutral-100 px-2 py-2  transition duration-200 rounded-sm'>
+      className='relative hover:bg-neutral-900  group/cover inline-block bg-neutral-100 dark:text-wh dark:bg-neutral-900 dark:hover:bg-neutral-100 px-2 py-2  transition duration-200 rounded-sm'>
       <AnimatePresence>
         {hovered && (
           <motion.div
@@ -46,20 +46,20 @@ export const Cover = ({
             exit={{ opacity: 0 }}
             transition={{
               opacity: {
-                duration: 0.2,
-              },
+                duration: 0.2
+              }
             }}
             className='h-full w-full overflow-hidden absolute inset-0'>
             <motion.div
               animate={{
-                translateX: ["-50%", "0%"],
+                translateX: ['-50%', '0%']
               }}
               transition={{
                 translateX: {
                   duration: 10,
-                  ease: "linear",
-                  repeat: Infinity,
-                },
+                  ease: 'linear',
+                  repeat: Infinity
+                }
               }}
               className='w-[200%] h-full flex'>
               <SparklesCore
@@ -90,7 +90,7 @@ export const Cover = ({
           delay={Math.random() * 2 + 1}
           width={containerWidth}
           style={{
-            top: `${position}px`,
+            top: `${position}px`
           }}
         />
       ))}
@@ -99,35 +99,37 @@ export const Cover = ({
         animate={{
           scale: hovered ? 0.8 : 1,
           x: hovered ? [0, -30, 30, -30, 30, 0] : 0,
-          y: hovered ? [0, 30, -30, 30, -30, 0] : 0,
+          y: hovered ? [0, 30, -30, 30, -30, 0] : 0
         }}
         exit={{
-          filter: "none",
+          filter: 'none',
           scale: 1,
           x: 0,
-          y: 0,
+          y: 0
         }}
         transition={{
           duration: 0.2,
           x: {
             duration: 0.2,
             repeat: Infinity,
-            repeatType: "loop",
+            repeatType: 'loop'
           },
           y: {
             duration: 0.2,
             repeat: Infinity,
-            repeatType: "loop",
+            repeatType: 'loop'
           },
           scale: {
-            duration: 0.2,
+            duration: 0.2
           },
           filter: {
-            duration: 0.2,
-          },
+            duration: 0.2
+          }
         }}
         className={cn(
-          "inline-block text-neutral-900 relative z-20 group-hover/cover:text-white transition duration-200",
+          'inline-block relative z-20 transition duration-200',
+          'text-neutral-900 group-hover/cover:text-white',
+          'dark:text-white dark:group-hover/cover:text-neutral-900',
           className
         )}>
         {children}
@@ -137,8 +139,8 @@ export const Cover = ({
       <CircleIcon className='absolute -left-[2px] -top-[2px]' delay={0.8} />
       <CircleIcon className='absolute -bottom-[2px] -left-[2px]' delay={1.6} />
     </div>
-  );
-};
+  )
+}
 
 export const Beam = ({
   className,
@@ -148,25 +150,25 @@ export const Beam = ({
   width = 600,
   ...svgProps
 }: {
-  className?: string;
-  delay?: number;
-  duration?: number;
-  hovered?: boolean;
-  width?: number;
+  className?: string
+  delay?: number
+  duration?: number
+  hovered?: boolean
+  width?: number
 } & React.ComponentProps<typeof motion.svg>) => {
-  const id = useId();
+  const id = useId()
 
   return (
     <motion.svg
-      width={width ?? "600"}
+      width={width ?? '600'}
       height='1'
-      viewBox={`0 0 ${width ?? "600"} 1`}
+      viewBox={`0 0 ${width ?? '600'} 1`}
       fill='none'
       xmlns='http://www.w3.org/2000/svg'
-      className={cn("absolute inset-x-0 w-full", className)}
+      className={cn('absolute inset-x-0 w-full', className)}
       {...svgProps}>
       <motion.path
-        d={`M0 0.5H${width ?? "600"}`}
+        d={`M0 0.5H${width ?? '600'}`}
         stroke={`url(#svgGradient-${id})`}
       />
 
@@ -176,23 +178,23 @@ export const Beam = ({
           key={String(hovered)}
           gradientUnits='userSpaceOnUse'
           initial={{
-            x1: "0%",
-            x2: hovered ? "-10%" : "-5%",
+            x1: '0%',
+            x2: hovered ? '-10%' : '-5%',
             y1: 0,
-            y2: 0,
+            y2: 0
           }}
           animate={{
-            x1: "110%",
-            x2: hovered ? "100%" : "105%",
+            x1: '110%',
+            x2: hovered ? '100%' : '105%',
             y1: 0,
-            y2: 0,
+            y2: 0
           }}
           transition={{
-            duration: hovered ? 0.5 : duration ?? 2,
-            ease: "linear",
+            duration: hovered ? 0.5 : (duration ?? 2),
+            ease: 'linear',
             repeat: Infinity,
             delay: hovered ? Math.random() * (1 - 0.2) + 0.2 : 0,
-            repeatDelay: hovered ? Math.random() * (2 - 1) + 1 : delay ?? 1,
+            repeatDelay: hovered ? Math.random() * (2 - 1) + 1 : (delay ?? 1)
           }}>
           <stop stopColor='#2EB9DF' stopOpacity='0' />
           <stop stopColor='#3b82f6' />
@@ -200,14 +202,14 @@ export const Beam = ({
         </motion.linearGradient>
       </defs>
     </motion.svg>
-  );
-};
+  )
+}
 
 export const CircleIcon = ({
-  className,
+  className
 }: {
-  className?: string;
-  delay?: number;
+  className?: string
+  delay?: number
 }) => {
   return (
     <div
@@ -215,5 +217,5 @@ export const CircleIcon = ({
         `pointer-events-none animate-pulse group-hover/cover:hidden group-hover/cover:opacity-100 group h-2 w-2 rounded-full bg-neutral-600 opacity-20 group-hover/cover:bg-white`,
         className
       )}></div>
-  );
-};
+  )
+}
