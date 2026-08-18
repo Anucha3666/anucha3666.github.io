@@ -322,30 +322,10 @@ export const SectionProjects = () => {
       id='projects'
       className={cn(
         'relative isolate min-h-screen w-full overflow-hidden',
-        'bg-white px-4 py-24 text-zinc-950',
-        'dark:bg-[#07090f] dark:text-white',
+        'px-4 py-24 text-zinc-950',
+        ' dark:text-white',
         'sm:px-6 lg:px-8 lg:py-32'
       )}>
-      {/* Background */}
-      <div
-        aria-hidden='true'
-        className='pointer-events-none absolute inset-0 -z-10'>
-        <div className='absolute -left-48 top-32 h-[28rem] w-[28rem] rounded-full bg-cyan-400/10 blur-3xl' />
-
-        <div className='absolute -right-40 top-1/3 h-[34rem] w-[34rem] rounded-full bg-violet-500/10 blur-3xl' />
-
-        <div className='absolute bottom-0 left-1/3 h-80 w-80 rounded-full bg-pink-500/10 blur-3xl' />
-
-        <div
-          className='absolute inset-0 opacity-[0.025] dark:opacity-[0.055]'
-          style={{
-            backgroundImage:
-              'radial-gradient(currentColor 1px, transparent 1px)',
-            backgroundSize: '30px 30px'
-          }}
-        />
-      </div>
-
       <div className='mx-auto w-full max-w-[100rem]'>
         {/* Section header */}
         <div className='mx-auto mb-10 max-w-3xl text-center lg:mb-14'>

@@ -178,25 +178,6 @@ export const SectionHome = () => {
         'xl:grid-cols-[0.85fr_1.15fr] xl:gap-10 xl:px-12',
         '2xl:gap-16 2xl:px-20'
       )}>
-      {/* Decorative background */}
-      <div
-        aria-hidden='true'
-        className='pointer-events-none absolute inset-0 -z-10 overflow-hidden'>
-        <div className='absolute -left-40 top-20 h-96 w-96 rounded-full bg-cyan-400/10 blur-3xl' />
-
-        <div className='absolute -right-40 top-1/3 h-[30rem] w-[30rem] rounded-full bg-violet-500/10 blur-3xl' />
-
-        <div
-          className='absolute inset-0 opacity-[0.025] dark:opacity-[0.05]'
-          style={{
-            backgroundImage:
-              'radial-gradient(currentColor 1px, transparent 1px)',
-            backgroundSize: '30px 30px'
-          }}
-        />
-      </div>
-
-      {/* Introduction */}
       <div
         className={cn(
           'relative z-20 mx-auto flex w-full max-w-2xl',

@@ -16,6 +16,7 @@ import {
   type LucideIcon
 } from 'lucide-react'
 import { AnimatePresence, motion } from 'motion/react'
+import Image from 'next/image'
 import { useEffect, useState } from 'react'
 import { CardBody, CardContainer, CardItem } from '../ui/3d-card'
 
@@ -287,7 +288,9 @@ const TechnologyLogo = ({
           'flex shrink-0 items-center justify-center overflow-hidden rounded-xl bg-white',
           showName ? 'h-12 w-12 p-2' : 'h-full w-full'
         )}>
-        <img
+        <Image
+          width={720}
+          height={720}
           src={technology.image}
           alt={`${technology.name} logo`}
           loading='lazy'
@@ -444,31 +447,11 @@ export const SectionAbout = () => {
         id='about'
         className={cn(
           'relative isolate w-full overflow-x-hidden',
-          'min-h-[100svh] bg-[#f7f8fc] px-4 py-16 text-zinc-950',
-          'dark:bg-[#07090f] dark:text-white',
+          'min-h-[100svh]  px-4 py-16 text-zinc-950',
+          '  dark:text-white',
           'sm:px-6',
           'lg:h-[100svh] lg:min-h-0 lg:overflow-hidden lg:px-8 lg:py-5'
         )}>
-        {/* Background */}
-        <div
-          aria-hidden='true'
-          className='pointer-events-none absolute inset-0 -z-10'>
-          <div className='absolute -left-40 top-10 h-96 w-96 rounded-full bg-cyan-400/15 blur-3xl dark:bg-cyan-400/10' />
-
-          <div className='absolute -right-40 top-1/3 h-[30rem] w-[30rem] rounded-full bg-violet-500/15 blur-3xl dark:bg-violet-500/10' />
-
-          <div className='absolute bottom-0 left-1/3 h-80 w-80 rounded-full bg-pink-400/10 blur-3xl' />
-
-          <div
-            className='absolute inset-0 opacity-[0.035] dark:opacity-[0.06]'
-            style={{
-              backgroundImage:
-                'radial-gradient(currentColor 1px, transparent 1px)',
-              backgroundSize: '28px 28px'
-            }}
-          />
-        </div>
-
         <div className='mx-auto flex h-full w-full max-w-7xl flex-col'>
           {/* Header */}
           <div className='mx-auto mb-9 shrink-0 max-w-3xl text-center lg:mb-4'>
