@@ -3,13 +3,13 @@
 import { cn } from '@/lib/utils'
 import {
   ArrowUpRight,
+  BookHeart,
   BookOpen,
   Code2,
   Database,
   Layers3,
   Lightbulb,
   Palette,
-  Sparkles,
   Users,
   Wrench,
   X,
@@ -41,7 +41,7 @@ type SkillGroup = {
   technologies: Technology[]
 }
 
-const PREVIEW_LIMIT = 10
+const PREVIEW_LIMIT = 5
 
 const highlights: Highlight[] = [
   {
@@ -452,20 +452,18 @@ export const SectionAbout = () => {
           'sm:px-6',
           'lg:h-[100svh] lg:min-h-0 lg:overflow-hidden lg:px-8 lg:py-5'
         )}>
-        <div className='mx-auto flex h-full w-full max-w-7xl flex-col'>
+        <div className='mx-auto flex h-min w-full max-w-7xl flex-col pt-22 '>
           {/* Header */}
-          <div className='mx-auto mb-9 shrink-0 max-w-3xl text-center lg:mb-4'>
-            <div className='mb-3 inline-flex items-center gap-2 rounded-full border border-zinc-200/80 bg-white/70 px-3.5 py-1.5 text-xs font-semibold text-zinc-700 shadow-sm backdrop-blur-xl dark:border-white/10 dark:bg-white/5 dark:text-zinc-300'>
-              <Sparkles className='h-3.5 w-3.5 text-violet-500' />
-              About Me
+          <div className='mx-auto pb-9 shrink-0 max-w-3xl text-center'>
+            <div className='  flex gap-4 justify-center items-center'>
+              <BookHeart className='h-10 w-10 text-violet-500' />
+              <h2 className='text-balance text-4xl font-black tracking-tight sm:text-5xl lg:text-[2.75rem] xl:text-5xl'>
+                My{' '}
+                <span className='bg-gradient-to-r from-cyan-500 via-violet-500 to-pink-500 bg-clip-text text-transparent'>
+                  Background
+                </span>
+              </h2>
             </div>
-
-            <h2 className='text-balance text-4xl font-black tracking-tight sm:text-5xl lg:text-[2.75rem] xl:text-5xl'>
-              My{' '}
-              <span className='bg-gradient-to-r from-cyan-500 via-violet-500 to-pink-500 bg-clip-text text-transparent'>
-                Background
-              </span>
-            </h2>
 
             <p className='mx-auto mt-3 max-w-2xl text-pretty text-sm leading-6 text-zinc-600 dark:text-zinc-400 sm:text-base lg:mt-2 lg:text-sm lg:leading-6 xl:text-base'>
               I&apos;m a passionate developer with a background in computer
@@ -475,9 +473,9 @@ export const SectionAbout = () => {
           </div>
 
           {/* Main content */}
-          <div className='grid min-h-0 flex-1 items-stretch gap-7 lg:grid-cols-[0.72fr_1.55fr] lg:gap-6'>
+          <div className='grid min-h-0 h-min flex-1 items-center gap-7 lg:grid-cols-[0.72fr_1.55fr] lg:gap-6'>
             {/* Left column */}
-            <div className='flex flex-col justify-center'>
+            <div className='flex h-min flex-col justify-center'>
               <div className='mb-5 lg:mb-3'>
                 <p className='text-xs font-bold uppercase tracking-[0.22em] text-violet-600 dark:text-violet-400'>
                   Core strengths
@@ -536,7 +534,7 @@ export const SectionAbout = () => {
             </div>
 
             {/* Skill groups */}
-            <div className='grid min-h-0 grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-rows-2'>
+            <div className='grid min-h-0 h-min grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-rows-2'>
               {skillGroups.map((group) => {
                 const GroupIcon = group.icon
                 const previewTechnologies = group.technologies.slice(
@@ -548,7 +546,7 @@ export const SectionAbout = () => {
                 return (
                   <CardContainer
                     key={group.label}
-                    className='inter-var h-full w-full'>
+                    className='inter-var h-min w-full'>
                     <CardBody
                       className={cn(
                         'group/card relative flex h-full w-full flex-col overflow-hidden',

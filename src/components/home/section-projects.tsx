@@ -3,6 +3,7 @@
 import { cn } from '@/lib/utils'
 import {
   ArrowUpRight,
+  Bookmark,
   Expand,
   Laptop,
   MonitorSmartphone,
@@ -329,17 +330,15 @@ export const SectionProjects = () => {
       <div className='mx-auto w-full max-w-[100rem]'>
         {/* Section header */}
         <div className='mx-auto mb-10 max-w-3xl text-center lg:mb-14'>
-          <div className='mb-5 inline-flex items-center gap-2 rounded-full border border-zinc-200/80 bg-white/70 px-4 py-2 text-sm font-semibold text-zinc-700 shadow-sm backdrop-blur-xl dark:border-white/10 dark:bg-white/5 dark:text-zinc-300'>
-            <Sparkles className='h-4 w-4 text-violet-500' />
-            Selected Work
+          <div className='  flex gap-4 justify-center items-center'>
+            <Bookmark className='h-10 w-10 text-blue-500' />
+            <h2 className='text-balance text-4xl font-black tracking-tight sm:text-5xl lg:text-6xl'>
+              My{' '}
+              <span className='bg-gradient-to-r from-cyan-500 via-violet-500 to-pink-500 bg-clip-text text-transparent'>
+                Projects
+              </span>
+            </h2>
           </div>
-
-          <h2 className='text-balance text-4xl font-black tracking-tight sm:text-5xl lg:text-6xl'>
-            My{' '}
-            <span className='bg-gradient-to-r from-cyan-500 via-violet-500 to-pink-500 bg-clip-text text-transparent'>
-              Projects
-            </span>
-          </h2>
 
           <p className='mx-auto mt-6 max-w-2xl text-pretty text-base leading-8 text-zinc-600 dark:text-zinc-400 sm:text-lg'>
             Here are some of the projects I&apos;ve worked on. Each project
