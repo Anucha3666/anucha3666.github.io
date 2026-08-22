@@ -11,6 +11,7 @@ export type TStickyScrollCertificationProps = {
     title: string
     certificate_no?: string
     date_issue?: string
+    date_expire?: string
     link?: string
     tags?: string[]
     description?: React.ReactNode | any
@@ -198,7 +199,8 @@ export const StickyScrollCertification: FC<TStickyScrollCertificationProps> = ({
                       label: 'Certificate number',
                       value: item?.certificate_no
                     },
-                    { label: 'Date of issue', value: item?.date_issue }
+                    { label: 'Date of issue', value: item?.date_issue },
+                    { label: 'Date of expire', value: item?.date_expire }
                   ]?.map(({ label, value }, i) => (
                     <div
                       key={i}

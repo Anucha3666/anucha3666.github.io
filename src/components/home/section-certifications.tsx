@@ -13,6 +13,10 @@ export const SectionCertifications = () => {
       value: 'tech'
     },
     {
+      title: 'Marketing',
+      value: 'marketing'
+    },
+    {
       title: 'Languages',
       value: 'language'
     },
