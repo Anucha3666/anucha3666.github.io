@@ -4,6 +4,82 @@ import { TStickyScrollCertificationProps } from './sticky-scroll-reveal-certific
 
 export const DATA_CERTIFICATIONS: TStickyScrollCertificationProps['content'] = [
   {
+    title: 'ธุรกิจเพื่อการพัฒนาอย่างยั่งยืน (Sustainable Development Business)',
+    tags: ['marketing', 'training_course'],
+    certificate_no: '-',
+    date_issue: '24/08/2026',
+    link: 'https://moocs.nia.or.th/course/sustainable-development-business',
+    description: (
+      <div className='relative'>
+        <p className='indent-4 leading-relaxed'>
+          ได้ผ่านการอบรมหลักสูตร
+          {` "ธุรกิจเพื่อการพัฒนาอย่างยั่งยืน (Sustainable Development Business)" `}
+          จาก NIA Academy สำนักงานนวัตกรรมแห่งชาติ ร่วมกับธนาคารออมสิน
+          ซึ่งเป็นหลักสูตรที่มุ่งเน้นการพัฒนาแนวคิดธุรกิจ
+          ให้สอดคล้องกับแนวโน้มการพัฒนาอย่างยั่งยืน
+          โดยคำนึงถึงผลกระทบด้านสิ่งแวดล้อม สังคม และธรรมาภิบาล
+        </p>
+
+        <p className='indent-4 leading-relaxed mt-3 pb-5'>
+          หลักสูตรนี้ครอบคลุมการค้นหาและสร้างโอกาสทางธุรกิจ ผ่านแนวคิด Spot
+          Opportunity และ Create Opportunity
+          การวิเคราะห์รูปแบบองค์กรที่เหมาะสมกับการดำเนินงาน
+          ด้านการพัฒนาอย่างยั่งยืน
+          รวมถึงแนวทางการคิดธุรกิจใหม่ที่ไม่ได้ให้ความสำคัญ
+          เพียงผลตอบแทนทางเศรษฐกิจ
+          แต่พิจารณาผลกระทบต่อสังคมและสิ่งแวดล้อมควบคู่กัน
+          ทำให้สามารถนำแนวคิดด้าน Sustainability
+          ไปใช้ในการพัฒนาธุรกิจและสร้างโอกาสใหม่
+          ที่มีศักยภาพในการเติบโตอย่างยั่งยืน
+        </p>
+      </div>
+    ),
+    content: (
+      <ImageCertification
+        src={
+          'https://res.cloudinary.com/dqj0esw62/image/upload/v1787546033/Sustainable_Development_Business_j0gzf1.webp'
+        }
+      />
+    )
+  },
+  {
+    title:
+      'แนวโน้มการพัฒนาอย่างยั่งยืน (Sustainable Development Trends and ESG)',
+    tags: ['marketing', 'training_course'],
+    certificate_no: '-',
+    date_issue: '24/08/2026',
+    link: 'https://moocs.nia.or.th/course/sustainable-development-trends-and-esg',
+    description: (
+      <div className='relative'>
+        <p className='indent-4 leading-relaxed'>
+          ได้ผ่านการอบรมหลักสูตร
+          {` "แนวโน้มการพัฒนาอย่างยั่งยืน (Sustainable Development Trends and ESG)" `}
+          จาก NIA Academy สำนักงานนวัตกรรมแห่งชาติ ร่วมกับธนาคารออมสิน
+          ซึ่งเป็นหลักสูตรที่มุ่งเน้นความรู้เกี่ยวกับแนวโน้มการพัฒนาอย่างยั่งยืน
+          และแนวคิด ESG ในบริบทของการดำเนินธุรกิจและการพัฒนาองค์กร
+        </p>
+
+        <p className='indent-4 leading-relaxed mt-3 pb-5'>
+          หลักสูตรนี้ครอบคลุมแนวคิดการพัฒนาอย่างยั่งยืน
+          ตั้งแต่พื้นฐานไปจนถึงการประยุกต์ใช้กับภาคธุรกิจ รวมถึงแนวคิด Triple
+          Bottom Line ที่ให้ความสำคัญกับความสมดุลระหว่าง People, Planet และ
+          Profit ทำให้มีความเข้าใจถึงความสัมพันธ์ระหว่างการเติบโตทางธุรกิจ
+          ความรับผิดชอบต่อสังคม สิ่งแวดล้อม และธรรมาภิบาล
+          ตลอดจนสามารถนำแนวคิดด้าน ESG
+          มาประกอบการวิเคราะห์และวางแนวทางการพัฒนาองค์กร
+          ให้สามารถเติบโตได้อย่างยั่งยืน
+        </p>
+      </div>
+    ),
+    content: (
+      <ImageCertification
+        src={
+          'https://res.cloudinary.com/dqj0esw62/image/upload/v1787546033/Sustainable_Development_Trends_and_ESG_dmdfil.webp'
+        }
+      />
+    )
+  },
+  {
     title: 'การเล่าเรื่องท้องถิ่นเพื่อสร้างมูลค่าในเศรษฐกิจสร้างสรรค์',
     tags: ['training_course'],
     certificate_no: 'CHULAMOOC3027',
@@ -825,6 +901,42 @@ export const DATA_CERTIFICATIONS: TStickyScrollCertificationProps['content'] = [
       <ImageCertification
         src={
           'https://res.cloudinary.com/dqj0esw62/image/upload/v1756717764/New_Horizons_in_Chinese_Philosophy_sgpqi4.png'
+        }
+      />
+    )
+  },
+  {
+    title: 'สร้างเว็บแอพพลิเคชั่นด้วย JavaScript (Building 20 Projects)',
+    tags: ['tech', 'training_course'],
+    certificate_no: 'UC-517a9e43-a0c9-48ba-9944-ab39213523fb',
+    date_issue: '27/12/2023',
+    link: 'https://www.udemy.com/course/javascript-building-20-projects/',
+    description: (
+      <div className='relative'>
+        <p className='indent-4 leading-relaxed'>
+          ได้ผ่านการอบรมหลักสูตร
+          {` "สร้างเว็บแอพพลิเคชั่นด้วย JavaScript (Building 20 Projects)" `}
+          จาก Udemy โดย Kong Ruksiam
+          ซึ่งเป็นหลักสูตรที่มุ่งเน้นการพัฒนาเว็บแอปพลิเคชันฝั่ง Frontend ด้วย
+          HTML5, CSS3 และ JavaScript ผ่านการลงมือพัฒนาโปรเจกต์จริงจำนวน 20
+          โปรเจกต์ โดยไม่พึ่งพา Framework หรือ Library ภายนอก
+        </p>
+
+        <p className='indent-4 leading-relaxed mt-3 pb-5'>
+          หลักสูตรนี้ช่วยพัฒนาทักษะด้านการออกแบบและพัฒนาเว็บ การจัดการ DOM และ
+          Event ด้วย JavaScript การทำงานร่วมกับ API
+          รวมถึงการสร้างฟังก์ชันและลูกเล่นสำหรับ Web Application เช่น Scroll To
+          Top และ Page Scroll Progress Indicator
+          ตลอดจนการนำเว็บไซต์ที่พัฒนาเสร็จแล้วไปเผยแพร่ใช้งานจริง
+          ทำให้มีพื้นฐานในการนำ JavaScript ไปประยุกต์ใช้สำหรับพัฒนา Frontend
+          Application และต่อยอดสู่โปรเจกต์ที่มีความซับซ้อนมากขึ้น
+        </p>
+      </div>
+    ),
+    content: (
+      <ImageCertification
+        src={
+          'https://res.cloudinary.com/dqj0esw62/image/upload/v1787536142/UC-517a9e43-a0c9-48ba-9944-ab39213523fb_iojxiz.webp'
         }
       />
     )
