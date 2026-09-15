@@ -160,6 +160,22 @@ const SKILL_FRAMEWORK_NODES: GraphNode[] = [
     icon: 'https://res.cloudinary.com/dqj0esw62/image/upload/v1789444246/nuxt.js_ivagrq.png'
   }
 ]
+// - Build Tools
+const SKILL_BUILD_TOOL_NODES: GraphNode[] = [
+  {
+    id: 'build-tools',
+    label: 'Build Tools',
+    size: NODE_SIZES[2],
+    icon: 'https://res.cloudinary.com/dqj0esw62/image/upload/v1789445186/group-frontend-build-tools_xtthq6.png'
+  },
+  // * ---------- Sup ----------
+  {
+    id: 'vite',
+    label: 'Vite',
+    size: NODE_SIZES[3],
+    icon: 'https://res.cloudinary.com/dqj0esw62/image/upload/v1789445225/vite_kjmuzx.png'
+  }
+]
 // - UI Framework
 const SKILL_UI_FRAMEWORK_NODES: GraphNode[] = [
   {
@@ -274,8 +290,9 @@ const SKILL_FRONT_END_NODES: GraphNode[] = [
     size: NODE_SIZES[2],
     icon: 'https://res.cloudinary.com/dqj0esw62/image/upload/v1789371261/group-frontend_pd2txq.png'
   },
-  ...SKILL_UI_FRAMEWORK_NODES,
-  ...SKILL_FRAMEWORK_NODES
+  ...SKILL_FRAMEWORK_NODES,
+  ...SKILL_BUILD_TOOL_NODES,
+  ...SKILL_UI_FRAMEWORK_NODES
 ]
 // ---------- Main
 const SKILL_SOFTWARE_NODES: GraphNode[] = [
@@ -659,6 +676,22 @@ const SKILL_FRAMEWORK_EDGES: GraphEdge[] = [
     interpolation: 'curved'
   }
 ]
+// - Build Tools
+const SKILL_BUILD_TOOL_EDGES: GraphEdge[] = [
+  {
+    id: 'root-build-tools',
+    source: 'front-end',
+    target: 'build-tools',
+    interpolation: 'curved'
+  },
+  // * ---------- Sup ----------
+  {
+    id: 'root-vite',
+    source: 'build-tools',
+    target: 'vite',
+    interpolation: 'curved'
+  }
+]
 // - UI Framework
 const SKILL_UI_FRAMEWORK_EDGES: GraphEdge[] = [
   {
@@ -775,6 +808,7 @@ const SKILL_FRONT_END_EDGES: GraphEdge[] = [
   },
   // * ---------- Sup ----------
   ...SKILL_FRAMEWORK_EDGES,
+  ...SKILL_BUILD_TOOL_EDGES,
   ...SKILL_UI_FRAMEWORK_EDGES
 ]
 // ---------- Main
