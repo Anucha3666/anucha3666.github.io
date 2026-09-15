@@ -1,0 +1,912 @@
+import { GraphEdge, GraphNode } from 'reagraph'
+const NODE_SIZES: number[] = [120, 100, 80, 60, 50]
+
+// ! -------------------- Nodes --------------------
+const SKILL_AI_NODES: GraphNode[] = [
+  {
+    id: 'group-ai',
+    label: 'AI',
+    size: NODE_SIZES[1],
+    icon: 'https://res.cloudinary.com/dqj0esw62/image/upload/v1789370573/group-ai_lei9ty.png'
+  },
+  // * ---------- Sup ----------
+  {
+    id: 'ai-models',
+    label: 'AI Models',
+    size: NODE_SIZES[2],
+    icon: 'https://res.cloudinary.com/dqj0esw62/image/upload/v1789370597/group-ai-models_pjgyff.png'
+  },
+  {
+    id: 'speech',
+    label: 'Speech',
+    size: NODE_SIZES[2],
+    icon: 'https://res.cloudinary.com/dqj0esw62/image/upload/v1789370590/group-speech_kqrmp5.png'
+  }
+]
+// * -------------------- Software --------------------
+// ---------- Coding
+const SKILL_SOFTWARE_CODING_NODES: GraphNode[] = [
+  {
+    id: 'coding',
+    label: 'Coding',
+    size: NODE_SIZES[2],
+    icon: 'https://res.cloudinary.com/dqj0esw62/image/upload/v1789371235/group-coding_j59cpr.png'
+  },
+  // * ---------- Sup Coding ----------
+  {
+    id: 'html',
+    label: 'HTML',
+    size: NODE_SIZES[3],
+    icon: 'https://res.cloudinary.com/dqj0esw62/image/upload/v1789379314/htlm_fur0ee.png'
+  },
+  {
+    id: 'css',
+    label: 'CSS',
+    size: NODE_SIZES[3],
+    icon: 'https://res.cloudinary.com/dqj0esw62/image/upload/v1789379124/css_pmem0b.png'
+  },
+  {
+    id: 'javascript',
+    label: 'Javascript',
+    size: NODE_SIZES[3],
+    icon: 'https://res.cloudinary.com/dqj0esw62/image/upload/v1789379319/javascript_eib4y9.png'
+  },
+  {
+    id: 'typescript',
+    label: 'Typescript',
+    size: NODE_SIZES[3],
+    icon: 'https://res.cloudinary.com/dqj0esw62/image/upload/v1789379377/typescript_l3cyoq.png'
+  },
+  {
+    id: 'scss',
+    label: 'SCSS',
+    size: NODE_SIZES[3],
+    icon: 'https://res.cloudinary.com/dqj0esw62/image/upload/v1789379350/scss_ircszc.png'
+  },
+  {
+    id: 'sql',
+    label: 'SQL',
+    size: NODE_SIZES[3],
+    icon: 'https://res.cloudinary.com/dqj0esw62/image/upload/v1789379370/sql_h4e9rs.png'
+  },
+  {
+    id: 'python',
+    label: 'Python',
+    size: NODE_SIZES[3],
+    icon: 'https://res.cloudinary.com/dqj0esw62/image/upload/v1789379344/python_jxfyox.png'
+  },
+  {
+    id: 'markdown',
+    label: 'MARKDOWN',
+    size: NODE_SIZES[3],
+    icon: 'https://res.cloudinary.com/dqj0esw62/image/upload/v1789379326/markdown_dgvib9.png'
+  },
+  {
+    id: 'php',
+    label: 'PHP',
+    size: NODE_SIZES[3],
+    icon: 'https://res.cloudinary.com/dqj0esw62/image/upload/v1789379332/php_ziks3z.png'
+  },
+  {
+    id: 'rust',
+    label: 'RUST',
+    size: NODE_SIZES[3],
+    icon: 'https://res.cloudinary.com/dqj0esw62/image/upload/v1789379360/rust_dxsons.png'
+  },
+  {
+    id: 'go',
+    label: 'GO',
+    size: NODE_SIZES[3],
+    icon: 'https://res.cloudinary.com/dqj0esw62/image/upload/v1789379208/go_jhiumx.png'
+  },
+  {
+    id: 'c',
+    label: 'C',
+    size: NODE_SIZES[3],
+    icon: 'https://res.cloudinary.com/dqj0esw62/image/upload/v1789379073/c_yrg7er.png'
+  }
+]
+// ---------- Front End
+// - UI Framework
+const SKILL_UI_FRAMEWORK_NODES: GraphNode[] = [
+  {
+    id: 'ui-framework',
+    label: 'UI Framework',
+    size: NODE_SIZES[2],
+    icon: 'https://res.cloudinary.com/dqj0esw62/image/upload/v1789441770/group-frontend-ui_zgrqn7.png'
+  },
+  // * ---------- Sup ----------
+  {
+    id: 'ant-d',
+    label: 'Ant.D',
+    size: NODE_SIZES[3],
+    icon: 'https://res.cloudinary.com/dqj0esw62/image/upload/v1789441900/ant.design_mf871n.png'
+  },
+  {
+    id: 'radix',
+    label: 'Radix',
+    size: NODE_SIZES[3],
+    icon: 'https://res.cloudinary.com/dqj0esw62/image/upload/v1789442930/radix_felzlu.png'
+  },
+  {
+    id: 'chakra',
+    label: 'Chakra',
+    size: NODE_SIZES[3],
+    icon: 'https://res.cloudinary.com/dqj0esw62/image/upload/v1789442206/chakra_pj2vcs.png'
+  },
+  {
+    id: 'primereact',
+    label: 'Prime React',
+    size: NODE_SIZES[3],
+    icon: 'https://res.cloudinary.com/dqj0esw62/image/upload/v1789442698/primereact_kiyfrn.png'
+  },
+  {
+    id: 'shadcn',
+    label: 'Shadcn',
+    size: NODE_SIZES[3],
+    icon: 'https://res.cloudinary.com/dqj0esw62/image/upload/v1789442986/shadcn_ilnpis.png'
+  },
+  {
+    id: 'aceternity',
+    label: 'Aceternity',
+    size: NODE_SIZES[3],
+    icon: 'https://res.cloudinary.com/dqj0esw62/image/upload/v1789441894/aceternity_ibnff1.png'
+  },
+  {
+    id: 'htmldocs',
+    label: 'HTML Docs',
+    size: NODE_SIZES[3],
+    icon: 'https://res.cloudinary.com/dqj0esw62/image/upload/v1789442599/htmldocs_qsjon2.png'
+  },
+  {
+    id: 'animateicons',
+    label: 'Animate Icons',
+    size: NODE_SIZES[3],
+    icon: 'https://res.cloudinary.com/dqj0esw62/image/upload/v1789441906/animateicons_oicrta.png'
+  },
+  {
+    id: 'lucide',
+    label: 'Lucide',
+    size: NODE_SIZES[3],
+    icon: 'https://res.cloudinary.com/dqj0esw62/image/upload/v1789442608/lucide_ifaomj.png'
+  },
+  {
+    id: 'simpleicons',
+    label: 'Simple Icons',
+    size: NODE_SIZES[3],
+    icon: 'https://res.cloudinary.com/dqj0esw62/image/upload/v1789442967/simpleicons_xmcen9.png'
+  },
+  {
+    id: 'reactbits',
+    label: 'React Bits',
+    size: NODE_SIZES[3],
+    icon: 'https://res.cloudinary.com/dqj0esw62/image/upload/v1789442943/reactbits_t5xspl.png'
+  },
+  {
+    id: 'fontawesome',
+    label: 'Font Awesome',
+    size: NODE_SIZES[3],
+    icon: 'https://res.cloudinary.com/dqj0esw62/image/upload/v1789442591/fontawesome_boucop.png'
+  },
+  {
+    id: 'starwind',
+    label: 'Star Wind',
+    size: NODE_SIZES[3],
+    icon: 'https://res.cloudinary.com/dqj0esw62/image/upload/v1789442978/starwind_b3rlck.png'
+  },
+  {
+    id: 'mui',
+    label: 'MUI',
+    size: NODE_SIZES[3],
+    icon: 'https://res.cloudinary.com/dqj0esw62/image/upload/v1789442690/mui_gz1lh1.png'
+  },
+  {
+    id: 'mantine',
+    label: 'Mantine',
+    size: NODE_SIZES[3],
+    icon: 'https://res.cloudinary.com/dqj0esw62/image/upload/v1789442684/mantine_cwt4qt.png'
+  },
+  {
+    id: 'rsuite',
+    label: 'React Suite',
+    size: NODE_SIZES[3],
+    icon: 'https://res.cloudinary.com/dqj0esw62/image/upload/v1789442956/rsuite_zmei4x.png'
+  }
+]
+// - Main
+const SKILL_FRONT_END_NODES: GraphNode[] = [...SKILL_UI_FRAMEWORK_NODES]
+// ---------- Main
+const SKILL_SOFTWARE_NODES: GraphNode[] = [
+  {
+    id: 'group-software',
+    label: 'Software',
+    size: NODE_SIZES[1],
+    icon: 'https://res.cloudinary.com/dqj0esw62/image/upload/v1789371105/group-software_lubucc.png'
+  },
+  // * ---------- Sup ----------
+  ...SKILL_SOFTWARE_CODING_NODES,
+  ...SKILL_FRONT_END_NODES,
+  {
+    id: 'back-end',
+    label: 'Back End',
+    size: NODE_SIZES[2],
+    icon: 'https://res.cloudinary.com/dqj0esw62/image/upload/v1789371285/group-backend_eealkv.png'
+  },
+  {
+    id: 'database',
+    label: 'Database',
+    size: NODE_SIZES[2],
+    icon: 'https://res.cloudinary.com/dqj0esw62/image/upload/v1789371308/group-database_rlox7u.png'
+  },
+  {
+    id: 'devops',
+    label: 'DevOps',
+    size: NODE_SIZES[2],
+    icon: 'https://res.cloudinary.com/dqj0esw62/image/upload/v1789371331/group-davops_bughhx.png'
+  }
+]
+// * -------------------- Hardware --------------------
+const SKILL_HARDWARE_NODES: GraphNode[] = [
+  {
+    id: 'group-hardware',
+    label: 'Hardware',
+    size: NODE_SIZES[1],
+    icon: 'https://res.cloudinary.com/dqj0esw62/image/upload/v1789373625/group-hardware_s8ba5m.png'
+  },
+  // * ---------- Sup ----------
+  {
+    id: 'robotics',
+    label: 'Robotics',
+    size: NODE_SIZES[2],
+    icon: 'https://res.cloudinary.com/dqj0esw62/image/upload/v1789373691/group-robotics_gnrgcy.png'
+  },
+  // ? ---------- Sup Robotics ----------
+  {
+    id: 'humanoid',
+    label: 'Humanoid',
+    size: NODE_SIZES[3],
+    icon: 'https://res.cloudinary.com/dqj0esw62/image/upload/v1789373710/group-humanoid_rdmdmh.png'
+  },
+  // ---------- Sup Humanoid ----------
+  {
+    id: 'soft-bank',
+    label: 'Soft Bank',
+    size: NODE_SIZES[4],
+    icon: 'https://res.cloudinary.com/dqj0esw62/image/upload/v1789377353/group-soft-bank_wlbi8t.png'
+  },
+  {
+    id: 'pepper',
+    label: 'Pepper',
+    size: NODE_SIZES[4],
+    icon: 'https://res.cloudinary.com/dqj0esw62/image/upload/v1789377329/pepper_gw94sp.png'
+  },
+
+  {
+    id: 'unitree',
+    label: 'Unitree',
+    size: NODE_SIZES[4],
+    icon: 'https://res.cloudinary.com/dqj0esw62/image/upload/v1789377424/group-unitree_ouxpzz.png'
+  },
+  {
+    id: 'g1',
+    label: 'G1',
+    size: NODE_SIZES[4],
+    icon: 'https://res.cloudinary.com/dqj0esw62/image/upload/v1789377429/g1_cdblbk.png'
+  },
+
+  {
+    id: 'ub-tech',
+    label: 'UBTECH',
+    size: NODE_SIZES[4],
+    icon: 'https://res.cloudinary.com/dqj0esw62/image/upload/v1789377537/group-ub-tech_neiodf.png'
+  },
+  {
+    id: 'walker-s2',
+    label: 'Walker S2',
+    size: NODE_SIZES[4],
+    icon: 'https://res.cloudinary.com/dqj0esw62/image/upload/v1789377559/walker-s2_yxtezy.png'
+  },
+  {
+    id: 'cruzr-1y',
+    label: 'Cruzr 1Y',
+    size: NODE_SIZES[4],
+    icon: 'https://res.cloudinary.com/dqj0esw62/image/upload/v1789377555/cruzr-1y_kzh7pv.png'
+  },
+
+  {
+    id: 'x-humanoid',
+    label: 'X Humanoid',
+    size: NODE_SIZES[4],
+    icon: 'https://res.cloudinary.com/dqj0esw62/image/upload/v1789377687/group-x-humanoid_b6imya.png'
+  },
+  {
+    id: 'tien-kung-3.0',
+    label: 'Tien Kung 3.0',
+    size: NODE_SIZES[4],
+    icon: 'https://res.cloudinary.com/dqj0esw62/image/upload/v1789377691/tien-kung-3.0_zakkoc.png'
+  },
+  // --------------------
+
+  {
+    id: 'robot-arm',
+    label: 'Robot Arm',
+    size: NODE_SIZES[3],
+    icon: 'https://res.cloudinary.com/dqj0esw62/image/upload/v1789373728/group-robot-arm_cljx7d.png'
+  },
+  // ? --------------------
+  {
+    id: 'industrial',
+    label: 'Industrial',
+    size: NODE_SIZES[2],
+    icon: 'https://res.cloudinary.com/dqj0esw62/image/upload/v1789373976/group-industrial_mfqysr.png'
+  },
+  {
+    id: 'iiot',
+    label: 'IIoT',
+    size: NODE_SIZES[2],
+    icon: 'https://res.cloudinary.com/dqj0esw62/image/upload/v1789373956/group-iiot_b8iwwf.png'
+  }
+]
+const SKILL_ENGINEERING_NODES: GraphNode[] = [
+  {
+    id: 'group-engineering',
+    label: 'Engineering',
+    size: NODE_SIZES[1],
+    icon: 'https://res.cloudinary.com/dqj0esw62/image/upload/v1789374414/group-engineering_ulyth9.png'
+  },
+  // * ---------- Sup ----------
+  {
+    id: 'mechanical',
+    label: 'Mechanical',
+    size: NODE_SIZES[2],
+    icon: 'https://res.cloudinary.com/dqj0esw62/image/upload/v1789374450/group-mechanical_qksx8r.png'
+  },
+  {
+    id: 'electrical',
+    label: 'Electrical',
+    size: NODE_SIZES[2],
+    icon: 'https://res.cloudinary.com/dqj0esw62/image/upload/v1789374497/group-electrical_fj5ne5.png'
+  },
+  {
+    id: 'automation',
+    label: 'Automation',
+    size: NODE_SIZES[2],
+    icon: 'https://res.cloudinary.com/dqj0esw62/image/upload/v1789374533/group-automation_jjd6ef.png'
+  }
+]
+const SKILL_DESIGN_NODES: GraphNode[] = [
+  {
+    id: 'group-design',
+    label: 'Design',
+    size: NODE_SIZES[1],
+    icon: 'https://res.cloudinary.com/dqj0esw62/image/upload/v1789374858/group-design_dhrsby.png'
+  },
+  // * ---------- Sup ----------
+  {
+    id: 'ux-ui',
+    label: 'UX / UI',
+    size: NODE_SIZES[2],
+    icon: 'https://res.cloudinary.com/dqj0esw62/image/upload/v1789374928/group-uiux_jv7utr.png'
+  },
+  {
+    id: '3d-design',
+    label: '3D Design',
+    size: NODE_SIZES[2],
+    icon: 'https://res.cloudinary.com/dqj0esw62/image/upload/v1789374981/group-3d-design_bb41pm.png'
+  },
+  {
+    id: 'system-design',
+    label: 'System Design',
+    size: NODE_SIZES[2],
+    icon: 'https://res.cloudinary.com/dqj0esw62/image/upload/v1789375046/group-system-design_t281nh.png'
+  }
+]
+const SKILL_LANGUAGE_NODES: GraphNode[] = [
+  {
+    id: 'group-languages',
+    label: 'Languages',
+    size: NODE_SIZES[1],
+    icon: 'https://res.cloudinary.com/dqj0esw62/image/upload/v1789369363/group-languages_eur031.png'
+  },
+  // * ---------- Sup ----------
+  {
+    id: 'thai',
+    label: 'Thai',
+    size: NODE_SIZES[2],
+    icon: 'https://res.cloudinary.com/dqj0esw62/image/upload/v1789369363/group-th_lmhc03.png'
+  },
+  {
+    id: 'chinese',
+    label: 'Chinese',
+    size: NODE_SIZES[2],
+    icon: 'https://res.cloudinary.com/dqj0esw62/image/upload/v1789369362/group-cn_jutdh4.png'
+  },
+  {
+    id: 'english',
+    label: 'English',
+    size: NODE_SIZES[2],
+    icon: 'https://res.cloudinary.com/dqj0esw62/image/upload/v1789369362/group-en_zeyoba.png'
+  }
+]
+const SKILL_TOOL_NODES: GraphNode[] = [
+  {
+    id: 'group-tools',
+    label: 'Tools',
+    size: NODE_SIZES[1],
+    icon: 'https://res.cloudinary.com/dqj0esw62/image/upload/v1789375281/group-tools_ufpzac.png'
+  }
+  // * ---------- Sup ----------
+]
+
+// ! -------------------- Edges --------------------
+const SKILL_AI_EDGES: GraphEdge[] = [
+  {
+    id: 'root-ai',
+    source: 'root-skills',
+    target: 'group-ai',
+    interpolation: 'curved'
+  },
+  // * ---------- Sup ----------
+  {
+    id: 'root-ai-models',
+    source: 'group-ai',
+    target: 'ai-models',
+    interpolation: 'curved'
+  },
+  {
+    id: 'root-speech',
+    source: 'group-ai',
+    target: 'speech',
+    interpolation: 'curved'
+  }
+]
+// * -------------------- Software --------------------
+// ---------- Coding
+const SKILL_CODING_EDGES: GraphEdge[] = [
+  {
+    id: 'root-coding',
+    source: 'group-software',
+    target: 'coding',
+    interpolation: 'curved'
+  },
+  // * ---------- Sup ----------
+  {
+    id: 'root-html',
+    source: 'coding',
+    target: 'html',
+    interpolation: 'curved'
+  },
+  {
+    id: 'root-css',
+    source: 'coding',
+    target: 'css',
+    interpolation: 'curved'
+  },
+  {
+    id: 'root-javascript',
+    source: 'coding',
+    target: 'javascript',
+    interpolation: 'curved'
+  },
+  {
+    id: 'root-typescript',
+    source: 'coding',
+    target: 'typescript',
+    interpolation: 'curved'
+  },
+  {
+    id: 'root-scss',
+    source: 'coding',
+    target: 'scss',
+    interpolation: 'curved'
+  },
+  {
+    id: 'root-sql',
+    source: 'coding',
+    target: 'sql',
+    interpolation: 'curved'
+  },
+  {
+    id: 'root-python',
+    source: 'coding',
+    target: 'python',
+    interpolation: 'curved'
+  },
+  {
+    id: 'root-markdown',
+    source: 'coding',
+    target: 'markdown',
+    interpolation: 'curved'
+  },
+  {
+    id: 'root-php',
+    source: 'coding',
+    target: 'php',
+    interpolation: 'curved'
+  },
+  {
+    id: 'root-rust',
+    source: 'coding',
+    target: 'rust',
+    interpolation: 'curved'
+  },
+  {
+    id: 'root-go',
+    source: 'coding',
+    target: 'go',
+    interpolation: 'curved'
+  },
+  {
+    id: 'root-c',
+    source: 'coding',
+    target: 'c',
+    interpolation: 'curved'
+  }
+]
+// ---------- Front End
+// - UI Framework
+
+const SKILL_UI_FRAMEWORK_EDGES: GraphEdge[] = [
+  {
+    id: 'root-ui-framework',
+    source: 'front-end',
+    target: 'ui-framework',
+    interpolation: 'curved'
+  },
+  // * ---------- Sup ----------
+  {
+    id: 'root-ant-d',
+    source: 'ui-framework',
+    target: 'ant-d',
+    interpolation: 'curved'
+  },
+  {
+    id: 'root-radix',
+    source: 'ui-framework',
+    target: 'radix',
+    interpolation: 'curved'
+  },
+  {
+    id: 'root-chakra',
+    source: 'ui-framework',
+    target: 'chakra',
+    interpolation: 'curved'
+  },
+  {
+    id: 'root-primereact',
+    source: 'ui-framework',
+    target: 'primereact',
+    interpolation: 'curved'
+  },
+  {
+    id: 'root-shadcn',
+    source: 'ui-framework',
+    target: 'shadcn',
+    interpolation: 'curved'
+  },
+  {
+    id: 'root-aceternity',
+    source: 'ui-framework',
+    target: 'aceternity',
+    interpolation: 'curved'
+  },
+  {
+    id: 'root-htmldocs',
+    source: 'ui-framework',
+    target: 'htmldocs',
+    interpolation: 'curved'
+  },
+  {
+    id: 'root-animateicons',
+    source: 'ui-framework',
+    target: 'animateicons',
+    interpolation: 'curved'
+  },
+  {
+    id: 'root-lucide',
+    source: 'ui-framework',
+    target: 'lucide',
+    interpolation: 'curved'
+  },
+  {
+    id: 'root-simpleicons',
+    source: 'ui-framework',
+    target: 'simpleicons',
+    interpolation: 'curved'
+  },
+  {
+    id: 'root-reactbits',
+    source: 'ui-framework',
+    target: 'reactbits',
+    interpolation: 'curved'
+  },
+  {
+    id: 'root-fontawesome',
+    source: 'ui-framework',
+    target: 'fontawesome',
+    interpolation: 'curved'
+  },
+  {
+    id: 'root-starwind',
+    source: 'ui-framework',
+    target: 'starwind',
+    interpolation: 'curved'
+  },
+  {
+    id: 'root-mui',
+    source: 'ui-framework',
+    target: 'mui',
+    interpolation: 'curved'
+  },
+  {
+    id: 'root-mantine',
+    source: 'ui-framework',
+    target: 'mantine',
+    interpolation: 'curved'
+  },
+  {
+    id: 'root-rsuite',
+    source: 'ui-framework',
+    target: 'rsuite',
+    interpolation: 'curved'
+  }
+]
+// - Main
+const SKILL_FRONT_END_EDGES: GraphEdge[] = [
+  {
+    id: 'root-front-end',
+    source: 'group-software',
+    target: 'front-end',
+    interpolation: 'curved'
+  },
+  // * ---------- Sup ----------
+  ...SKILL_UI_FRAMEWORK_EDGES
+]
+// ---------- Main
+const SKILL_SOFTWARE_EDGES: GraphEdge[] = [
+  {
+    id: 'root-software',
+    source: 'root-skills',
+    target: 'group-software',
+    interpolation: 'curved'
+  },
+  // * ---------- Sup ----------
+  ...SKILL_CODING_EDGES,
+  ...SKILL_FRONT_END_EDGES,
+  {
+    id: 'root-back-end',
+    source: 'group-software',
+    target: 'back-end',
+    interpolation: 'curved'
+  },
+  {
+    id: 'root-database',
+    source: 'group-software',
+    target: 'database',
+    interpolation: 'curved'
+  },
+  {
+    id: 'root-devops',
+    source: 'group-software',
+    target: 'devops',
+    interpolation: 'curved'
+  }
+]
+// * -------------------- Hardware --------------------
+const SKILL_HARDWARE_EDGES: GraphEdge[] = [
+  {
+    id: 'root-hardware',
+    source: 'root-skills',
+    target: 'group-hardware',
+    interpolation: 'curved'
+  },
+  // * ---------- Sup ----------
+  {
+    id: 'root-robotics',
+    source: 'group-hardware',
+    target: 'robotics',
+    interpolation: 'curved'
+  },
+  // ? ---------- Sup Robotics ----------
+  {
+    id: 'root-humanoid',
+    source: 'robotics',
+    target: 'humanoid',
+    interpolation: 'curved'
+  },
+  // ---------- Sup Humanoid ----------
+  {
+    id: 'root-soft-bank',
+    source: 'humanoid',
+    target: 'soft-bank',
+    interpolation: 'curved'
+  },
+  {
+    id: 'root-pepper',
+    source: 'soft-bank',
+    target: 'pepper',
+    interpolation: 'curved'
+  },
+  // ----------
+  {
+    id: 'root-unitree',
+    source: 'humanoid',
+    target: 'unitree',
+    interpolation: 'curved'
+  },
+  {
+    id: 'root-g1',
+    source: 'unitree',
+    target: 'g1',
+    interpolation: 'curved'
+  },
+  // ----------
+  {
+    id: 'root-ub-tech',
+    source: 'humanoid',
+    target: 'ub-tech',
+    interpolation: 'curved'
+  },
+  {
+    id: 'root-walker-s2',
+    source: 'ub-tech',
+    target: 'walker-s2',
+    interpolation: 'curved'
+  },
+  {
+    id: 'root-cruzr-1y',
+    source: 'ub-tech',
+    target: 'cruzr-1y',
+    interpolation: 'curved'
+  },
+  // ----------
+  {
+    id: 'root-x-humanoid',
+    source: 'humanoid',
+    target: 'x-humanoid',
+    interpolation: 'curved'
+  },
+  {
+    id: 'root-tien-kung-3.0',
+    source: 'x-humanoid',
+    target: 'tien-kung-3.0',
+    interpolation: 'curved'
+  },
+  // --------------------
+  {
+    id: 'root-robot-arm',
+    source: 'robotics',
+    target: 'robot-arm',
+    interpolation: 'curved'
+  },
+  // ? --------------------
+  {
+    id: 'root-industrial',
+    source: 'group-hardware',
+    target: 'industrial',
+    interpolation: 'curved'
+  },
+  {
+    id: 'root-iiot',
+    source: 'group-hardware',
+    target: 'iiot',
+    interpolation: 'curved'
+  }
+]
+const SKILL_ENGINEERING_EDGES: GraphEdge[] = [
+  {
+    id: 'root-engineering',
+    source: 'root-skills',
+    target: 'group-engineering',
+    interpolation: 'curved'
+  },
+  // * ---------- Sup ----------
+  {
+    id: 'root-mechanical',
+    source: 'group-engineering',
+    target: 'mechanical',
+    interpolation: 'curved'
+  },
+  {
+    id: 'root-electrical',
+    source: 'group-engineering',
+    target: 'electrical',
+    interpolation: 'curved'
+  },
+  {
+    id: 'root-automation',
+    source: 'group-engineering',
+    target: 'automation',
+    interpolation: 'curved'
+  }
+]
+const SKILL_DESIGN_EDGES: GraphEdge[] = [
+  {
+    id: 'root-design',
+    source: 'root-skills',
+    target: 'group-design',
+    interpolation: 'curved'
+  },
+  // * ---------- Sup ----------
+  {
+    id: 'root-ux-ui',
+    source: 'group-design',
+    target: 'ux-ui',
+    interpolation: 'curved'
+  },
+  {
+    id: 'root-3d-design',
+    source: 'group-design',
+    target: '3d-design',
+    interpolation: 'curved'
+  },
+  {
+    id: 'root-system-design',
+    source: 'group-design',
+    target: 'system-design',
+    interpolation: 'curved'
+  }
+]
+const SKILL_LANGUAGE_EDGES: GraphEdge[] = [
+  {
+    id: 'root-languages',
+    source: 'root-skills',
+    target: 'group-languages',
+    interpolation: 'curved'
+  },
+  // * ---------- Sup ----------
+  {
+    id: 'root-th',
+    source: 'group-languages',
+    target: 'thai',
+    interpolation: 'curved'
+  },
+  {
+    id: 'root-chinese',
+    source: 'group-languages',
+    target: 'chinese',
+    interpolation: 'curved'
+  },
+  {
+    id: 'root-english',
+    source: 'group-languages',
+    target: 'english',
+    interpolation: 'curved'
+  }
+]
+const SKILL_TOOL_EDGES: GraphEdge[] = [
+  {
+    id: 'root-tools',
+    source: 'root-skills',
+    target: 'group-tools',
+    interpolation: 'curved'
+  }
+  // * ---------- Sup ----------
+]
+
+// ! -------------------- Export --------------------
+export const SKILL_NODES: GraphNode[] = [
+  {
+    id: 'root-skills',
+    label: 'Skills',
+    size: NODE_SIZES[0],
+    icon: 'https://res.cloudinary.com/dqj0esw62/image/upload/v1789370006/root_ait40s.png'
+  },
+  ...SKILL_AI_NODES,
+  ...SKILL_SOFTWARE_NODES,
+  ...SKILL_HARDWARE_NODES,
+  ...SKILL_ENGINEERING_NODES,
+  ...SKILL_DESIGN_NODES,
+  ...SKILL_LANGUAGE_NODES,
+  ...SKILL_TOOL_NODES
+]
+
+export const SKILL_EDGES: GraphEdge[] = [
+  ...SKILL_AI_EDGES,
+  ...SKILL_SOFTWARE_EDGES,
+  ...SKILL_HARDWARE_EDGES,
+  ...SKILL_ENGINEERING_EDGES,
+  ...SKILL_DESIGN_EDGES,
+  ...SKILL_LANGUAGE_EDGES,
+  ...SKILL_TOOL_EDGES
+]

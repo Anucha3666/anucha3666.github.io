@@ -25,11 +25,13 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang='en'>
+    <html lang='en' className='dark'>
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased w-screen h-screen overflow-hidden`}>
+        className={`${geistSans.variable} ${geistMono.variable} antialiased w-screen h-screen overflow-hidden `}>
         <div className=' w-full h-full min-h-screen overflow-auto relative '>
-          <Navbar />
+          <div className=' hidden'>
+            <Navbar />
+          </div>
           {children}
         </div>
       </body>

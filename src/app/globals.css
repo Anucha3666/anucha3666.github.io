@@ -158,3 +158,7 @@ html {
   color: #ff0000;
   font-style: italic;
 }
+
+.graph-wrapper {
+  background: transparent;
+}

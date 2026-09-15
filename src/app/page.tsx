@@ -1,14 +1,15 @@
 'use client'
 
-import { Footer } from '@/components/layouts'
+import Graph from '@/components/home/section-skills'
+// import { Footer } from '@/components/layouts'
 
-import {
-  SectionAbout,
-  SectionCertifications,
-  SectionExperience,
-  SectionHome,
-  SectionProjects
-} from '@/components/home'
+// import {
+//   SectionAbout,
+//   SectionCertifications,
+//   SectionExperience,
+//   SectionHome,
+//   SectionProjects
+// } from '@/components/home'
 import DynamicBackground from '@/components/layouts/dynamic-background'
 
 export default function Home() {
@@ -16,12 +17,15 @@ export default function Home() {
     <div className=' w-full h-min min-h-full flex flex-col relative'>
       <DynamicBackground />
 
-      <SectionHome />
+      {/* <SectionHome />
+      <SectionAbout />
       <SectionAbout />
       <SectionProjects />
       <SectionExperience />
       <SectionCertifications />
-      <Footer />
+      <Footer /> */}
+
+      <Graph />
     </div>
   )
 }
