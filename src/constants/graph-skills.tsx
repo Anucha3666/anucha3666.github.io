@@ -198,40 +198,6 @@ const SKILL_STYLING_NODES: GraphNode[] = [
     icon: 'https://res.cloudinary.com/dqj0esw62/image/upload/v1789445749/bootstrap_w3datf.png'
   }
 ]
-// - State
-const SKILL_STATE_NODES: GraphNode[] = [
-  {
-    id: 'state',
-    label: 'State',
-    size: NODE_SIZES[2],
-    icon: 'https://res.cloudinary.com/dqj0esw62/image/upload/v1789446061/group-frontend-state_uikdjo.png'
-  },
-  // * ---------- Sup ----------
-  {
-    id: 'zustand',
-    label: 'Zustand',
-    size: NODE_SIZES[3],
-    icon: 'https://res.cloudinary.com/dqj0esw62/image/upload/v1789446287/zustand_hcj9rd.png'
-  },
-  {
-    id: 'jotai',
-    label: 'Jotai',
-    size: NODE_SIZES[3],
-    icon: 'https://res.cloudinary.com/dqj0esw62/image/upload/v1789446262/jotai_ahxfu9.png'
-  },
-  {
-    id: 'nanostores',
-    label: 'Nano Stores',
-    size: NODE_SIZES[3],
-    icon: 'https://res.cloudinary.com/dqj0esw62/image/upload/v1789446271/nanostores_dtqwzw.png'
-  },
-  {
-    id: 'redux-toolkit',
-    label: 'Redux Toolkit',
-    size: NODE_SIZES[3],
-    icon: 'https://res.cloudinary.com/dqj0esw62/image/upload/v1789446279/redux-toolkit_ue6sez.png'
-  }
-]
 // - UI Framework
 const SKILL_UI_FRAMEWORK_NODES: GraphNode[] = [
   {
@@ -338,6 +304,57 @@ const SKILL_UI_FRAMEWORK_NODES: GraphNode[] = [
     icon: 'https://res.cloudinary.com/dqj0esw62/image/upload/v1789442956/rsuite_zmei4x.png'
   }
 ]
+// - State
+const SKILL_STATE_NODES: GraphNode[] = [
+  {
+    id: 'state',
+    label: 'State',
+    size: NODE_SIZES[2],
+    icon: 'https://res.cloudinary.com/dqj0esw62/image/upload/v1789446061/group-frontend-state_uikdjo.png'
+  },
+  // * ---------- Sup ----------
+  {
+    id: 'zustand',
+    label: 'Zustand',
+    size: NODE_SIZES[3],
+    icon: 'https://res.cloudinary.com/dqj0esw62/image/upload/v1789446287/zustand_hcj9rd.png'
+  },
+  {
+    id: 'jotai',
+    label: 'Jotai',
+    size: NODE_SIZES[3],
+    icon: 'https://res.cloudinary.com/dqj0esw62/image/upload/v1789446262/jotai_ahxfu9.png'
+  },
+  {
+    id: 'nanostores',
+    label: 'Nano Stores',
+    size: NODE_SIZES[3],
+    icon: 'https://res.cloudinary.com/dqj0esw62/image/upload/v1789446271/nanostores_dtqwzw.png'
+  },
+  {
+    id: 'redux-toolkit',
+    label: 'Redux Toolkit',
+    size: NODE_SIZES[3],
+    icon: 'https://res.cloudinary.com/dqj0esw62/image/upload/v1789446279/redux-toolkit_ue6sez.png'
+  }
+]
+// - Data
+const SKILL_DATA_NODES: GraphNode[] = [
+  {
+    id: 'data',
+    label: 'Data',
+    size: NODE_SIZES[2],
+    icon: 'https://res.cloudinary.com/dqj0esw62/image/upload/v1789446458/group-frontend-data_rryjbm.png'
+  },
+  // * ---------- Sup ----------
+  {
+    id: 'tanstack',
+    label: 'Tan Stack',
+    size: NODE_SIZES[3],
+    icon: 'https://res.cloudinary.com/dqj0esw62/image/upload/v1789446493/tanstack_oged1b.png'
+  }
+]
+
 // - Main
 const SKILL_FRONT_END_NODES: GraphNode[] = [
   {
@@ -349,8 +366,9 @@ const SKILL_FRONT_END_NODES: GraphNode[] = [
   ...SKILL_FRAMEWORK_NODES,
   ...SKILL_BUILD_TOOL_NODES,
   ...SKILL_STYLING_NODES,
+  ...SKILL_UI_FRAMEWORK_NODES,
   ...SKILL_STATE_NODES,
-  ...SKILL_UI_FRAMEWORK_NODES
+  ...SKILL_DATA_NODES
 ]
 // ---------- Main
 const SKILL_SOFTWARE_NODES: GraphNode[] = [
@@ -772,40 +790,6 @@ const SKILL_STYLING_EDGES: GraphEdge[] = [
     interpolation: 'curved'
   }
 ]
-// - State
-const SKILL_STATE_EDGES: GraphEdge[] = [
-  {
-    id: 'root-state',
-    source: 'front-end',
-    target: 'state',
-    interpolation: 'curved'
-  },
-  // * ---------- Sup ----------
-  {
-    id: 'root-zustand',
-    source: 'state',
-    target: 'zustand',
-    interpolation: 'curved'
-  },
-  {
-    id: 'root-jotai',
-    source: 'state',
-    target: 'jotai',
-    interpolation: 'curved'
-  },
-  {
-    id: 'root-nanostores',
-    source: 'state',
-    target: 'nanostores',
-    interpolation: 'curved'
-  },
-  {
-    id: 'root-redux-toolkit',
-    source: 'state',
-    target: 'redux-toolkit',
-    interpolation: 'curved'
-  }
-]
 // - UI Framework
 const SKILL_UI_FRAMEWORK_EDGES: GraphEdge[] = [
   {
@@ -912,6 +896,57 @@ const SKILL_UI_FRAMEWORK_EDGES: GraphEdge[] = [
     interpolation: 'curved'
   }
 ]
+// - State
+const SKILL_STATE_EDGES: GraphEdge[] = [
+  {
+    id: 'root-state',
+    source: 'front-end',
+    target: 'state',
+    interpolation: 'curved'
+  },
+  // * ---------- Sup ----------
+  {
+    id: 'root-zustand',
+    source: 'state',
+    target: 'zustand',
+    interpolation: 'curved'
+  },
+  {
+    id: 'root-jotai',
+    source: 'state',
+    target: 'jotai',
+    interpolation: 'curved'
+  },
+  {
+    id: 'root-nanostores',
+    source: 'state',
+    target: 'nanostores',
+    interpolation: 'curved'
+  },
+  {
+    id: 'root-redux-toolkit',
+    source: 'state',
+    target: 'redux-toolkit',
+    interpolation: 'curved'
+  }
+]
+// - Data
+const SKILL_DATA_EDGES: GraphEdge[] = [
+  {
+    id: 'root-data',
+    source: 'front-end',
+    target: 'data',
+    interpolation: 'curved'
+  },
+  // * ---------- Sup ----------
+  {
+    id: 'root-tanstack',
+    source: 'data',
+    target: 'tanstack',
+    interpolation: 'curved'
+  }
+]
+
 // - Main
 const SKILL_FRONT_END_EDGES: GraphEdge[] = [
   {
@@ -924,8 +959,9 @@ const SKILL_FRONT_END_EDGES: GraphEdge[] = [
   ...SKILL_FRAMEWORK_EDGES,
   ...SKILL_BUILD_TOOL_EDGES,
   ...SKILL_STYLING_EDGES,
+  ...SKILL_UI_FRAMEWORK_EDGES,
   ...SKILL_STATE_EDGES,
-  ...SKILL_UI_FRAMEWORK_EDGES
+  ...SKILL_DATA_EDGES
 ]
 // ---------- Main
 const SKILL_SOFTWARE_EDGES: GraphEdge[] = [
