@@ -354,7 +354,58 @@ const SKILL_DATA_NODES: GraphNode[] = [
     icon: 'https://res.cloudinary.com/dqj0esw62/image/upload/v1789446493/tanstack_oged1b.png'
   }
 ]
-
+// - Visualization
+const SKILL_VISUALIZATION_NODES: GraphNode[] = [
+  {
+    id: 'visualization',
+    label: 'Visualization',
+    size: NODE_SIZES[2],
+    icon: 'https://res.cloudinary.com/dqj0esw62/image/upload/v1789446997/group-frontend-visualization_c88wf0.png'
+  },
+  // * ---------- Sup ----------
+  {
+    id: 'three.js',
+    label: 'Three.js',
+    size: NODE_SIZES[3],
+    icon: 'https://res.cloudinary.com/dqj0esw62/image/upload/v1789447038/three.js_arkek7.png'
+  },
+  {
+    id: 'apexcharts',
+    label: 'Apex Charts',
+    size: NODE_SIZES[3],
+    icon: 'https://res.cloudinary.com/dqj0esw62/image/upload/v1789446793/apexcharts_ptyv8u.png'
+  },
+  {
+    id: 'react-chartjs-2',
+    label: 'React Chart.js 2',
+    size: NODE_SIZES[3],
+    icon: 'https://res.cloudinary.com/dqj0esw62/image/upload/v1789447006/react-chartjs-2_hzvtbd.png'
+  },
+  {
+    id: 'chartjs',
+    label: 'Chart.js',
+    size: NODE_SIZES[3],
+    icon: 'https://res.cloudinary.com/dqj0esw62/image/upload/v1789446984/chartjs_k0qlz7.png'
+  },
+  {
+    id: 'recharts',
+    label: 'Recharts',
+    size: NODE_SIZES[3],
+    icon: 'https://res.cloudinary.com/dqj0esw62/image/upload/v1789447025/recharts_qveeaj.png'
+  },
+  {
+    id: 'canvasjs',
+    label: 'Canvas.js',
+    size: NODE_SIZES[3],
+    icon: 'https://res.cloudinary.com/dqj0esw62/image/upload/v1789446852/canvasjs_simpwh.png'
+  },
+  {
+    id: 'reagraph',
+    label: 'Reagraph',
+    size: NODE_SIZES[3],
+    icon: 'https://res.cloudinary.com/dqj0esw62/image/upload/v1789447015/reagraph_yxzpdn.png'
+  }
+]
 // - Main
 const SKILL_FRONT_END_NODES: GraphNode[] = [
   {
@@ -368,7 +419,8 @@ const SKILL_FRONT_END_NODES: GraphNode[] = [
   ...SKILL_STYLING_NODES,
   ...SKILL_UI_FRAMEWORK_NODES,
   ...SKILL_STATE_NODES,
-  ...SKILL_DATA_NODES
+  ...SKILL_DATA_NODES,
+  ...SKILL_VISUALIZATION_NODES
 ]
 // ---------- Main
 const SKILL_SOFTWARE_NODES: GraphNode[] = [
@@ -946,7 +998,58 @@ const SKILL_DATA_EDGES: GraphEdge[] = [
     interpolation: 'curved'
   }
 ]
-
+// - Visualization
+const SKILL_VISUALIZATION_EDGES: GraphEdge[] = [
+  {
+    id: 'root-visualization',
+    source: 'front-end',
+    target: 'visualization',
+    interpolation: 'curved'
+  },
+  // * ---------- Sup ----------
+  {
+    id: 'root-three.js',
+    source: 'visualization',
+    target: 'three.js',
+    interpolation: 'curved'
+  },
+  {
+    id: 'root-apexcharts',
+    source: 'visualization',
+    target: 'apexcharts',
+    interpolation: 'curved'
+  },
+  {
+    id: 'root-react-chartjs-2',
+    source: 'visualization',
+    target: 'react-chartjs-2',
+    interpolation: 'curved'
+  },
+  {
+    id: 'root-chartjs',
+    source: 'visualization',
+    target: 'chartjs',
+    interpolation: 'curved'
+  },
+  {
+    id: 'root-recharts',
+    source: 'visualization',
+    target: 'recharts',
+    interpolation: 'curved'
+  },
+  {
+    id: 'root-canvasjs',
+    source: 'visualization',
+    target: 'canvasjs',
+    interpolation: 'curved'
+  },
+  {
+    id: 'root-reagraph',
+    source: 'visualization',
+    target: 'reagraph',
+    interpolation: 'curved'
+  }
+]
 // - Main
 const SKILL_FRONT_END_EDGES: GraphEdge[] = [
   {
@@ -961,7 +1064,8 @@ const SKILL_FRONT_END_EDGES: GraphEdge[] = [
   ...SKILL_STYLING_EDGES,
   ...SKILL_UI_FRAMEWORK_EDGES,
   ...SKILL_STATE_EDGES,
-  ...SKILL_DATA_EDGES
+  ...SKILL_DATA_EDGES,
+  ...SKILL_VISUALIZATION_EDGES
 ]
 // ---------- Main
 const SKILL_SOFTWARE_EDGES: GraphEdge[] = [
