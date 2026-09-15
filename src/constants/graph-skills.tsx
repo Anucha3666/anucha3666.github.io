@@ -176,6 +176,28 @@ const SKILL_BUILD_TOOL_NODES: GraphNode[] = [
     icon: 'https://res.cloudinary.com/dqj0esw62/image/upload/v1789445225/vite_kjmuzx.png'
   }
 ]
+// - Styling
+const SKILL_STYLING_NODES: GraphNode[] = [
+  {
+    id: 'styling',
+    label: 'Styling',
+    size: NODE_SIZES[2],
+    icon: 'https://res.cloudinary.com/dqj0esw62/image/upload/v1789445754/group-frontend-styling_r0sms1.png'
+  },
+  // * ---------- Sup ----------
+  {
+    id: 'tailwind',
+    label: 'Tailwind',
+    size: NODE_SIZES[3],
+    icon: 'https://res.cloudinary.com/dqj0esw62/image/upload/v1789445838/tailwind_i8ihyd.png'
+  },
+  {
+    id: 'bootstrap',
+    label: 'Bootstrap',
+    size: NODE_SIZES[3],
+    icon: 'https://res.cloudinary.com/dqj0esw62/image/upload/v1789445749/bootstrap_w3datf.png'
+  }
+]
 // - UI Framework
 const SKILL_UI_FRAMEWORK_NODES: GraphNode[] = [
   {
@@ -292,6 +314,7 @@ const SKILL_FRONT_END_NODES: GraphNode[] = [
   },
   ...SKILL_FRAMEWORK_NODES,
   ...SKILL_BUILD_TOOL_NODES,
+  ...SKILL_STYLING_NODES,
   ...SKILL_UI_FRAMEWORK_NODES
 ]
 // ---------- Main
@@ -692,6 +715,28 @@ const SKILL_BUILD_TOOL_EDGES: GraphEdge[] = [
     interpolation: 'curved'
   }
 ]
+// - Styling
+const SKILL_STYLING_EDGES: GraphEdge[] = [
+  {
+    id: 'root-styling',
+    source: 'front-end',
+    target: 'styling',
+    interpolation: 'curved'
+  },
+  // * ---------- Sup ----------
+  {
+    id: 'root-tailwind',
+    source: 'styling',
+    target: 'tailwind',
+    interpolation: 'curved'
+  },
+  {
+    id: 'root-bootstrap',
+    source: 'styling',
+    target: 'bootstrap',
+    interpolation: 'curved'
+  }
+]
 // - UI Framework
 const SKILL_UI_FRAMEWORK_EDGES: GraphEdge[] = [
   {
@@ -809,6 +854,7 @@ const SKILL_FRONT_END_EDGES: GraphEdge[] = [
   // * ---------- Sup ----------
   ...SKILL_FRAMEWORK_EDGES,
   ...SKILL_BUILD_TOOL_EDGES,
+  ...SKILL_STYLING_EDGES,
   ...SKILL_UI_FRAMEWORK_EDGES
 ]
 // ---------- Main
