@@ -107,6 +107,59 @@ const SKILL_SOFTWARE_CODING_NODES: GraphNode[] = [
   }
 ]
 // ---------- Front End
+// - Framework
+const SKILL_FRAMEWORK_NODES: GraphNode[] = [
+  {
+    id: 'frameworks',
+    label: 'Frameworks',
+    size: NODE_SIZES[2],
+    icon: 'https://res.cloudinary.com/dqj0esw62/image/upload/v1789444176/group-frontend-frameworks_iz24wr.png'
+  },
+  // * ---------- Sup ----------
+  {
+    id: 'react',
+    label: 'React',
+    size: NODE_SIZES[3],
+    icon: 'https://res.cloudinary.com/dqj0esw62/image/upload/v1789444183/react_oq9aru.png'
+  },
+  {
+    id: 'angular',
+    label: 'Angular',
+    size: NODE_SIZES[3],
+    icon: 'https://res.cloudinary.com/dqj0esw62/image/upload/v1789444170/angular_imiefb.png'
+  },
+  {
+    id: 'vue',
+    label: 'Vue.js',
+    size: NODE_SIZES[3],
+    icon: 'https://res.cloudinary.com/dqj0esw62/image/upload/v1789444189/vue.js_l7l3ru.png'
+  },
+  {
+    id: 'meta-framework',
+    label: 'Meta Framework',
+    size: NODE_SIZES[3],
+    icon: 'https://res.cloudinary.com/dqj0esw62/image/upload/v1789444280/group-frontend-meta-frameworks_ncfscs.png'
+  },
+  // - Sup Meta Framework
+  {
+    id: 'next',
+    label: 'Next.js',
+    size: NODE_SIZES[4],
+    icon: 'https://res.cloudinary.com/dqj0esw62/image/upload/v1789444239/next.js_fgknl1.png'
+  },
+  {
+    id: 'astro',
+    label: 'Astro',
+    size: NODE_SIZES[4],
+    icon: 'https://res.cloudinary.com/dqj0esw62/image/upload/v1789444216/astro_rwjfmn.png'
+  },
+  {
+    id: 'nuxt',
+    label: 'Nuxt.js',
+    size: NODE_SIZES[4],
+    icon: 'https://res.cloudinary.com/dqj0esw62/image/upload/v1789444246/nuxt.js_ivagrq.png'
+  }
+]
 // - UI Framework
 const SKILL_UI_FRAMEWORK_NODES: GraphNode[] = [
   {
@@ -214,7 +267,16 @@ const SKILL_UI_FRAMEWORK_NODES: GraphNode[] = [
   }
 ]
 // - Main
-const SKILL_FRONT_END_NODES: GraphNode[] = [...SKILL_UI_FRAMEWORK_NODES]
+const SKILL_FRONT_END_NODES: GraphNode[] = [
+  {
+    id: 'front-end',
+    label: 'Front End',
+    size: NODE_SIZES[2],
+    icon: 'https://res.cloudinary.com/dqj0esw62/image/upload/v1789371261/group-frontend_pd2txq.png'
+  },
+  ...SKILL_UI_FRAMEWORK_NODES,
+  ...SKILL_FRAMEWORK_NODES
+]
 // ---------- Main
 const SKILL_SOFTWARE_NODES: GraphNode[] = [
   {
@@ -544,8 +606,60 @@ const SKILL_CODING_EDGES: GraphEdge[] = [
   }
 ]
 // ---------- Front End
+// - Frameworks
+const SKILL_FRAMEWORK_EDGES: GraphEdge[] = [
+  {
+    id: 'root-frameworks',
+    source: 'front-end',
+    target: 'frameworks',
+    interpolation: 'curved'
+  },
+  // * ---------- Sup ----------
+  {
+    id: 'root-react',
+    source: 'frameworks',
+    target: 'react',
+    interpolation: 'curved'
+  },
+  {
+    id: 'root-angular',
+    source: 'frameworks',
+    target: 'angular',
+    interpolation: 'curved'
+  },
+  {
+    id: 'root-vue',
+    source: 'frameworks',
+    target: 'vue',
+    interpolation: 'curved'
+  },
+  {
+    id: 'root-meta-framework',
+    source: 'frameworks',
+    target: 'meta-framework',
+    interpolation: 'curved'
+  },
+  // - Sup Meta Framework
+  {
+    id: 'root-next',
+    source: 'meta-framework',
+    target: 'next',
+    interpolation: 'curved'
+  },
+  {
+    id: 'root-astro',
+    source: 'meta-framework',
+    target: 'astro',
+    interpolation: 'curved'
+  },
+  {
+    id: 'root-nuxt',
+    source: 'meta-framework',
+    target: 'nuxt',
+    interpolation: 'curved'
+  }
+]
 // - UI Framework
-
 const SKILL_UI_FRAMEWORK_EDGES: GraphEdge[] = [
   {
     id: 'root-ui-framework',
@@ -660,6 +774,7 @@ const SKILL_FRONT_END_EDGES: GraphEdge[] = [
     interpolation: 'curved'
   },
   // * ---------- Sup ----------
+  ...SKILL_FRAMEWORK_EDGES,
   ...SKILL_UI_FRAMEWORK_EDGES
 ]
 // ---------- Main
