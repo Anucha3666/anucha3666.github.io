@@ -1,5 +1,5 @@
 import { GraphEdge, GraphNode } from 'reagraph'
-const NODE_SIZES: number[] = [120, 100, 80, 60]
+const NODE_SIZES: number[] = [160, 140, 120, 100, 90]
 
 // ! -------------------- Nodes --------------------
 const HOBBIE_SPORT_NODES: GraphNode[] = [

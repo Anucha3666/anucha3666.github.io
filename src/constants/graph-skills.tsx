@@ -1,5 +1,5 @@
 import { GraphEdge, GraphNode } from 'reagraph'
-const NODE_SIZES: number[] = [120, 100, 80, 60, 50]
+const NODE_SIZES: number[] = [160, 140, 120, 100, 90]
 
 // ! -------------------- Nodes --------------------
 const SKILL_AI_NODES: GraphNode[] = [
@@ -174,6 +174,12 @@ const SKILL_BUILD_TOOL_NODES: GraphNode[] = [
     label: 'Vite',
     size: NODE_SIZES[3],
     icon: 'https://res.cloudinary.com/dqj0esw62/image/upload/v1789445225/vite_kjmuzx.png'
+  },
+  {
+    id: 'rsbuild',
+    label: 'Rsbuild',
+    size: NODE_SIZES[3],
+    icon: 'https://res.cloudinary.com/dqj0esw62/image/upload/v1789454479/rebuild_keuome.png'
   }
 ]
 // - Styling
@@ -818,6 +824,12 @@ const SKILL_BUILD_TOOL_EDGES: GraphEdge[] = [
     source: 'build-tools',
     target: 'vite',
     interpolation: 'curved'
+  },
+  {
+    id: 'root-rsbuild',
+    source: 'build-tools',
+    target: 'rsbuild',
+    interpolation: 'curved'
   }
 ]
 // - Styling
@@ -1289,6 +1301,634 @@ const SKILL_TOOL_EDGES: GraphEdge[] = [
   // * ---------- Sup ----------
 ]
 
+// ! -------------------- Cross Skill Relations --------------------
+const SKILL_RELATION_EDGES: GraphEdge[] = [
+  {
+    id: 'relation-html-css',
+    source: 'html',
+    target: 'css',
+    interpolation: 'curved'
+  },
+  {
+    id: 'relation-html-javascript',
+    source: 'html',
+    target: 'javascript',
+    interpolation: 'curved'
+  },
+  {
+    id: 'relation-html-htmldocs',
+    source: 'html',
+    target: 'htmldocs',
+    interpolation: 'curved'
+  },
+  {
+    id: 'relation-css-scss',
+    source: 'css',
+    target: 'scss',
+    interpolation: 'curved'
+  },
+  {
+    id: 'relation-css-tailwind',
+    source: 'css',
+    target: 'tailwind',
+    interpolation: 'curved'
+  },
+  {
+    id: 'relation-css-bootstrap',
+    source: 'css',
+    target: 'bootstrap',
+    interpolation: 'curved'
+  },
+  {
+    id: 'relation-css-chakra',
+    source: 'css',
+    target: 'chakra',
+    interpolation: 'curved'
+  },
+  {
+    id: 'relation-javascript-typescript',
+    source: 'javascript',
+    target: 'typescript',
+    interpolation: 'curved'
+  },
+  {
+    id: 'relation-javascript-react',
+    source: 'javascript',
+    target: 'react',
+    interpolation: 'curved'
+  },
+  {
+    id: 'relation-typescript-react',
+    source: 'typescript',
+    target: 'react',
+    interpolation: 'curved'
+  },
+  {
+    id: 'relation-typescript-angular',
+    source: 'typescript',
+    target: 'angular',
+    interpolation: 'curved'
+  },
+  {
+    id: 'relation-typescript-vue',
+    source: 'typescript',
+    target: 'vue',
+    interpolation: 'curved'
+  },
+  {
+    id: 'relation-typescript-next',
+    source: 'typescript',
+    target: 'next',
+    interpolation: 'curved'
+  },
+  {
+    id: 'relation-typescript-vite',
+    source: 'typescript',
+    target: 'vite',
+    interpolation: 'curved'
+  },
+  {
+    id: 'relation-typescript-rsbuild',
+    source: 'typescript',
+    target: 'rsbuild',
+    interpolation: 'curved'
+  },
+  {
+    id: 'relation-react-next',
+    source: 'react',
+    target: 'next',
+    interpolation: 'curved'
+  },
+  {
+    id: 'relation-react-vite',
+    source: 'react',
+    target: 'vite',
+    interpolation: 'curved'
+  },
+  {
+    id: 'relation-react-rsbuild',
+    source: 'react',
+    target: 'rsbuild',
+    interpolation: 'curved'
+  },
+  {
+    id: 'relation-react-chakra',
+    source: 'react',
+    target: 'chakra',
+    interpolation: 'curved'
+  },
+  {
+    id: 'relation-react-ant-d',
+    source: 'react',
+    target: 'ant-d',
+    interpolation: 'curved'
+  },
+  {
+    id: 'relation-react-radix',
+    source: 'react',
+    target: 'radix',
+    interpolation: 'curved'
+  },
+  {
+    id: 'relation-react-primereact',
+    source: 'react',
+    target: 'primereact',
+    interpolation: 'curved'
+  },
+  {
+    id: 'relation-react-shadcn',
+    source: 'react',
+    target: 'shadcn',
+    interpolation: 'curved'
+  },
+  {
+    id: 'relation-react-aceternity',
+    source: 'react',
+    target: 'aceternity',
+    interpolation: 'curved'
+  },
+  {
+    id: 'relation-react-reactbits',
+    source: 'react',
+    target: 'reactbits',
+    interpolation: 'curved'
+  },
+  {
+    id: 'relation-react-mui',
+    source: 'react',
+    target: 'mui',
+    interpolation: 'curved'
+  },
+  {
+    id: 'relation-react-mantine',
+    source: 'react',
+    target: 'mantine',
+    interpolation: 'curved'
+  },
+  {
+    id: 'relation-react-rsuite',
+    source: 'react',
+    target: 'rsuite',
+    interpolation: 'curved'
+  },
+  {
+    id: 'relation-react-zustand',
+    source: 'react',
+    target: 'zustand',
+    interpolation: 'curved'
+  },
+  {
+    id: 'relation-react-jotai',
+    source: 'react',
+    target: 'jotai',
+    interpolation: 'curved'
+  },
+  {
+    id: 'relation-react-redux-toolkit',
+    source: 'react',
+    target: 'redux-toolkit',
+    interpolation: 'curved'
+  },
+  {
+    id: 'relation-react-tanstack',
+    source: 'react',
+    target: 'tanstack',
+    interpolation: 'curved'
+  },
+  {
+    id: 'relation-react-reagraph',
+    source: 'react',
+    target: 'reagraph',
+    interpolation: 'curved'
+  },
+  {
+    id: 'relation-react-recharts',
+    source: 'react',
+    target: 'recharts',
+    interpolation: 'curved'
+  },
+  {
+    id: 'relation-react-react-chartjs-2',
+    source: 'react',
+    target: 'react-chartjs-2',
+    interpolation: 'curved'
+  },
+  {
+    id: 'relation-react-three.js',
+    source: 'react',
+    target: 'three.js',
+    interpolation: 'curved'
+  },
+  {
+    id: 'relation-vue-nuxt',
+    source: 'vue',
+    target: 'nuxt',
+    interpolation: 'curved'
+  },
+  {
+    id: 'relation-next-tailwind',
+    source: 'next',
+    target: 'tailwind',
+    interpolation: 'curved'
+  },
+  {
+    id: 'relation-next-chakra',
+    source: 'next',
+    target: 'chakra',
+    interpolation: 'curved'
+  },
+  {
+    id: 'relation-next-shadcn',
+    source: 'next',
+    target: 'shadcn',
+    interpolation: 'curved'
+  },
+  {
+    id: 'relation-next-radix',
+    source: 'next',
+    target: 'radix',
+    interpolation: 'curved'
+  },
+  {
+    id: 'relation-next-recharts',
+    source: 'next',
+    target: 'recharts',
+    interpolation: 'curved'
+  },
+  {
+    id: 'relation-next-zustand',
+    source: 'next',
+    target: 'zustand',
+    interpolation: 'curved'
+  },
+  {
+    id: 'relation-vite-react',
+    source: 'vite',
+    target: 'react',
+    interpolation: 'curved'
+  },
+  {
+    id: 'relation-rsbuild-react',
+    source: 'rsbuild',
+    target: 'react',
+    interpolation: 'curved'
+  },
+  {
+    id: 'relation-vite-vue',
+    source: 'vite',
+    target: 'vue',
+    interpolation: 'curved'
+  },
+  {
+    id: 'relation-rsbuild-vue',
+    source: 'rsbuild',
+    target: 'vue',
+    interpolation: 'curved'
+  },
+  {
+    id: 'relation-vite-typescript',
+    source: 'vite',
+    target: 'typescript',
+    interpolation: 'curved'
+  },
+  {
+    id: 'relation-rsbuild-typescript',
+    source: 'rsbuild',
+    target: 'typescript',
+    interpolation: 'curved'
+  },
+  {
+    id: 'relation-tailwind-shadcn',
+    source: 'tailwind',
+    target: 'shadcn',
+    interpolation: 'curved'
+  },
+  {
+    id: 'relation-tailwind-aceternity',
+    source: 'tailwind',
+    target: 'aceternity',
+    interpolation: 'curved'
+  },
+  {
+    id: 'relation-tailwind-reactbits',
+    source: 'tailwind',
+    target: 'reactbits',
+    interpolation: 'curved'
+  },
+  {
+    id: 'relation-tailwind-starwind',
+    source: 'tailwind',
+    target: 'starwind',
+    interpolation: 'curved'
+  },
+  {
+    id: 'relation-tailwind-next',
+    source: 'tailwind',
+    target: 'next',
+    interpolation: 'curved'
+  },
+  {
+    id: 'relation-scss-bootstrap',
+    source: 'scss',
+    target: 'bootstrap',
+    interpolation: 'curved'
+  },
+  {
+    id: 'relation-radix-shadcn',
+    source: 'radix',
+    target: 'shadcn',
+    interpolation: 'curved'
+  },
+  {
+    id: 'relation-radix-aceternity',
+    source: 'radix',
+    target: 'aceternity',
+    interpolation: 'curved'
+  },
+  {
+    id: 'relation-lucide-shadcn',
+    source: 'lucide',
+    target: 'shadcn',
+    interpolation: 'curved'
+  },
+  {
+    id: 'relation-lucide-aceternity',
+    source: 'lucide',
+    target: 'aceternity',
+    interpolation: 'curved'
+  },
+  {
+    id: 'relation-lucide-reactbits',
+    source: 'lucide',
+    target: 'reactbits',
+    interpolation: 'curved'
+  },
+  {
+    id: 'relation-simpleicons-react',
+    source: 'simpleicons',
+    target: 'react',
+    interpolation: 'curved'
+  },
+  {
+    id: 'relation-fontawesome-react',
+    source: 'fontawesome',
+    target: 'react',
+    interpolation: 'curved'
+  },
+  {
+    id: 'relation-animateicons-react',
+    source: 'animateicons',
+    target: 'react',
+    interpolation: 'curved'
+  },
+  {
+    id: 'relation-chartjs-react-chartjs-2',
+    source: 'chartjs',
+    target: 'react-chartjs-2',
+    interpolation: 'curved'
+  },
+  {
+    id: 'relation-react-chartjs-2-react',
+    source: 'react-chartjs-2',
+    target: 'react',
+    interpolation: 'curved'
+  },
+  {
+    id: 'relation-recharts-react',
+    source: 'recharts',
+    target: 'react',
+    interpolation: 'curved'
+  },
+  {
+    id: 'relation-apexcharts-react',
+    source: 'apexcharts',
+    target: 'react',
+    interpolation: 'curved'
+  },
+  {
+    id: 'relation-canvasjs-react',
+    source: 'canvasjs',
+    target: 'react',
+    interpolation: 'curved'
+  },
+  {
+    id: 'relation-three.js-react',
+    source: 'three.js',
+    target: 'react',
+    interpolation: 'curved'
+  },
+  {
+    id: 'relation-reagraph-react',
+    source: 'reagraph',
+    target: 'react',
+    interpolation: 'curved'
+  },
+  {
+    id: 'relation-typescript-zustand',
+    source: 'typescript',
+    target: 'zustand',
+    interpolation: 'curved'
+  },
+  {
+    id: 'relation-typescript-jotai',
+    source: 'typescript',
+    target: 'jotai',
+    interpolation: 'curved'
+  },
+  {
+    id: 'relation-typescript-redux-toolkit',
+    source: 'typescript',
+    target: 'redux-toolkit',
+    interpolation: 'curved'
+  },
+  {
+    id: 'relation-typescript-tanstack',
+    source: 'typescript',
+    target: 'tanstack',
+    interpolation: 'curved'
+  },
+  {
+    id: 'relation-typescript-recharts',
+    source: 'typescript',
+    target: 'recharts',
+    interpolation: 'curved'
+  },
+  {
+    id: 'relation-typescript-react-chartjs-2',
+    source: 'typescript',
+    target: 'react-chartjs-2',
+    interpolation: 'curved'
+  },
+  {
+    id: 'relation-typescript-three.js',
+    source: 'typescript',
+    target: 'three.js',
+    interpolation: 'curved'
+  },
+  {
+    id: 'relation-typescript-reagraph',
+    source: 'typescript',
+    target: 'reagraph',
+    interpolation: 'curved'
+  },
+  {
+    id: 'relation-javascript-vue',
+    source: 'javascript',
+    target: 'vue',
+    interpolation: 'curved'
+  },
+  {
+    id: 'relation-javascript-angular',
+    source: 'javascript',
+    target: 'angular',
+    interpolation: 'curved'
+  },
+  {
+    id: 'relation-javascript-vite',
+    source: 'javascript',
+    target: 'vite',
+    interpolation: 'curved'
+  },
+  {
+    id: 'relation-javascript-rsbuild',
+    source: 'javascript',
+    target: 'rsbuild',
+    interpolation: 'curved'
+  },
+  {
+    id: 'relation-sql-database',
+    source: 'sql',
+    target: 'database',
+    interpolation: 'curved'
+  },
+  {
+    id: 'relation-python-ai-models',
+    source: 'python',
+    target: 'ai-models',
+    interpolation: 'curved'
+  },
+  {
+    id: 'relation-python-speech',
+    source: 'python',
+    target: 'speech',
+    interpolation: 'curved'
+  },
+  {
+    id: 'relation-c-robotics',
+    source: 'c',
+    target: 'robotics',
+    interpolation: 'curved'
+  },
+  {
+    id: 'relation-rust-robotics',
+    source: 'rust',
+    target: 'robotics',
+    interpolation: 'curved'
+  },
+  {
+    id: 'relation-go-back-end',
+    source: 'go',
+    target: 'back-end',
+    interpolation: 'curved'
+  },
+  {
+    id: 'relation-php-back-end',
+    source: 'php',
+    target: 'back-end',
+    interpolation: 'curved'
+  },
+  {
+    id: 'relation-automation-robotics',
+    source: 'automation',
+    target: 'robotics',
+    interpolation: 'curved'
+  },
+  {
+    id: 'relation-electrical-robotics',
+    source: 'electrical',
+    target: 'robotics',
+    interpolation: 'curved'
+  },
+  {
+    id: 'relation-mechanical-robot-arm',
+    source: 'mechanical',
+    target: 'robot-arm',
+    interpolation: 'curved'
+  },
+  {
+    id: 'relation-robotics-industrial',
+    source: 'robotics',
+    target: 'industrial',
+    interpolation: 'curved'
+  },
+  {
+    id: 'relation-robotics-iiot',
+    source: 'robotics',
+    target: 'iiot',
+    interpolation: 'curved'
+  },
+  {
+    id: 'relation-industrial-iiot',
+    source: 'industrial',
+    target: 'iiot',
+    interpolation: 'curved'
+  },
+  {
+    id: 'relation-system-design-front-end',
+    source: 'system-design',
+    target: 'front-end',
+    interpolation: 'curved'
+  },
+  {
+    id: 'relation-system-design-back-end',
+    source: 'system-design',
+    target: 'back-end',
+    interpolation: 'curved'
+  },
+  {
+    id: 'relation-system-design-database',
+    source: 'system-design',
+    target: 'database',
+    interpolation: 'curved'
+  },
+  {
+    id: 'relation-ux-ui-front-end',
+    source: 'ux-ui',
+    target: 'front-end',
+    interpolation: 'curved'
+  },
+  {
+    id: 'relation-ux-ui-system-design',
+    source: 'ux-ui',
+    target: 'system-design',
+    interpolation: 'curved'
+  },
+  {
+    id: 'relation-markdown-next',
+    source: 'markdown',
+    target: 'next',
+    interpolation: 'curved'
+  },
+  {
+    id: 'relation-english-ai-models',
+    source: 'english',
+    target: 'ai-models',
+    interpolation: 'curved'
+  },
+  {
+    id: 'relation-chinese-ai-models',
+    source: 'chinese',
+    target: 'ai-models',
+    interpolation: 'curved'
+  },
+  {
+    id: 'relation-thai-speech',
+    source: 'thai',
+    target: 'speech',
+    interpolation: 'curved'
+  }
+]
+
 // ! -------------------- Export --------------------
 export const SKILL_NODES: GraphNode[] = [
   {
@@ -1313,5 +1953,6 @@ export const SKILL_EDGES: GraphEdge[] = [
   ...SKILL_ENGINEERING_EDGES,
   ...SKILL_DESIGN_EDGES,
   ...SKILL_LANGUAGE_EDGES,
-  ...SKILL_TOOL_EDGES
+  ...SKILL_TOOL_EDGES,
+  ...SKILL_RELATION_EDGES
 ]

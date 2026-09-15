@@ -11,7 +11,7 @@ import { GraphCanvas, GraphCanvasRef, darkTheme, useSelection } from 'reagraph'
 
 import type { GraphEdge, GraphNode } from 'reagraph'
 
-const AUTO_ROTATE_SPEED = 0.15
+const AUTO_ROTATE_SPEED = 0.05
 
 const allNodes: GraphNode[] = [...SKILL_NODES, ...HOBBIE_NODES]
 
@@ -126,8 +126,10 @@ export default function Graph() {
         premultipliedAlpha: false
       }}
       layoutOverrides={{
-        linkDistance: 100,
-        nodeStrength: -4000
+        // linkDistance: 100,
+        // nodeStrength: -4000
+        nodeStrength: -80,
+        linkDistance: 10
       }}
       onNodeClick={(node) => {
         if (node.id === focusId) {
