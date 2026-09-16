@@ -428,6 +428,52 @@ const SKILL_FRONT_END_NODES: GraphNode[] = [
   ...SKILL_DATA_NODES,
   ...SKILL_VISUALIZATION_NODES
 ]
+// ---------- Database
+const SKILL_DATABASE_NODES: GraphNode[] = [
+  {
+    id: 'database',
+    label: 'Database',
+    size: NODE_SIZES[2],
+    icon: 'https://res.cloudinary.com/dqj0esw62/image/upload/v1789371308/group-database_rlox7u.png'
+  },
+  // * ---------- Sup ----------
+  {
+    id: 'mongodb',
+    label: 'MongoDB',
+    size: NODE_SIZES[3],
+    icon: 'https://res.cloudinary.com/dqj0esw62/image/upload/v1789456661/mongodb_c1vcom.png'
+  },
+  {
+    id: 'supabase',
+    label: 'Supabase',
+    size: NODE_SIZES[3],
+    icon: 'https://res.cloudinary.com/dqj0esw62/image/upload/v1789456651/supabase_ucgu7c.png'
+  },
+  {
+    id: 'firebase',
+    label: 'Firebase',
+    size: NODE_SIZES[3],
+    icon: 'https://res.cloudinary.com/dqj0esw62/image/upload/v1789456511/firebase_kydfib.png'
+  },
+  {
+    id: 'pgadmin',
+    label: 'Postgre SQL',
+    size: NODE_SIZES[3],
+    icon: 'https://res.cloudinary.com/dqj0esw62/image/upload/v1789456681/pgadmin_kmg0cw.png'
+  },
+  {
+    id: 'my-sql',
+    label: 'My SQL',
+    size: NODE_SIZES[3],
+    icon: 'https://res.cloudinary.com/dqj0esw62/image/upload/v1789456671/my-sql_vucczl.png'
+  },
+  {
+    id: 'microsoft-sql',
+    label: 'Microsoft SQL',
+    size: NODE_SIZES[3],
+    icon: 'https://res.cloudinary.com/dqj0esw62/image/upload/v1789456691/microsoft-sql_d5wpio.png'
+  }
+]
 // ---------- Main
 const SKILL_SOFTWARE_NODES: GraphNode[] = [
   {
@@ -445,12 +491,7 @@ const SKILL_SOFTWARE_NODES: GraphNode[] = [
     size: NODE_SIZES[2],
     icon: 'https://res.cloudinary.com/dqj0esw62/image/upload/v1789371285/group-backend_eealkv.png'
   },
-  {
-    id: 'database',
-    label: 'Database',
-    size: NODE_SIZES[2],
-    icon: 'https://res.cloudinary.com/dqj0esw62/image/upload/v1789371308/group-database_rlox7u.png'
-  },
+  ...SKILL_DATABASE_NODES,
   {
     id: 'devops',
     label: 'DevOps',
@@ -1079,6 +1120,52 @@ const SKILL_FRONT_END_EDGES: GraphEdge[] = [
   ...SKILL_DATA_EDGES,
   ...SKILL_VISUALIZATION_EDGES
 ]
+// ---------- Database
+const SKILL_DATABASE_EDGES: GraphEdge[] = [
+  {
+    id: 'root-database',
+    source: 'group-software',
+    target: 'database',
+    interpolation: 'curved'
+  },
+  // * ---------- Sup ----------
+  {
+    id: 'root-mongodb',
+    source: 'database',
+    target: 'mongodb',
+    interpolation: 'curved'
+  },
+  {
+    id: 'root-supabase',
+    source: 'database',
+    target: 'supabase',
+    interpolation: 'curved'
+  },
+  {
+    id: 'root-firebase',
+    source: 'database',
+    target: 'firebase',
+    interpolation: 'curved'
+  },
+  {
+    id: 'root-pgadmin',
+    source: 'database',
+    target: 'pgadmin',
+    interpolation: 'curved'
+  },
+  {
+    id: 'root-my-sql',
+    source: 'database',
+    target: 'my-sql',
+    interpolation: 'curved'
+  },
+  {
+    id: 'root-microsoft-sql',
+    source: 'database',
+    target: 'microsoft-sql',
+    interpolation: 'curved'
+  }
+]
 // ---------- Main
 const SKILL_SOFTWARE_EDGES: GraphEdge[] = [
   {
@@ -1096,12 +1183,7 @@ const SKILL_SOFTWARE_EDGES: GraphEdge[] = [
     target: 'back-end',
     interpolation: 'curved'
   },
-  {
-    id: 'root-database',
-    source: 'group-software',
-    target: 'database',
-    interpolation: 'curved'
-  },
+  ...SKILL_DATABASE_EDGES,
   {
     id: 'root-devops',
     source: 'group-software',
