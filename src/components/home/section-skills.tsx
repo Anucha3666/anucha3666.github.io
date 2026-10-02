@@ -10,6 +10,8 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { GraphCanvas, GraphCanvasRef, darkTheme, useSelection } from 'reagraph'
 
 import type { GraphEdge, GraphNode } from 'reagraph'
+import { BanX } from '../skills'
+import SkillPanel from '../skills/skill-panel'
 
 const AUTO_ROTATE_SPEED = 0.05
 
@@ -112,67 +114,85 @@ export default function Graph() {
   }, [])
 
   return (
-    <GraphCanvas
-      ref={graphRef}
-      nodes={nodes}
-      edges={edges}
-      labelType='all'
-      layoutType='radialOut3d'
-      cameraMode='rotate'
-      actives={focusId ? [] : actives}
-      selections={focusId ? [] : selections}
-      glOptions={{
-        alpha: true,
-        premultipliedAlpha: false
-      }}
-      layoutOverrides={{
-        // linkDistance: 100,
-        // nodeStrength: -4000
-        nodeStrength: -80,
-        linkDistance: 10
-      }}
-      onNodeClick={(node) => {
-        if (node.id === focusId) {
-          setFocusId(null)
-          return
-        }
+    <div className=' w-screen h-[98vh] overflow-hidden flex justify-start rounded- -2xl  relative'>
+      <div className=' w-[82vw] relative'>
+        <GraphCanvas
+          ref={graphRef}
+          nodes={nodes}
+          edges={edges}
+          labelType='all'
+          layoutType='radialOut3d'
+          cameraMode='rotate'
+          actives={focusId ? [] : actives}
+          selections={focusId ? [] : selections}
+          glOptions={{
+            alpha: true,
+            premultipliedAlpha: false
+          }}
+          layoutOverrides={{
+            // linkDistance: 100,
+            // nodeStrength: -4000
+            nodeStrength: -500,
+            linkDistance: -50
+          }}
+          onNodeClick={(node) => {
+            if (node.id === focusId) {
+              setFocusId(null)
+              return
+            }
 
-        setFocusId((currentId) => (currentId === node.id ? null : node.id))
-      }}
-      onCanvasClick={() => {
-        setFocusId(null)
-      }}
-      onNodePointerOver={onNodePointerOver}
-      onNodePointerOut={onNodePointerOut}
-      theme={{
-        ...darkTheme,
-        canvas: {
-          ...darkTheme?.canvas,
-          background: ''
-        },
-        node: {
-          ...darkTheme?.node,
-          activeFill: '#00d2ef',
-          label: {
-            ...darkTheme?.node?.label,
-            stroke: ''
-          }
-        },
-        arrow: {
-          ...darkTheme?.arrow,
-          fill: '#94a3b8',
-          activeFill: '#00d2ef'
-        },
-        edge: {
-          ...darkTheme?.edge,
-          activeFill: '#00d2ef',
-          inactiveOpacity: 0.15,
-          label: {
-            ...darkTheme?.edge?.label,
-            fontSize: 1
-          }
-        }
-      }}
-    />
+            setFocusId((currentId) => (currentId === node.id ? null : node.id))
+          }}
+          onCanvasClick={() => {
+            setFocusId(null)
+          }}
+          onNodePointerOver={onNodePointerOver}
+          onNodePointerOut={onNodePointerOut}
+          theme={{
+            ...darkTheme,
+            canvas: {
+              ...darkTheme?.canvas,
+              background: ''
+            },
+            node: {
+              ...darkTheme?.node,
+              activeFill: '#00d2ef',
+              label: {
+                ...darkTheme?.node?.label,
+                stroke: ''
+              }
+            },
+            arrow: {
+              ...darkTheme?.arrow,
+              fill: '#94a3b8',
+              activeFill: '#00d2ef'
+            },
+            edge: {
+              ...darkTheme?.edge,
+              activeFill: '#00d2ef',
+              inactiveOpacity: 0.15,
+              label: {
+                ...darkTheme?.edge?.label,
+                fontSize: 1
+              }
+            }
+          }}>
+          {/* <axesHelper args={[500]} />
+        <gridHelper args={[-1000, 50]} /> */}
+        </GraphCanvas>
+      </div>
+      <div className='group'>
+        <BanX className={'left-0 top-[10%] h-[80%] w-[10%]'} />
+        {/* <BanX className={'right-0 top-[10%] h-[80%] w-[10%]'} /> */}
+        <BanX size='lg' className={'top-0 w-full h-[10%] rounded-t-full'} />
+        <BanX size='lg' className={'bottom-0 w-full h-[10%] rounded-b-full'} />
+      </div>
+      <SkillPanel
+        nodes={[...SKILL_NODES, ...HOBBIE_NODES]}
+        edges={[...SKILL_EDGES, ...HOBBIE_EDGES]}
+        selectedId={focusId}
+        onSelect={setFocusId}
+      />
+    </div>
   )
 }

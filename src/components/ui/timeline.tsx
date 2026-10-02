@@ -39,15 +39,15 @@ export const Timeline = ({ data }: { data: TimelineEntry[] }) => {
   return (
     <div
       ref={containerRef}
-      className='max-w-7xl h-full overflow-hidden bg-[#FFFFFF05] backdrop-blur-md rounded-2xl shadow-xl border-[1px] border-[#00000005]'>
+      className='max-w-7xl h-[74vh] overflow-hidden bg-[#FFFFFF05] backdrop-blur-md rounded-2xl shadow-xl border-[1px] border-[#00000005]'>
       <div
         ref={contentRef}
         className='w-full h-full justify-center items-center overflow-auto font-sans'>
-        <div className='w-full h-max font-sans md:px-10'>
+        <div className='w-full h-max font-sans md:px-4'>
           <div className='relative max-w-7xl mx-auto pb-20 pt-6'>
             {data?.map((item, index) => (
               <div key={index} className='flex justify-start md:gap-10 pb-12'>
-                <div className='sticky min-w-16 flex flex-col md:flex-row z-40 items-center top-40 self-start max-w-xs lg:max-w-sm md:w-[16rem]'>
+                <div className='sticky min-w-16 flex flex-col md:flex-row z-40 items-center top-40 self-start max-w-xs lg:max-w-sm md:w-[12rem]'>
                   <div className='h-10 absolute left-3 md:left-3 w-10 rounded-full bg-white flex items-center justify-center'>
                     <div className='h-4 w-4 rounded-full bg-neutral-200 border border-neutral-300 dark:border-neutral-700 p-2' />
                   </div>

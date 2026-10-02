@@ -115,7 +115,7 @@ export const Tabs = ({
         active={active}
         key={active.value}
         hovering={hovering}
-        className={cn('mt-8', contentClassName)}
+        className={cn('mt-6', contentClassName)}
         onMaximize={handleMaximize}
       />
 

@@ -29,12 +29,12 @@ export const SectionExperience = () => {
   return (
     <section
       id='experience'
-      className='flex flex-col w-full gap-10 overflow-hidden justify-center items-center px-4 md:px-6 pt-[5rem]'
+      className='flex flex-col w-full gap-10 overflow-hidden justify-center items-center px-4 md:px-6 pt-2'
       style={{ height: 'calc(100dvh)' }}>
       <Vortex
         rangeY={rangeY}
         backgroundColor='#FFFFFF00'
-        className='flex items-center flex-col justify-center w-full h-full pb-8 gap-4'>
+        className='flex items-center flex-col justify-center w-full pb-8 gap-6'>
         <div className=' flex flex-col h-min gap-2 pt-8 justify-center items-center'>
           <div className='flex gap-2 items-center relative'>
             <svg

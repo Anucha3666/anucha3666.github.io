@@ -41,7 +41,7 @@ export const SectionCertifications = () => {
   return (
     <section
       id='certifications'
-      className='flex flex-col w-full gap-10 overflow-hidden justify-center items-center px-4 md:px-6 pt-[5rem]'
+      className='flex flex-col w-full gap-6 overflow-hidden justify-center items-center px-4 md:px-6 pt-2'
       style={{ height: 'calc(100dvh)' }}>
       <div className=' flex flex-col gap-2 justify-center items-center'>
         <p className=' text-4xl font-bold'>Certifications</p>
@@ -51,7 +51,7 @@ export const SectionCertifications = () => {
         </p>
       </div>
 
-      <div className='h-full relative flex flex-col max-w-7xl mx-auto w-full  items-start justify-start'>
+      <div className='h-[80%] relative flex flex-col max-w-7xl mx-auto w-full  items-start justify-start'>
         <Tabs
           tabs={tabs?.map((item) => {
             const data = DATA_CERTIFICATIONS?.filter(({ tags }) =>
@@ -73,7 +73,7 @@ export const SectionCertifications = () => {
               ...item,
               length: data?.length,
               content: (
-                <div className=' w-full h-full justify-center items-center overflow-auto shadow-md'>
+                <div className=' w-full h-full justify-center items-center overflow-auto shadow-md '>
                   <StickyScrollCertification content={data} />
                 </div>
               )

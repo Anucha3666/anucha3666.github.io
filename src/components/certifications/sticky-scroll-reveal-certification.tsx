@@ -240,7 +240,7 @@ export const StickyScrollCertification: FC<TStickyScrollCertificationProps> = ({
 
       <div
         className={cn(
-          'sticky top-0 hidden h-[100%] w-1/3 overflow-hidden lg:block px-3',
+          'sticky -top-0 hidden h-full w-1/3 lg:block px-3 ',
           contentClassName
         )}>
         <div className='w-full h-full flex justify-center items-center'>
@@ -250,7 +250,7 @@ export const StickyScrollCertification: FC<TStickyScrollCertificationProps> = ({
             animate={{ opacity: 1, scale: 1 }}
             exit={{ opacity: 0, scale: 0.95 }}
             transition={{ duration: 0.3 }}
-            className='max-h-[90%] max-w-[100%]'>
+            className=' h-full w-full max-h-[100%] max-w-[100%] p-4 flex justify-center items-center '>
             {content?.[activeCard]?.content ?? null}
           </motion.div>
         </div>

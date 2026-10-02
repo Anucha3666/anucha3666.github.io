@@ -8,7 +8,7 @@ import { FullStackDeveloperWork } from './seren/full-stack-developer'
 
 export const DATA_WORK_EXPERIENCE = [
   {
-    title: <TitleYear year='Present - 2021' />,
+    title: <TitleYear strat='2021' />,
     header: (
       <ExperienceHeader
         text={'SNC'}
@@ -30,7 +30,7 @@ export const DATA_WORK_EXPERIENCE = [
     )
   },
   {
-    title: <TitleYear year='2018' />,
+    title: <TitleYear end='2018' />,
     header: (
       <ExperienceHeader
         logoUrl={CAT_LOGO_IMAGE}
@@ -47,18 +47,18 @@ export const DATA_WORK_EXPERIENCE = [
 ]
 
 // {
-//   title: <TitleYear year='2026' />,
+//   title: <TitleYear end='2026' />,
 //   content: <MarketingWork />
 // },
 // {
-//   title: <TitleYear year='2025' />,
+//   title: <TitleYear end='2025' />,
 //   content: <FullStackDeveloperWork />
 // },
 // {
-//   title: <TitleYear year='2023' />,
+//   title: <TitleYear end='2023' />,
 //   content: <FrontEndDeveloperWork />
 // },
 // {
-//   title: <TitleYear year='2021' />,
+//   title: <TitleYear end='2021' />,
 //   content: <MakerWork />
 // },
