@@ -3,7 +3,6 @@
 import { cn } from '@/lib/utils'
 import {
   ArrowUpRight,
-  Bookmark,
   Expand,
   Laptop,
   MonitorSmartphone,
@@ -15,6 +14,7 @@ import { useState, type ReactNode } from 'react'
 import { DeviceFrameset } from 'react-device-frameset'
 import 'react-device-frameset/styles/marvel-devices.min.css'
 import { Card, Carousel } from '../ui/apple-cards-carousel'
+import { Coverflow } from '../ui/coverflow'
 
 type DeviceMode = 'mobile' | 'desktop'
 
@@ -323,16 +323,15 @@ export const SectionProjects = () => {
       id='projects'
       className={cn(
         'relative isolate min-h-screen w-full overflow-hidden',
-        'px-4 py-24 text-zinc-950',
+        'px-4 text-zinc-950',
         ' dark:text-white',
-        'sm:px-6 lg:px-8 lg:py-32'
+        'sm:px-6 lg:px-8'
       )}>
       <div className='mx-auto w-full max-w-[100rem]'>
         {/* Section header */}
-        <div className='mx-auto mb-10 max-w-3xl text-center lg:mb-14'>
+        <div className='mx-auto max-w-3xl text-center'>
           <div className='  flex gap-4 justify-center items-center'>
-            <Bookmark className='h-10 w-10 text-blue-500' />
-            <h2 className='text-balance text-4xl font-black tracking-tight sm:text-5xl lg:text-6xl'>
+            <h2 className='text-balance text-4xl font-black tracking-tight'>
               My{' '}
               <span className='bg-gradient-to-r from-cyan-500 via-violet-500 to-pink-500 bg-clip-text text-transparent'>
                 Projects
@@ -340,7 +339,7 @@ export const SectionProjects = () => {
             </h2>
           </div>
 
-          <p className='mx-auto mt-6 max-w-2xl text-pretty text-base leading-8 text-zinc-600 dark:text-zinc-400 sm:text-lg'>
+          <p className='mx-auto text-pretty text-base leading-[-20px] mt-2 text-zinc-600 dark:text-zinc-400'>
             Here are some of the projects I&apos;ve worked on. Each project
             represents a unique challenge, creative process and learning
             opportunity.
@@ -348,8 +347,11 @@ export const SectionProjects = () => {
         </div>
 
         {/* Carousel */}
-        <div className='relative w-full overflow-hidden'>
+        <div className='relative w-full overflow-hidden hidden'>
           <Carousel items={carouselItems} />
+        </div>
+        <div className=' '>
+          <Coverflow items={projects} />
         </div>
       </div>
     </section>

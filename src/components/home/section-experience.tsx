@@ -66,13 +66,13 @@ export const SectionExperience = () => {
               }>
               {isWorkExperience ? (
                 <Cover
-                  key={'work'}
+                  Key={'work'}
                   className=' text-4xl font-bold cursor-pointer select-none'>
                   Work
                 </Cover>
               ) : (
                 <Cover
-                  key={'education'}
+                  Key={'education'}
                   className=' text-4xl font-bold cursor-pointer select-none'>
                   Education
                 </Cover>

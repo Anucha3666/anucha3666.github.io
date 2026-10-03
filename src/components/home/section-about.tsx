@@ -3,7 +3,6 @@
 import { cn } from '@/lib/utils'
 import {
   ArrowUpRight,
-  BookHeart,
   BookOpen,
   Code2,
   Database,
@@ -456,8 +455,7 @@ export const SectionAbout = () => {
           {/* Header */}
           <div className='mx-auto pb-9 shrink-0 max-w-3xl text-center'>
             <div className='  flex gap-4 justify-center items-center'>
-              <BookHeart className='h-10 w-10 text-violet-500' />
-              <h2 className='text-balance text-4xl font-black tracking-tight sm:text-5xl lg:text-[2.75rem] xl:text-5xl'>
+              <h2 className='text-balance text-4xl font-black tracking-tight '>
                 My{' '}
                 <span className='bg-gradient-to-r from-cyan-500 via-violet-500 to-pink-500 bg-clip-text text-transparent'>
                   Background
@@ -465,7 +463,7 @@ export const SectionAbout = () => {
               </h2>
             </div>
 
-            <p className='mx-auto mt-3 max-w-2xl text-pretty text-sm leading-6 text-zinc-600 dark:text-zinc-400 sm:text-base lg:mt-2 lg:text-sm lg:leading-6 xl:text-base'>
+            <p className='mx-auto mt-2 max-w-2xl text-pretty text-sm leading-[-20px] text-zinc-600 dark:text-zinc-400'>
               I&apos;m a passionate developer with a background in computer
               science and a love for creating beautiful, functional web
               applications.

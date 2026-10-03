@@ -5,9 +5,11 @@ import { AnimatePresence, motion } from 'motion/react'
 import React, { useEffect, useId, useRef, useState } from 'react'
 
 export const Cover = ({
+  Key,
   children,
   className
 }: {
+  Key?: string
   children?: React.ReactNode
   className?: string
 }) => {
@@ -34,6 +36,7 @@ export const Cover = ({
 
   return (
     <div
+      key={Key}
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
       ref={ref}
@@ -98,8 +101,8 @@ export const Cover = ({
         key={String(hovered)}
         animate={{
           scale: hovered ? 0.8 : 1,
-          x: hovered ? [0, -30, 30, -30, 30, 0] : 0,
-          y: hovered ? [0, 30, -30, 30, -30, 0] : 0
+          x: hovered ? [0, -3, 3, -3, 3, 0] : 0,
+          y: hovered ? [0, 3, -3, 3, -3, 0] : 0
         }}
         exit={{
           filter: 'none',

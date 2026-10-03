@@ -78,7 +78,7 @@ export default function SkillPanel({
   }
 
   return (
-    <aside className='absolute right-10 rounded-3xl top-0 z-20 flex h-full w-60 flex-col border-l border-white/10 bg-slate-950/45 backdrop-blur'>
+    <aside className='absolute right-23 rounded-3xl top-0 z-20 flex h-full w-60 flex-col border-l border-white/10 bg-slate-950/45 backdrop-blur'>
       <div className='border-b border-white/10 p-3'>
         <input
           value={query}

@@ -7,7 +7,7 @@ import { HVCMechatronicsRobotics, VCElectronics } from './utc'
 
 export const DATA_EDUCATION_EXPERIENCE = [
   {
-    title: <TitleYear strat='2021' />,
+    title: <TitleYear strat='2021' end='2024' />,
     header: (
       <ExperienceHeader
         logoUrl={
@@ -23,7 +23,7 @@ export const DATA_EDUCATION_EXPERIENCE = [
     content: <BSMechatronicsRobotics />
   },
   {
-    title: <TitleYear strat='2019' />,
+    title: <TitleYear strat='2019' end='2021' />,
     header: [
       <div key={'Uttaradit Technical College'}>
         <ExperienceHeader
@@ -57,7 +57,7 @@ export const DATA_EDUCATION_EXPERIENCE = [
     ]
   },
   {
-    title: <TitleYear strat='2016' />,
+    title: <TitleYear strat='2016' end='2019' />,
     header: (
       <ExperienceHeader
         logoUrl={
@@ -72,7 +72,7 @@ export const DATA_EDUCATION_EXPERIENCE = [
     content: <VCElectronics />
   },
   {
-    title: <TitleYear strat='2013' />,
+    title: <TitleYear strat='2013' end='2016' />,
     header: (
       <ExperienceHeader
         logoUrl={'/images/experience/education/pc.jpg'}
@@ -85,7 +85,7 @@ export const DATA_EDUCATION_EXPERIENCE = [
     content: <LowerSecondarySchool />
   },
   {
-    title: <TitleYear strat='2007' />,
+    title: <TitleYear strat='2007' end='2013' />,
     header: (
       <ExperienceHeader
         logoUrl={'/images/experience/education/bnm.jpg'}

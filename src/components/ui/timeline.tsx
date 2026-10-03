@@ -66,7 +66,7 @@ export const Timeline = ({ data }: { data: TimelineEntry[] }) => {
                     item?.header?.map((header, i) => {
                       const contents = React.Children.toArray(item.content)
                       return (
-                        <>
+                        <React.Fragment key={i}>
                           {header}
                           <p className=' indent-8'>{item?.summary?.[i]}</p>
                           <Accordion type='multiple' className=' w-full'>
@@ -75,7 +75,7 @@ export const Timeline = ({ data }: { data: TimelineEntry[] }) => {
                               <AccordionContent>{contents}</AccordionContent>
                             </AccordionItem>
                           </Accordion>
-                        </>
+                        </React.Fragment>
                       )
                     })
                   ) : (
