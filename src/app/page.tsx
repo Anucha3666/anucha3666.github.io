@@ -14,7 +14,7 @@ import DynamicBackground from '@/components/layouts/dynamic-background'
 
 export default function Home() {
   return (
-    <div className=' w-full h-min min-h-full flex flex-col justify-center overflow-x-hidden items-center relative pb-[20vh]'>
+    <div className=' w-full h-min min-h-full flex flex-col justify-center overflow-x-hidden items-center relative pb-10'>
       <DynamicBackground />
 
       <div className='  '>

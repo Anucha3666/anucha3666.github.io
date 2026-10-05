@@ -446,10 +446,10 @@ export const SectionAbout = () => {
         id='about'
         className={cn(
           'relative isolate w-full overflow-x-hidden',
-          'min-h-[100svh]  px-4 py-16 text-zinc-950',
+          'px-4 py-16 text-zinc-950',
           '  dark:text-white',
           'sm:px-6',
-          'lg:h-[100svh] lg:min-h-0 lg:overflow-hidden lg:px-8 lg:py-5'
+          'lg:min-h-0 lg:overflow-hidden lg:px-8 lg:py-5'
         )}>
         <div className='mx-auto flex h-min w-full max-w-7xl flex-col pt-22 '>
           {/* Header */}

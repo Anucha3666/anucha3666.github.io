@@ -19,7 +19,7 @@ export const DATA_EDUCATION_EXPERIENCE = [
       />
     ),
     summary:
-      'Completed a Bachelor of Science in Mechatronics and Robotics Engineering, developing interdisciplinary knowledge in mechanical systems, electronics, automation, control systems, and robotics.',
+      'Pursued a Bachelor of Science in Mechatronics and Robotics Engineering, building on the vocational foundation from earlier years with deeper study in mechanical design, electronics, embedded systems, control theory, automation, and robotics. Worked across disciplines, from hardware and circuits to programming, and applied that blend in hands-on projects where machines, sensors, and software had to work together as a single system. The program shaped the engineering mindset that later carried into industrial IoT, production monitoring, and robotics work in industry.',
     content: <BSMechatronicsRobotics />
   },
   {
@@ -46,7 +46,10 @@ export const DATA_EDUCATION_EXPERIENCE = [
         />
       </div>
     ],
-    summary: ['', ''],
+    summary: [
+      'Continued from electronics into a Higher Vocational Certificate in Mechatronics and Robotics, combining mechanical, electrical, and programming skills into one discipline. Studied PLC and industrial automation, sensors and actuators, pneumatics, and robot control through workshop-based learning, where most of the coursework meant building, wiring, and debugging real machines rather than only reading about them.',
+      'Took part in the Robot International Student Program at Sichuan Engineering Technical College in China, studying robotics in a foreign academic environment. Worked alongside international classmates, adapted to a new language and culture, and saw robotics practice from a different technical perspective, an experience that built independence, adaptability, and cross-cultural communication skills.'
+    ],
     content: [
       <div key={'HVCMechatronicsRobotics'}>
         <HVCMechatronicsRobotics />
@@ -68,7 +71,8 @@ export const DATA_EDUCATION_EXPERIENCE = [
         location='Uttaradit, TH'
       />
     ),
-    summary: '',
+    summary:
+      'Studied electronics at the vocational level, learning to read schematics, build and test circuits, use measuring instruments, and diagnose faults in electronic equipment. Learning was workshop-driven, with regular practice in soldering, assembling, and troubleshooting. Gained real-world exposure through a vocational internship at CAT Telecom in 2018, working in the field and in the network operations room, which complemented the classroom with experience on live communications infrastructure.',
     content: <VCElectronics />
   },
   {
@@ -81,7 +85,8 @@ export const DATA_EDUCATION_EXPERIENCE = [
         location='Uttaradit, TH'
       />
     ),
-    summary: '',
+    summary:
+      'Completed Matthayom 1-3 in the Arts program at Phichai School, with a focus on languages and social studies alongside general science and mathematics. Built habits of reading, writing, and communicating clearly, and developed a growing interest in technology that led to the decision to move into vocational and engineering education afterward.',
     content: <LowerSecondarySchool />
   },
   {
@@ -94,7 +99,8 @@ export const DATA_EDUCATION_EXPERIENCE = [
         location='Uttaradit, TH'
       />
     ),
-    summary: '',
+    summary:
+      'Completed Prathom 1-6 at Bannaimuang School in Uttaradit, building the foundations in Thai language, mathematics, science, and social studies, along with early habits of curiosity and learning together with classmates.',
     content: <PrimaryEducation />
   }
 ]

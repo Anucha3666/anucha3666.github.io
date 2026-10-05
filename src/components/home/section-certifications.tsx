@@ -31,17 +31,17 @@ export const SectionCertifications = () => {
     {
       title: 'Licenses',
       value: 'licenses'
-    },
-    {
-      title: 'Other',
-      value: 'other'
     }
+    // {
+    //   title: 'Other',
+    //   value: 'other'
+    // }
   ]
 
   return (
     <section
       id='certifications'
-      className='flex flex-col w-full gap-6 overflow-hidden justify-center items-center px-4 md:px-6 pt-2'
+      className='flex flex-col w-full gap-6 overflow-hidden justify-center items-center px-4 md:px-6 pt-2 caret-transparent'
       style={{ height: 'calc(100dvh)' }}>
       <div className=' flex flex-col gap-2 justify-center items-center'>
         <p className=' text-4xl font-bold'>Certifications</p>

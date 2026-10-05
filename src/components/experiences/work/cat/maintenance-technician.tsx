@@ -1,17 +1,6 @@
-import { CAT_LOGO_IMAGE } from '@/constants'
-import { ExperienceHeader } from '../../common'
-
 export const MaintenanceTechnicianWork = () => {
   return (
-    <div className=' w-fullpy-2 gap-2 flex flex-col justify-center items-start'>
-      <ExperienceHeader
-        logoUrl={CAT_LOGO_IMAGE}
-        label='Maintenance technician (Internship)'
-        placeName='The Communications Authority of Thailand (CAT)'
-        location='Uttaradit, TH'
-        isCompany
-      />
-
+    <div className=' w-full py-2 gap-2 flex flex-col justify-center items-start'>
       <div className=' pl-2'>
         {[
           'Provided customer service and resolved technical issues',
@@ -23,7 +12,7 @@ export const MaintenanceTechnicianWork = () => {
           'Documented maintenance activities and prepared technical reports'
         ]?.map((info, i) => (
           <div key={i} className='flex gap-2 items-center'>
-            <div className=' w-[4px] h-[4px] rounded-full bg-black' />
+            <div className=' w-[4px] h-[4px] rounded-full bg-black dark:bg-white' />
             <p>{info}</p>
           </div>
         ))}

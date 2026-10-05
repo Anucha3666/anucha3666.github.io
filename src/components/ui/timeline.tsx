@@ -44,7 +44,7 @@ export const Timeline = ({ data }: { data: TimelineEntry[] }) => {
         ref={contentRef}
         className='w-full h-full justify-center items-center overflow-auto font-sans'>
         <div className='w-full h-max font-sans md:px-4'>
-          <div className='relative max-w-7xl mx-auto pb-20 pt-6'>
+          <div className='relative max-w-7xl mx-auto pb-6 pt-6'>
             {data?.map((item, index) => (
               <div key={index} className='flex justify-start md:gap-10 pb-12'>
                 <div className='sticky min-w-16 flex flex-col md:flex-row z-40 items-center top-40 self-start max-w-xs lg:max-w-sm md:w-[12rem]'>
@@ -71,7 +71,14 @@ export const Timeline = ({ data }: { data: TimelineEntry[] }) => {
                           <p className=' indent-8'>{item?.summary?.[i]}</p>
                           <Accordion type='multiple' className=' w-full'>
                             <AccordionItem value='shipping'>
-                              <AccordionTrigger>View Details</AccordionTrigger>
+                              <AccordionTrigger className='group'>
+                                <span className='group-data-[state=open]:hidden'>
+                                  View Details
+                                </span>
+                                <span className='hidden group-data-[state=open]:inline'>
+                                  Hide Details
+                                </span>
+                              </AccordionTrigger>
                               <AccordionContent>{contents}</AccordionContent>
                             </AccordionItem>
                           </Accordion>
@@ -84,7 +91,14 @@ export const Timeline = ({ data }: { data: TimelineEntry[] }) => {
                       <p className=' indent-8'>{item.summary}</p>
                       <Accordion type='multiple' className=' w-full'>
                         <AccordionItem value='shipping'>
-                          <AccordionTrigger>View Details</AccordionTrigger>
+                          <AccordionTrigger className='group'>
+                            <span className='group-data-[state=open]:hidden'>
+                              View Details
+                            </span>
+                            <span className='hidden group-data-[state=open]:inline'>
+                              Hide Details
+                            </span>
+                          </AccordionTrigger>
                           <AccordionContent>{item.content}</AccordionContent>
                         </AccordionItem>
                       </Accordion>

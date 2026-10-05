@@ -1,6 +1,7 @@
 'use client'
 
 import { cn } from '@/lib/utils'
+import { IconX } from '@tabler/icons-react'
 import {
   ArrowUpRight,
   Expand,
@@ -9,12 +10,14 @@ import {
   Smartphone,
   Sparkles
 } from 'lucide-react'
+import { AnimatePresence, motion } from 'motion/react'
 import Image from 'next/image'
-import { useState, type ReactNode } from 'react'
+import React, { useState, type ReactNode } from 'react'
 import { DeviceFrameset } from 'react-device-frameset'
 import 'react-device-frameset/styles/marvel-devices.min.css'
 import { Card, Carousel } from '../ui/apple-cards-carousel'
 import { Coverflow } from '../ui/coverflow'
+import { Iphone } from '../ui/iphone'
 
 type DeviceMode = 'mobile' | 'desktop'
 
@@ -24,6 +27,7 @@ type Project = {
   src: string
   description?: string
   demoUrl?: string
+  content?: ReactNode
 }
 
 type ProjectCard = Project & {
@@ -36,7 +40,8 @@ const projects: Project[] = [
     title: 'Warelit',
     src: '/images/projects/warelit/home.jpg',
     description:
-      'A modern web application designed to provide a simple and efficient user experience.'
+      'A modern web application designed to provide a simple and efficient user experience.',
+    demoUrl: 'https://warelit.vercel.app/'
   },
   {
     category: 'AI Personality Assessment',
@@ -72,7 +77,8 @@ const projects: Project[] = [
     title: 'CGG | Color Guessing Game',
     src: '/images/projects/ccg/home.png',
     description:
-      'An interactive color guessing game with a playful and responsive interface.'
+      'An interactive color guessing game with a playful and responsive interface.',
+    demoUrl: 'https://cgg-color-guessing-game.vercel.app/'
   },
   {
     category: 'Developer Tools',
@@ -142,7 +148,10 @@ const DevicePreview = ({
             'absolute top-2 origin-top',
             'scale-[0.67] sm:scale-[0.76] md:scale-[0.8]'
           )}>
-          <DeviceFrameset device='iPhone X'>{content}</DeviceFrameset>
+          <div className='w-[400px]'>
+            <Iphone>{content}</Iphone>
+          </div>
+          {/* <DeviceFrameset device='iPhone X'>{content}</DeviceFrameset> */}
         </div>
       </div>
     )
@@ -153,7 +162,7 @@ const DevicePreview = ({
       <div
         className={cn(
           'absolute top-6 origin-top',
-          'scale-[0.3] sm:scale-[0.4] md:scale-[0.52] lg:scale-[0.61]'
+          'scale-[0.3] sm:scale-[0.4] md:scale-[0.62] lg:scale-[0.70]'
         )}>
         <DeviceFrameset device='MacBook Pro'>{content}</DeviceFrameset>
       </div>
@@ -165,7 +174,7 @@ const ProjectContent = ({ project }: { project: Project }) => {
   const [deviceMode, setDeviceMode] = useState<DeviceMode>('desktop')
 
   return (
-    <div className='w-full'>
+    <div className='w-full '>
       {/* Project header */}
       <div className='mb-8 flex flex-col gap-5 border-b border-zinc-200/80 pb-8 dark:border-white/10 md:flex-row md:items-end md:justify-between'>
         <div>
@@ -318,42 +327,78 @@ export const SectionProjects = () => {
     <Card key={card.title} card={card} index={index} />
   ))
 
+  const containerRef = React.useRef<HTMLDivElement>(null)
+
+  const [project, setProject] = useState('')
+
+  const projectDetails = projects?.find(({ title }) => title === project)
+
   return (
-    <section
-      id='projects'
-      className={cn(
-        'relative isolate min-h-screen w-full overflow-hidden',
-        'px-4 text-zinc-950',
-        ' dark:text-white',
-        'sm:px-6 lg:px-8'
-      )}>
-      <div className='mx-auto w-full max-w-[100rem]'>
-        {/* Section header */}
-        <div className='mx-auto max-w-3xl text-center'>
-          <div className='  flex gap-4 justify-center items-center'>
-            <h2 className='text-balance text-4xl font-black tracking-tight'>
-              My{' '}
-              <span className='bg-gradient-to-r from-cyan-500 via-violet-500 to-pink-500 bg-clip-text text-transparent'>
-                Projects
-              </span>
-            </h2>
+    <>
+      <section
+        id='projects'
+        className={cn(
+          'relative isolate w-full overflow-hidden',
+          'px-4 text-zinc-950',
+          ' dark:text-white',
+          'sm:px-6 lg:px-8'
+        )}>
+        <div className='mx-auto w-full max-w-[100rem]'>
+          {/* Section header */}
+          <div className='mx-auto max-w-3xl text-center'>
+            <div className='  flex gap-4 justify-center items-center'>
+              <h2 className='text-balance text-4xl font-black tracking-tight'>
+                My{' '}
+                <span className='bg-gradient-to-r from-cyan-500 via-violet-500 to-pink-500 bg-clip-text text-transparent'>
+                  Projects
+                </span>
+              </h2>
+            </div>
+
+            <p className='mx-auto text-pretty text-base leading-[-20px] mt-2 text-zinc-600 dark:text-zinc-400'>
+              Here are some of the projects I&apos;ve worked on. Each project
+              represents a unique challenge, creative process and learning
+              opportunity.
+            </p>
           </div>
 
-          <p className='mx-auto text-pretty text-base leading-[-20px] mt-2 text-zinc-600 dark:text-zinc-400'>
-            Here are some of the projects I&apos;ve worked on. Each project
-            represents a unique challenge, creative process and learning
-            opportunity.
-          </p>
+          {/* Carousel */}
+          <div className='relative w-full overflow-hidden  hidden'>
+            <Carousel items={carouselItems} />
+          </div>
+          <div className=' '>
+            <Coverflow items={projects} handleClick={setProject} />
+          </div>
         </div>
+      </section>
 
-        {/* Carousel */}
-        <div className='relative w-full overflow-hidden hidden'>
-          <Carousel items={carouselItems} />
-        </div>
-        <div className=' '>
-          <Coverflow items={projects} />
-        </div>
-      </div>
-    </section>
+      <AnimatePresence>
+        {project !== '' && (
+          <div className='fixed inset-0 z-[60] h-screen overflow-auto'>
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              className='fixed inset-0 h-full w-full bg-black/80 backdrop-blur-lg'
+            />
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              ref={containerRef}
+              layoutId={projectDetails?.title}
+              className='relative z-[60] mx-auto my-10 h-fit max-w-5xl rounded-3xl bg-white p-4 font-sans md:p-10 dark:bg-neutral-900'>
+              <button
+                className='sticky top-4 right-0 ml-auto flex h-8 w-8 z-50 items-center justify-center rounded-full bg-black dark:bg-white'
+                onClick={() => setProject('')}>
+                <IconX className='h-6 w-6 text-neutral-100 dark:text-neutral-900' />
+              </button>
+
+              <ProjectContent project={projectDetails as Project} />
+            </motion.div>
+          </div>
+        )}
+      </AnimatePresence>
+    </>
   )
 }

@@ -4,9 +4,41 @@ import { TStickyScrollCertificationProps } from './sticky-scroll-reveal-certific
 
 export const DATA_CERTIFICATIONS: TStickyScrollCertificationProps['content'] = [
   {
+    title: 'Boost Your Smart Digital Marketing with AI',
+    tags: ['marketing', 'training_course'],
+    date_issue: '18/09/2026',
+    description: (
+      <div className='relative'>
+        <p className='indent-4 leading-relaxed'>
+          ผมได้รับเกียรติบัตรจากการผ่านการฝึกอบรมหลักสูตร “Boost Your Smart
+          Digital Marketing with AI : ปลดล็อกพลังการตลาดดิจิทัลยุค
+          เพิ่มโอกาสทางธุรกิจด้วย AI” ภายใต้โครงการส่งเสริมการยกระดับทักษะด้าน
+          AI ให้แรงงาน ตามกรอบแนวทางการพัฒนาทักษะดิจิทัลสำหรับคนไทย (Digital
+          Skill Roadmap) ประจำปีงบประมาณ พ.ศ. 2569
+          จัดโดยสถาบันการจัดการปัญญาภิวัฒน์ (PIM)
+          โดยได้รับการสนับสนุนจากสำนักงานส่งเสริมเศรษฐกิจดิจิทัล (depa)
+          และพัฒนาหลักสูตรร่วมกับ Alibaba Cloud Academy รวมระยะเวลาอบรม 6
+          ชั่วโมง
+        </p>
+
+        <p className='indent-4 leading-relaxed mt-3'>
+          การอบรมนี้มุ่งเน้นการนำเทคโนโลยี AI มาประยุกต์ใช้กับการตลาดดิจิทัล
+          เพื่อเพิ่มประสิทธิภาพในการทำงานและสร้างโอกาสทางธุรกิจ
+          โดยผมได้เรียนรู้แนวคิดและแนวทางการใช้ AI
+          เพื่อสนับสนุนการวางแผนและพัฒนากลยุทธ์ด้านการตลาดดิจิทัล
+          รวมถึงการประยุกต์ใช้เครื่องมือ AI ให้เหมาะสมกับการดำเนินธุรกิจ
+          ซึ่งสามารถนำความรู้และทักษะที่ได้รับไปต่อยอดในการทำงาน
+          และพัฒนาตนเองในอนาคตได้
+        </p>
+      </div>
+    ),
+    content: (
+      <ImageCertification src='https://res.cloudinary.com/dqj0esw62/image/upload/v1791188536/pim-ai_m5wlbi.webp' />
+    )
+  },
+  {
     title: 'ธุรกิจเพื่อการพัฒนาอย่างยั่งยืน (Sustainable Development Business)',
     tags: ['marketing', 'training_course'],
-    certificate_no: '-',
     date_issue: '24/08/2026',
     link: 'https://moocs.nia.or.th/course/sustainable-development-business',
     description: (
@@ -46,7 +78,6 @@ export const DATA_CERTIFICATIONS: TStickyScrollCertificationProps['content'] = [
     title:
       'แนวโน้มการพัฒนาอย่างยั่งยืน (Sustainable Development Trends and ESG)',
     tags: ['marketing', 'training_course'],
-    certificate_no: '-',
     date_issue: '24/08/2026',
     link: 'https://moocs.nia.or.th/course/sustainable-development-trends-and-esg',
     description: (
@@ -616,36 +647,36 @@ export const DATA_CERTIFICATIONS: TStickyScrollCertificationProps['content'] = [
       />
     )
   },
-  {
-    title: 'เกียรติบัตรเนื่องในพิธีวันไหว้ครูประจำปีการศึกษา 2564',
-    tags: ['other'],
-    date_issue: '26/08/2021',
-    description: (
-      <div className='relative'>
-        <p className='indent-4 leading-relaxed'>
-          ผมได้รับเกียรติบัตรจากมหาวิทยาลัยเทคโนโลยีราชมงคลตะวันออก
-          ในการเข้าร่วมกิจกรรมวันไหว้ครูประจำปีการศึกษา 2564 รูปแบบออนไลน์
-          เนื่องในพิธีวันไหว้ครูประจำปีการศึกษา 2564
-          ซึ่งจัดขึ้นเพื่อแสดงความเคารพ และระลึกถึงพระคุณครูอาจารย์
-          แม้จะอยู่ในช่วงสถานการณ์โควิด-19
-          แต่มหาวิทยาลัยยังคงรักษาประเพณีอันดีงามนี้ไว้ผ่านรูปแบบออนไลน์
-        </p>
-        <p className='indent-4 leading-relaxed mt-3'>
-          การเข้าร่วมกิจกรรมครั้งนี้แสดงถึงความตระหนักในคุณค่าของครูอาจารย์
-          และการสืบสานประเพณีไทยที่สำคัญ
-          แม้ต้องปรับเปลี่ยนรูปแบบให้เหมาะสมกับสถานการณ์
-          แต่ก็ยังคงไว้ซึ่งเจตนารมณ์ของการแสดงความกตัญญูกตเวทีต่อผู้ประสิทธิ์ประสาทวิชาความรู้
-        </p>
-      </div>
-    ),
-    content: (
-      <ImageCertification
-        src={
-          'https://res.cloudinary.com/dqj0esw62/image/upload/v1756803778/Teachers_Day_2021_zcexlu.png'
-        }
-      />
-    )
-  },
+  // {
+  //   title: 'เกียรติบัตรเนื่องในพิธีวันไหว้ครูประจำปีการศึกษา 2564',
+  //   tags: ['other'],
+  //   date_issue: '26/08/2021',
+  //   description: (
+  //     <div className='relative'>
+  //       <p className='indent-4 leading-relaxed'>
+  //         ผมได้รับเกียรติบัตรจากมหาวิทยาลัยเทคโนโลยีราชมงคลตะวันออก
+  //         ในการเข้าร่วมกิจกรรมวันไหว้ครูประจำปีการศึกษา 2564 รูปแบบออนไลน์
+  //         เนื่องในพิธีวันไหว้ครูประจำปีการศึกษา 2564
+  //         ซึ่งจัดขึ้นเพื่อแสดงความเคารพ และระลึกถึงพระคุณครูอาจารย์
+  //         แม้จะอยู่ในช่วงสถานการณ์โควิด-19
+  //         แต่มหาวิทยาลัยยังคงรักษาประเพณีอันดีงามนี้ไว้ผ่านรูปแบบออนไลน์
+  //       </p>
+  //       <p className='indent-4 leading-relaxed mt-3'>
+  //         การเข้าร่วมกิจกรรมครั้งนี้แสดงถึงความตระหนักในคุณค่าของครูอาจารย์
+  //         และการสืบสานประเพณีไทยที่สำคัญ
+  //         แม้ต้องปรับเปลี่ยนรูปแบบให้เหมาะสมกับสถานการณ์
+  //         แต่ก็ยังคงไว้ซึ่งเจตนารมณ์ของการแสดงความกตัญญูกตเวทีต่อผู้ประสิทธิ์ประสาทวิชาความรู้
+  //       </p>
+  //     </div>
+  //   ),
+  //   content: (
+  //     <ImageCertification
+  //       src={
+  //         'https://res.cloudinary.com/dqj0esw62/image/upload/v1756803778/Teachers_Day_2021_zcexlu.png'
+  //       }
+  //     />
+  //   )
+  // },
   {
     title:
       'ผู้ผ่านการอบรมโครงการเสริมสร้างทักษะทางด้านภาษาอังกฤษเพื่อเตรียมสอบ TOEIC',

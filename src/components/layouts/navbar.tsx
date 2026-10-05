@@ -232,7 +232,7 @@ export const Navbar = () => {
     <PhotoProvider>
       <header
         className={cn(
-          'sticky top-0 z-50 h-16 w-full',
+          'sticky top-0 z-50 h-16 w-screen',
           'border-b border-zinc-200/70',
           'bg-white/75 shadow-[0_8px_30px_-20px_rgba(0,0,0,0.35)]',
           'backdrop-blur-2xl',

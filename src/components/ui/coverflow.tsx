@@ -4,33 +4,33 @@ import * as React from 'react'
 
 import { cn } from '@/lib/utils'
 
+import { motion } from 'motion/react'
+import Image from 'next/image'
+import { DirectionAwareHover } from './direction-aware-hover'
+
 export type CoverflowItem = {
+  category: string
+  title: string
   src: string
-  alt?: string
-  title?: string
+  description?: string
+  demoUrl?: string
 }
 
 export type CoverflowProps = {
   items: CoverflowItem[]
-  /** index ที่ให้อยู่ตรงกลางตอนเริ่ม */
   initialIndex?: number
-  /** ขนาดรูปตรงกลาง (px) */
   itemWidth?: number
   itemHeight?: number
-  /** ระยะห่างระหว่างรูปด้านข้าง (px) */
   spacing?: number
-  /** ระยะห่างระหว่างรูปกลางกับรูปข้างๆ (px) */
   centerGap?: number
-  /** องศาที่รูปด้านข้างเอียง */
   angle?: number
-  /** ระยะที่รูปด้านข้างถอยไปด้านหลัง (px) */
   depth?: number
-  /** จำนวนรูปที่แสดงในแต่ละฝั่ง */
   visibleRange?: number
   reflection?: boolean
   showTitle?: boolean
   onIndexChange?: (index: number) => void
   className?: string
+  handleClick?: (title: string) => void
 }
 
 export function Coverflow({
@@ -45,7 +45,8 @@ export function Coverflow({
   visibleRange = 4,
   reflection = true,
   onIndexChange,
-  className
+  className,
+  handleClick
 }: CoverflowProps) {
   const count = items.length
   const clampIndex = React.useCallback(
@@ -53,7 +54,6 @@ export function Coverflow({
     [count]
   )
 
-  // position เป็นเลขทศนิยมได้ เพื่อให้ลากแล้วเลื่อนต่อเนื่อง
   const [position, setPosition] = React.useState(() =>
     Math.min(Math.max(initialIndex, 0), Math.max(count - 1, 0))
   )
@@ -79,7 +79,6 @@ export function Coverflow({
     onChangeRef.current?.(active)
   }, [active])
 
-  // เลื่อนด้วยทัชแพด/เมาส์แนวนอน (ไม่แย่งสกอลล์แนวตั้งของหน้าเว็บ)
   React.useEffect(() => {
     const el = rootRef.current
     if (!el) return
@@ -140,7 +139,6 @@ export function Coverflow({
     if (e.currentTarget.hasPointerCapture(e.pointerId)) {
       e.currentTarget.releasePointerCapture(e.pointerId)
     }
-    // ใส่โมเมนตัมจากความเร็วตอนปล่อยนิ้ว (จำกัดไม่เกิน 3 รูป)
     const flick = Math.max(Math.min((-d.velocity * 200) / spacing, 3), -3)
     setPosition(clampIndex(Math.round(position + flick)))
   }
@@ -188,7 +186,7 @@ export function Coverflow({
         onPointerCancel={endDrag}
         className={cn(
           'relative mx-auto w-full touch-pan-y select-none overflow-hidden outline-none',
-          'cursor-grab active:cursor-grabbing focus-visible:ring-2 focus-visible:ring-ring'
+          'cursor-grab active:cursor-grabbing  '
         )}
         style={{ height: containerHeight, perspective: 1100 }}>
         {items.map((item, i) => {
@@ -228,16 +226,30 @@ export function Coverflow({
                   : 'transform 500ms cubic-bezier(0.2, 0.8, 0.2, 1), opacity 300ms',
                 willChange: 'transform'
               }}>
-              <img
-                src={item.src}
-                alt={item.alt ?? item.title ?? ''}
-                draggable={false}
-                className='h-full w-full rounded-lg object-cover shadow-2xl'
-              />
+              {d === 0 ? (
+                <Card
+                  key={item.title}
+                  card={item}
+                  index={initialIndex}
+                  handleClick={handleClick}
+                />
+              ) : (
+                <Image
+                  src={item.src}
+                  alt={item.title ?? ''}
+                  width={720}
+                  height={600}
+                  draggable={false}
+                  className='h-full w-full rounded-lg object-cover shadow-2xl'
+                />
+              )}
+
               {reflection && (
-                <img
+                <Image
                   src={item.src}
                   alt=''
+                  width={720}
+                  height={600}
                   aria-hidden
                   draggable={false}
                   className='pointer-events-none absolute left-0 w-full rounded-lg object-cover'
@@ -257,5 +269,46 @@ export function Coverflow({
         })}
       </div>
     </div>
+  )
+}
+
+export const Card = ({
+  card,
+  layout = false,
+  handleClick
+}: {
+  card: CoverflowItem
+  index: number
+  layout?: boolean
+  handleClick?: (title: string) => void
+}) => {
+  return (
+    <>
+      <motion.button
+        layoutId={layout ? `card-${card.title}` : undefined}
+        onClick={() => {
+          if (handleClick) handleClick(card.title)
+        }}
+        style={{
+          width: 720 / 1.5,
+          height: 600 / 1.5
+        }}
+        className='relative z-10 cursor-pointer flex h-full w-full flex-col shadow-xl items-start justify-start overflow-hidden rounded-3xl bg-gray-100 dark:bg-neutral-900'>
+        <DirectionAwareHover className=' h-full! w-full! ' imageUrl={card.src}>
+          <div className='relative z-40 p-4'>
+            <motion.p
+              layoutId={layout ? `category-${card.category}` : undefined}
+              className='text-left font-sans text-sm font-medium text-white md:text-base'>
+              {card.category}
+            </motion.p>
+            <motion.p
+              layoutId={layout ? `title-${card.title}` : undefined}
+              className='mt-2 max-w-xs text-left font-sans text-xl font-semibold [text-wrap:balance] text-white md:text-2xl'>
+              {card.title}
+            </motion.p>
+          </div>
+        </DirectionAwareHover>
+      </motion.button>
+    </>
   )
 }
