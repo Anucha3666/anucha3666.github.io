@@ -367,7 +367,11 @@ export const SectionProjects = () => {
             <Carousel items={carouselItems} />
           </div>
           <div className=' '>
-            <Coverflow items={projects} handleClick={setProject} />
+            <Coverflow
+              items={projects}
+              handleClick={setProject}
+              initialIndex={1}
+            />
           </div>
         </div>
       </section>

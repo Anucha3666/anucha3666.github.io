@@ -1,5 +1,15 @@
 'use client'
 
+import {
+  SKILL_BUILD_TOOL_NODES,
+  SKILL_DATA_NODES,
+  SKILL_DATABASE_NODES,
+  SKILL_FRAMEWORK_NODES,
+  SKILL_STATE_NODES,
+  SKILL_STYLING_NODES,
+  SKILL_UI_FRAMEWORK_NODES,
+  SKILL_VISUALIZATION_NODES
+} from '@/constants'
 import { cn } from '@/lib/utils'
 import {
   ArrowUpRight,
@@ -73,64 +83,38 @@ const skillGroups: SkillGroup[] = [
     iconClassName:
       'bg-cyan-500/10 text-cyan-600 ring-cyan-500/20 dark:text-cyan-400',
     technologies: [
-      {
-        name: 'React',
-        image:
-          'https://upload.wikimedia.org/wikipedia/commons/a/a7/React-icon.svg'
-      },
-      {
-        name: 'Next.js',
-        image:
-          'https://www.drupal.org/files/project-images/nextjs-icon-dark-background.png'
-      },
-      {
-        name: 'Tailwind CSS',
-        image: 'https://mwop.net/images/tailwindcss.svg'
-      },
-      {
-        name: 'Vite',
-        image:
-          'https://upload.wikimedia.org/wikipedia/commons/f/f1/Vitejs-logo.svg'
-      },
-      {
-        name: 'Three.js',
-        image:
-          'https://upload.wikimedia.org/wikipedia/commons/3/3f/Three.js_Icon.svg'
-      },
-      {
-        name: 'Django',
-        image:
-          'https://cdn.iconscout.com/icon/free/png-512/free-django-logo-icon-download-in-svg-png-gif-file-formats--company-brand-world-logos-vol-7-pack-icons-282754.png?f=webp&w=512'
-      },
-      {
-        name: 'Ant Design',
-        image:
-          'https://gw.alipayobjects.com/zos/rmsportal/KDpgvguMpGfqaHPjicRK.svg'
-      },
-      {
-        name: 'Material UI',
-        image: 'https://img.icons8.com/?size=256&id=r9QJ0VFFrn7T&format=png'
-      },
-      {
-        name: 'shadcn/ui',
-        image:
-          'https://mediaresource.sfo2.digitaloceanspaces.com/wp-content/uploads/2024/04/20161105/shadcn-ui-logo-EF735EC0E5-seeklogo.com.png',
-        className: 'p-2'
-      },
-      {
-        name: 'Radix UI',
-        image: 'https://cdn.worldvectorlogo.com/logos/radix-ui.svg',
-        className: 'p-2'
-      }
-
-      /*
-       * เพิ่มเครื่องมือได้เรื่อย ๆ เช่น
-       *
-       * {
-       *   name: 'Redux',
-       *   image: '/images/technologies/redux.svg'
-       * }
-       */
+      ...SKILL_FRAMEWORK_NODES?.slice(1, 4)?.map(({ label, icon }) => ({
+        name: label ?? '',
+        image: icon ?? ''
+      })),
+      ...SKILL_FRAMEWORK_NODES?.slice(5)?.map(({ label, icon }) => ({
+        name: label ?? '',
+        image: icon ?? ''
+      })),
+      ...SKILL_UI_FRAMEWORK_NODES?.slice(1)?.map(({ label, icon }) => ({
+        name: label ?? '',
+        image: icon ?? ''
+      })),
+      ...SKILL_VISUALIZATION_NODES?.slice(1)?.map(({ label, icon }) => ({
+        name: label ?? '',
+        image: icon ?? ''
+      })),
+      ...SKILL_BUILD_TOOL_NODES?.slice(1)?.map(({ label, icon }) => ({
+        name: label ?? '',
+        image: icon ?? ''
+      })),
+      ...SKILL_STYLING_NODES?.slice(1)?.map(({ label, icon }) => ({
+        name: label ?? '',
+        image: icon ?? ''
+      })),
+      ...SKILL_STATE_NODES?.slice(1)?.map(({ label, icon }) => ({
+        name: label ?? '',
+        image: icon ?? ''
+      })),
+      ...SKILL_DATA_NODES?.slice(1)?.map(({ label, icon }) => ({
+        name: label ?? '',
+        image: icon ?? ''
+      }))
     ]
   },
   {
@@ -142,6 +126,10 @@ const skillGroups: SkillGroup[] = [
     iconClassName:
       'bg-violet-500/10 text-violet-600 ring-violet-500/20 dark:text-violet-400',
     technologies: [
+      ...SKILL_DATABASE_NODES?.slice(1)?.map(({ label, icon }) => ({
+        name: label ?? '',
+        image: icon ?? ''
+      })),
       {
         name: 'Next.js',
         image:
@@ -174,19 +162,6 @@ const skillGroups: SkillGroup[] = [
       {
         name: 'Flask',
         image: 'https://icon.icepanel.io/Technology/png-shadow-512/Flask.png'
-      },
-      {
-        name: 'MongoDB',
-        image: 'https://d2lgmzy8vjj79z.cloudfront.net/mongodb.svg'
-      },
-      {
-        name: 'PostgreSQL',
-        image:
-          'https://static-00.iconduck.com/assets.00/pgadmin-icon-512x512-ghd4xf2u.png'
-      },
-      {
-        name: 'MySQL',
-        image: 'https://img.icons8.com/?size=256&id=laYYF3dV0Iew&format=png'
       }
     ]
   },
@@ -275,8 +250,8 @@ const TechnologyLogo = ({
         'group/technology relative flex items-center',
         showName ? 'gap-3' : 'justify-center',
         showName
-          ? 'rounded-2xl border border-zinc-200/80 bg-zinc-50 p-3 dark:border-white/10 dark:bg-white/[0.04]'
-          : 'aspect-square overflow-hidden rounded-xl border border-zinc-200/70 bg-white/90 p-2 shadow-sm',
+          ? 'rounded-2xl border border-zinc-200/80 bg-white/10 p-3 dark:border-white/10 dark:bg-white/[0.04]'
+          : 'aspect-square overflow-hidden rounded-xl border border-zinc-200/70 bg-white/10 p-2 shadow-sm',
         'transition-all duration-300',
         'hover:-translate-y-1 hover:border-violet-300 hover:shadow-lg',
         'dark:border-white/10',
@@ -284,7 +259,7 @@ const TechnologyLogo = ({
       )}>
       <div
         className={cn(
-          'flex shrink-0 items-center justify-center overflow-hidden rounded-xl bg-white',
+          'flex shrink-0 items-center justify-center overflow-hidden rounded-xl',
           showName ? 'h-12 w-12 p-2' : 'h-full w-full'
         )}>
         <Image

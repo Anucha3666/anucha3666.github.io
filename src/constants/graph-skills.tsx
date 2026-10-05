@@ -2,7 +2,7 @@ import { GraphEdge, GraphNode } from 'reagraph'
 const NODE_SIZES: number[] = [160, 140, 120, 100, 90]
 
 // ! -------------------- Nodes --------------------
-const SKILL_AI_NODES: GraphNode[] = [
+export const SKILL_AI_NODES: GraphNode[] = [
   {
     id: 'group-ai',
     label: 'AI',
@@ -25,7 +25,7 @@ const SKILL_AI_NODES: GraphNode[] = [
 ]
 // * -------------------- Software --------------------
 // ---------- Coding
-const SKILL_SOFTWARE_CODING_NODES: GraphNode[] = [
+export const SKILL_SOFTWARE_CODING_NODES: GraphNode[] = [
   {
     id: 'coding',
     label: 'Coding',
@@ -108,7 +108,7 @@ const SKILL_SOFTWARE_CODING_NODES: GraphNode[] = [
 ]
 // ---------- Front End
 // - Framework
-const SKILL_FRAMEWORK_NODES: GraphNode[] = [
+export const SKILL_FRAMEWORK_NODES: GraphNode[] = [
   {
     id: 'frameworks',
     label: 'Frameworks',
@@ -161,7 +161,7 @@ const SKILL_FRAMEWORK_NODES: GraphNode[] = [
   }
 ]
 // - Build Tools
-const SKILL_BUILD_TOOL_NODES: GraphNode[] = [
+export const SKILL_BUILD_TOOL_NODES: GraphNode[] = [
   {
     id: 'build-tools',
     label: 'Build Tools',
@@ -183,7 +183,7 @@ const SKILL_BUILD_TOOL_NODES: GraphNode[] = [
   }
 ]
 // - Styling
-const SKILL_STYLING_NODES: GraphNode[] = [
+export const SKILL_STYLING_NODES: GraphNode[] = [
   {
     id: 'styling',
     label: 'Styling',
@@ -205,7 +205,7 @@ const SKILL_STYLING_NODES: GraphNode[] = [
   }
 ]
 // - UI Framework
-const SKILL_UI_FRAMEWORK_NODES: GraphNode[] = [
+export const SKILL_UI_FRAMEWORK_NODES: GraphNode[] = [
   {
     id: 'ui-framework',
     label: 'UI Framework',
@@ -311,7 +311,7 @@ const SKILL_UI_FRAMEWORK_NODES: GraphNode[] = [
   }
 ]
 // - State
-const SKILL_STATE_NODES: GraphNode[] = [
+export const SKILL_STATE_NODES: GraphNode[] = [
   {
     id: 'state',
     label: 'State',
@@ -345,7 +345,7 @@ const SKILL_STATE_NODES: GraphNode[] = [
   }
 ]
 // - Data
-const SKILL_DATA_NODES: GraphNode[] = [
+export const SKILL_DATA_NODES: GraphNode[] = [
   {
     id: 'data',
     label: 'Data',
@@ -361,7 +361,7 @@ const SKILL_DATA_NODES: GraphNode[] = [
   }
 ]
 // - Visualization
-const SKILL_VISUALIZATION_NODES: GraphNode[] = [
+export const SKILL_VISUALIZATION_NODES: GraphNode[] = [
   {
     id: 'visualization',
     label: 'Visualization',
@@ -413,7 +413,7 @@ const SKILL_VISUALIZATION_NODES: GraphNode[] = [
   }
 ]
 // - Main
-const SKILL_FRONT_END_NODES: GraphNode[] = [
+export const SKILL_FRONT_END_NODES: GraphNode[] = [
   {
     id: 'front-end',
     label: 'Front End',
@@ -429,7 +429,7 @@ const SKILL_FRONT_END_NODES: GraphNode[] = [
   ...SKILL_VISUALIZATION_NODES
 ]
 // ---------- Database
-const SKILL_DATABASE_NODES: GraphNode[] = [
+export const SKILL_DATABASE_NODES: GraphNode[] = [
   {
     id: 'database',
     label: 'Database',
@@ -475,7 +475,7 @@ const SKILL_DATABASE_NODES: GraphNode[] = [
   }
 ]
 // ---------- Main
-const SKILL_SOFTWARE_NODES: GraphNode[] = [
+export const SKILL_SOFTWARE_NODES: GraphNode[] = [
   {
     id: 'group-software',
     label: 'Software',
@@ -500,7 +500,7 @@ const SKILL_SOFTWARE_NODES: GraphNode[] = [
   }
 ]
 // * -------------------- Hardware --------------------
-const SKILL_HARDWARE_NODES: GraphNode[] = [
+export const SKILL_HARDWARE_NODES: GraphNode[] = [
   {
     id: 'group-hardware',
     label: 'Hardware',
@@ -601,7 +601,7 @@ const SKILL_HARDWARE_NODES: GraphNode[] = [
     icon: 'https://res.cloudinary.com/dqj0esw62/image/upload/v1789373956/group-iiot_b8iwwf.png'
   }
 ]
-const SKILL_ENGINEERING_NODES: GraphNode[] = [
+export const SKILL_ENGINEERING_NODES: GraphNode[] = [
   {
     id: 'group-engineering',
     label: 'Engineering',
@@ -628,7 +628,7 @@ const SKILL_ENGINEERING_NODES: GraphNode[] = [
     icon: 'https://res.cloudinary.com/dqj0esw62/image/upload/v1789374533/group-automation_jjd6ef.png'
   }
 ]
-const SKILL_DESIGN_NODES: GraphNode[] = [
+export const SKILL_DESIGN_NODES: GraphNode[] = [
   {
     id: 'group-design',
     label: 'Design',
@@ -655,7 +655,7 @@ const SKILL_DESIGN_NODES: GraphNode[] = [
     icon: 'https://res.cloudinary.com/dqj0esw62/image/upload/v1789375046/group-system-design_t281nh.png'
   }
 ]
-const SKILL_LANGUAGE_NODES: GraphNode[] = [
+export const SKILL_LANGUAGE_NODES: GraphNode[] = [
   {
     id: 'group-languages',
     label: 'Languages',
@@ -682,7 +682,7 @@ const SKILL_LANGUAGE_NODES: GraphNode[] = [
     icon: 'https://res.cloudinary.com/dqj0esw62/image/upload/v1789369362/group-en_zeyoba.png'
   }
 ]
-const SKILL_TOOL_NODES: GraphNode[] = [
+export const SKILL_TOOL_NODES: GraphNode[] = [
   {
     id: 'group-tools',
     label: 'Tools',
@@ -693,7 +693,7 @@ const SKILL_TOOL_NODES: GraphNode[] = [
 ]
 
 // ! -------------------- Edges --------------------
-const SKILL_AI_EDGES: GraphEdge[] = [
+export const SKILL_AI_EDGES: GraphEdge[] = [
   {
     id: 'root-ai',
     source: 'root-skills',
@@ -716,7 +716,7 @@ const SKILL_AI_EDGES: GraphEdge[] = [
 ]
 // * -------------------- Software --------------------
 // ---------- Coding
-const SKILL_CODING_EDGES: GraphEdge[] = [
+export const SKILL_CODING_EDGES: GraphEdge[] = [
   {
     id: 'root-coding',
     source: 'group-software',
@@ -799,7 +799,7 @@ const SKILL_CODING_EDGES: GraphEdge[] = [
 ]
 // ---------- Front End
 // - Frameworks
-const SKILL_FRAMEWORK_EDGES: GraphEdge[] = [
+export const SKILL_FRAMEWORK_EDGES: GraphEdge[] = [
   {
     id: 'root-frameworks',
     source: 'front-end',
@@ -852,7 +852,7 @@ const SKILL_FRAMEWORK_EDGES: GraphEdge[] = [
   }
 ]
 // - Build Tools
-const SKILL_BUILD_TOOL_EDGES: GraphEdge[] = [
+export const SKILL_BUILD_TOOL_EDGES: GraphEdge[] = [
   {
     id: 'root-build-tools',
     source: 'front-end',
@@ -874,7 +874,7 @@ const SKILL_BUILD_TOOL_EDGES: GraphEdge[] = [
   }
 ]
 // - Styling
-const SKILL_STYLING_EDGES: GraphEdge[] = [
+export const SKILL_STYLING_EDGES: GraphEdge[] = [
   {
     id: 'root-styling',
     source: 'front-end',
@@ -896,7 +896,7 @@ const SKILL_STYLING_EDGES: GraphEdge[] = [
   }
 ]
 // - UI Framework
-const SKILL_UI_FRAMEWORK_EDGES: GraphEdge[] = [
+export const SKILL_UI_FRAMEWORK_EDGES: GraphEdge[] = [
   {
     id: 'root-ui-framework',
     source: 'front-end',
@@ -1002,7 +1002,7 @@ const SKILL_UI_FRAMEWORK_EDGES: GraphEdge[] = [
   }
 ]
 // - State
-const SKILL_STATE_EDGES: GraphEdge[] = [
+export const SKILL_STATE_EDGES: GraphEdge[] = [
   {
     id: 'root-state',
     source: 'front-end',
@@ -1036,7 +1036,7 @@ const SKILL_STATE_EDGES: GraphEdge[] = [
   }
 ]
 // - Data
-const SKILL_DATA_EDGES: GraphEdge[] = [
+export const SKILL_DATA_EDGES: GraphEdge[] = [
   {
     id: 'root-data',
     source: 'front-end',
@@ -1052,7 +1052,7 @@ const SKILL_DATA_EDGES: GraphEdge[] = [
   }
 ]
 // - Visualization
-const SKILL_VISUALIZATION_EDGES: GraphEdge[] = [
+export const SKILL_VISUALIZATION_EDGES: GraphEdge[] = [
   {
     id: 'root-visualization',
     source: 'front-end',
@@ -1104,7 +1104,7 @@ const SKILL_VISUALIZATION_EDGES: GraphEdge[] = [
   }
 ]
 // - Main
-const SKILL_FRONT_END_EDGES: GraphEdge[] = [
+export const SKILL_FRONT_END_EDGES: GraphEdge[] = [
   {
     id: 'root-front-end',
     source: 'group-software',
@@ -1121,7 +1121,7 @@ const SKILL_FRONT_END_EDGES: GraphEdge[] = [
   ...SKILL_VISUALIZATION_EDGES
 ]
 // ---------- Database
-const SKILL_DATABASE_EDGES: GraphEdge[] = [
+export const SKILL_DATABASE_EDGES: GraphEdge[] = [
   {
     id: 'root-database',
     source: 'group-software',
@@ -1167,7 +1167,7 @@ const SKILL_DATABASE_EDGES: GraphEdge[] = [
   }
 ]
 // ---------- Main
-const SKILL_SOFTWARE_EDGES: GraphEdge[] = [
+export const SKILL_SOFTWARE_EDGES: GraphEdge[] = [
   {
     id: 'root-software',
     source: 'root-skills',
@@ -1192,7 +1192,7 @@ const SKILL_SOFTWARE_EDGES: GraphEdge[] = [
   }
 ]
 // * -------------------- Hardware --------------------
-const SKILL_HARDWARE_EDGES: GraphEdge[] = [
+export const SKILL_HARDWARE_EDGES: GraphEdge[] = [
   {
     id: 'root-hardware',
     source: 'root-skills',
@@ -1292,7 +1292,7 @@ const SKILL_HARDWARE_EDGES: GraphEdge[] = [
     interpolation: 'curved'
   }
 ]
-const SKILL_ENGINEERING_EDGES: GraphEdge[] = [
+export const SKILL_ENGINEERING_EDGES: GraphEdge[] = [
   {
     id: 'root-engineering',
     source: 'root-skills',
@@ -1319,7 +1319,7 @@ const SKILL_ENGINEERING_EDGES: GraphEdge[] = [
     interpolation: 'curved'
   }
 ]
-const SKILL_DESIGN_EDGES: GraphEdge[] = [
+export const SKILL_DESIGN_EDGES: GraphEdge[] = [
   {
     id: 'root-design',
     source: 'root-skills',
@@ -1346,7 +1346,7 @@ const SKILL_DESIGN_EDGES: GraphEdge[] = [
     interpolation: 'curved'
   }
 ]
-const SKILL_LANGUAGE_EDGES: GraphEdge[] = [
+export const SKILL_LANGUAGE_EDGES: GraphEdge[] = [
   {
     id: 'root-languages',
     source: 'root-skills',
@@ -1373,7 +1373,7 @@ const SKILL_LANGUAGE_EDGES: GraphEdge[] = [
     interpolation: 'curved'
   }
 ]
-const SKILL_TOOL_EDGES: GraphEdge[] = [
+export const SKILL_TOOL_EDGES: GraphEdge[] = [
   {
     id: 'root-tools',
     source: 'root-skills',
@@ -1384,7 +1384,7 @@ const SKILL_TOOL_EDGES: GraphEdge[] = [
 ]
 
 // ! -------------------- Cross Skill Relations --------------------
-const SKILL_RELATION_EDGES: GraphEdge[] = [
+export const SKILL_RELATION_EDGES: GraphEdge[] = [
   {
     id: 'relation-html-css',
     source: 'html',
