@@ -1,7 +1,12 @@
 'use client'
 
 import { motion } from 'motion/react'
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState } from 'react'
+
+// ใช้ layout effect ฝั่งไคลเอนต์ เพื่อให้วงแสงได้ขนาดจริงก่อนเฟรมแรก
+// (ถ้าใช้ useEffect วงแสงจะโผล่หลังวาดครั้งแรกและกลายเป็น layout shift)
+const useIsomorphicLayoutEffect =
+  typeof window === 'undefined' ? useEffect : useLayoutEffect
 
 type GlowColor = 'cyan' | 'violet' | 'blue' | 'pink' | 'emerald' | 'indigo'
 
@@ -111,17 +116,30 @@ function getColorClass(color: GlowColor) {
 
 export default function DynamicBackground() {
   const containerRef = useRef<HTMLDivElement>(null)
+  const lastSize = useRef<{ width: number; height: number } | null>(null)
 
   const [glows, setGlows] = useState<Glow[]>([])
 
-  useEffect(() => {
+  useIsomorphicLayoutEffect(() => {
     const element = containerRef.current
 
     if (!element) return
 
     const update = () => {
       const { width, height } = element.getBoundingClientRect()
+      const previous = lastSize.current
 
+      // ResizeObserver ยิงซ้ำด้วยขนาดเดิมทันทีหลัง mount
+      // ถ้าสุ่มวงแสงใหม่ทุกรอบ วงแสงจะกระโดดและกลายเป็น layout shift
+      if (
+        previous &&
+        Math.abs(previous.width - width) < 1 &&
+        Math.abs(previous.height - height) < 1
+      ) {
+        return
+      }
+
+      lastSize.current = { width, height }
       setGlows(generateGlows(width, height))
     }
 

@@ -177,6 +177,7 @@ export const StickyScrollCertification: FC<TStickyScrollCertificationProps> = ({
                     className='absolute top-0 right-0 text-white hover:text-blue-500 cursor-pointer hover:scale-105 active:scale-95'>
                     <Tooltip value={item?.link} position='top'>
                       <a
+                        aria-label='Open certificate'
                         href={item.link}
                         target='_blank'
                         rel='noopener noreferrer'>

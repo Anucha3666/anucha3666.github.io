@@ -427,7 +427,7 @@ export const SectionHome = () => {
                   )}
                 />
 
-                <h3
+                <h2
                   className={cn(
                     'mt-2 max-w-24 truncate text-center font-bold',
                     'text-[9px] text-neutral-700',
@@ -441,7 +441,7 @@ export const SectionHome = () => {
                   )}
                   title={item.title}>
                   {item.title}
-                </h3>
+                </h2>
               </div>
             </DraggableCardBody>
           ))}

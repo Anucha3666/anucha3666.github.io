@@ -197,7 +197,7 @@ const skillGroups: SkillGroup[] = [
       {
         name: 'Blender',
         image:
-          'https://static-00.iconduck.com/assets.00/blender-icon-512x419-whopcj5o.png'
+          'https://upload.wikimedia.org/wikipedia/commons/0/0c/Blender_logo_no_text.svg'
       }
     ]
   },

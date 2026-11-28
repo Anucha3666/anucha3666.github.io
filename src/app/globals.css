@@ -140,13 +140,6 @@ html {
   font-display: swap;
 }
 
-@font-face {
-  font-family: 'upclb';
-  src: url('https://static.wfonts.com/data/2016/03/29/lilyupc/upclb.ttf')
-    format('truetype');
-  font-display: swap;
-}
-
 .snc-logo {
   font-family:
     'upclb',
