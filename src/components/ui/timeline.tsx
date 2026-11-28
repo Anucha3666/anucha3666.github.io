@@ -21,6 +21,8 @@ export const Timeline = ({ data }: { data: TimelineEntry[] }) => {
   const [height, setHeight] = useState(0)
   const [heightContainer, setHeightContainer] = useState(0)
   const [scrollTop, setScrollTop] = useState(0)
+  // จำกัดการ re-render ให้เกิดไม่เกินรอบเฟรมเดียวต่อการเลื่อนหน้าจอ
+  const scrollRafRef = useRef(0)
 
   useEffect(() => {
     const container = containerRef.current
@@ -29,11 +31,18 @@ export const Timeline = ({ data }: { data: TimelineEntry[] }) => {
     if (heightContainer === 0) setHeightContainer(container?.scrollHeight)
     if (height === 0) setHeight(content?.scrollHeight)
     const handleScroll = () => {
-      setScrollTop(content.scrollTop)
+      if (scrollRafRef.current) return
+      scrollRafRef.current = window.requestAnimationFrame(() => {
+        scrollRafRef.current = 0
+        setScrollTop(content.scrollTop)
+      })
     }
 
-    content.addEventListener('scroll', handleScroll)
-    return () => content.removeEventListener('scroll', handleScroll)
+    content.addEventListener('scroll', handleScroll, { passive: true })
+    return () => {
+      window.cancelAnimationFrame(scrollRafRef.current)
+      content.removeEventListener('scroll', handleScroll)
+    }
   }, [height, heightContainer])
 
   return (

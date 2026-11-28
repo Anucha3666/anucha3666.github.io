@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { DATA_EDUCATION_EXPERIENCE, DATA_WORK_EXPERIENCE } from '../experiences'
 import { Cover } from '../ui/cover'
 import { Timeline } from '../ui/timeline'
@@ -12,16 +12,25 @@ export const SectionExperience = () => {
 
   const isWorkExperience = experience === 'Work'
 
+  // จำกัดการ re-render ขณะ resize ให้เกิดไม่เกินรอบเฟรมเดียว (ผลของจอเหมือนเดิม)
+  const resizeRafRef = useRef(0)
+
   useEffect(() => {
     const updateRangeY = () => {
-      setRangeY(window.innerHeight / 2)
+      if (resizeRafRef.current) return
+      resizeRafRef.current = window.requestAnimationFrame(() => {
+        resizeRafRef.current = 0
+        const next = window.innerHeight / 2
+        setRangeY((current) => (current === next ? current : next))
+      })
     }
 
-    updateRangeY()
+    setRangeY(window.innerHeight / 2)
 
-    window.addEventListener('resize', updateRangeY)
+    window.addEventListener('resize', updateRangeY, { passive: true })
 
     return () => {
+      window.cancelAnimationFrame(resizeRafRef.current)
       window.removeEventListener('resize', updateRangeY)
     }
   }, [])

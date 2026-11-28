@@ -24,7 +24,11 @@ export default function SkillPanel({
   const selected = selectedId ? index.byId.get(selectedId) : null
   const path = selectedId ? getPath(index, selectedId) : []
   const children = selectedId ? (index.childrenOf.get(selectedId) ?? []) : []
-  const related = selectedId ? (index.relatedOf.get(selectedId) ?? []) : []
+  // ครอบด้วย useMemo ให้ reference คงที่ (กัน eslint exhaustive-deps และกัน re-render ซ้ำ)
+  const related = useMemo(
+    () => (selectedId ? (index.relatedOf.get(selectedId) ?? []) : []),
+    [selectedId, index]
+  )
 
   // จัดกลุ่มรายการ "เกี่ยวข้อง" ตามหมวดของมัน (เช่น React -> UI Framework / State / Visualization)
   const relatedGroups = useMemo(() => {

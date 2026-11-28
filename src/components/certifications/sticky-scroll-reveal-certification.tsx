@@ -77,7 +77,7 @@ export const StickyScrollCertification: FC<TStickyScrollCertificationProps> = ({
     const container = ref.current
     if (!container) return
 
-    container.addEventListener('scroll', handleScroll)
+    container.addEventListener('scroll', handleScroll, { passive: true })
     // เรียกทันทีเพื่อ set initial state
     handleScroll()
 
