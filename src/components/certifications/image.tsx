@@ -19,7 +19,7 @@ export const ImageCertification: FC<ImageCertificationProps> = ({ src }) => {
             src={cloudinaryImage(src, 800)}
             width={400}
             height={300}
-            className='object-contain h-full '
+            className='h-full w-auto max-w-full object-contain'
             alt={alt}
           />
 
