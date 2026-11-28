@@ -20,8 +20,8 @@ export const ExperienceHeader: FC<TExperienceHeaderProps> = ({
   isCompany
 }) => {
   return (
-    <div className=' w-full h-min flex justify-between'>
-      <div className=' flex gap-4 items-center'>
+    <div className='w-full h-min flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between'>
+      <div className=' flex min-w-0 gap-4 items-center'>
         {logoUrl && (
           <div
             className={cn(
@@ -46,21 +46,21 @@ export const ExperienceHeader: FC<TExperienceHeaderProps> = ({
         {text && (
           <p className=' snc-logo text-4xl w-[5rem] text-center '>{text}</p>
         )}
-        <div>
+        <div className='min-w-0'>
           {placeName && (
-            <p className='text-[20px] font-normal text-neutral-800 dark:text-neutral-100'>
+            <p className='text-base font-normal text-neutral-800 dark:text-neutral-100 sm:text-[20px]'>
               {placeName}
             </p>
           )}
           {label && (
-            <p className='text-lg italic text-neutral-800 dark:text-neutral-100 -mt-1'>
+            <p className='text-base italic text-neutral-800 dark:text-neutral-100 -mt-1 sm:text-lg'>
               {label}
             </p>
           )}
         </div>
       </div>
       {location && (
-        <p className='text-xl font-bold text-neutral-800 dark:text-neutral-100'>
+        <p className='text-sm font-bold text-neutral-800 dark:text-neutral-100 sm:text-xl'>
           {location}
         </p>
       )}
