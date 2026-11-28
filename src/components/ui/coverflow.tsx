@@ -68,8 +68,17 @@ export function Coverflow({
     startPos: 0,
     lastX: 0,
     lastT: 0,
-    velocity: 0
+    velocity: 0,
+    zoom: 1
   })
+
+  // บนจอเล็ก section ย่อทั้งบล็อกด้วย CSS zoom ดราจจึงต้องชดเชยหน่วยที่ย่อไป
+  const getZoom = () => {
+    const el = rootRef.current
+    if (!el || !el.offsetWidth) return 1
+    const ratio = el.getBoundingClientRect().width / el.offsetWidth
+    return ratio > 0 ? ratio : 1
+  }
 
   const active = clampIndex(Math.round(position))
 
@@ -106,7 +115,8 @@ export function Coverflow({
       startPos: position,
       lastX: e.clientX,
       lastT: performance.now(),
-      velocity: 0
+      velocity: 0,
+      zoom: getZoom()
     }
   }
 
@@ -126,7 +136,7 @@ export function Coverflow({
     d.lastX = e.clientX
     d.lastT = now
 
-    const next = d.startPos - dx / spacing
+    const next = d.startPos - dx / (spacing * d.zoom)
     setPosition(Math.min(Math.max(next, -0.25), count - 1 + 0.25))
   }
 
@@ -139,7 +149,10 @@ export function Coverflow({
     if (e.currentTarget.hasPointerCapture(e.pointerId)) {
       e.currentTarget.releasePointerCapture(e.pointerId)
     }
-    const flick = Math.max(Math.min((-d.velocity * 200) / spacing, 3), -3)
+    const flick = Math.max(
+      Math.min((-d.velocity * 200) / (spacing * d.zoom), 3),
+      -3
+    )
     setPosition(clampIndex(Math.round(position + flick)))
   }
 

@@ -64,7 +64,7 @@ export const SectionProjects = () => {
           <div className='relative w-full overflow-hidden  hidden'>
             <Carousel items={carouselItems} />
           </div>
-          <div className=' '>
+          <div className='[zoom:0.52] min-[360px]:[zoom:0.58] min-[390px]:[zoom:0.63] min-[430px]:[zoom:0.7] min-[480px]:[zoom:0.8] min-[512px]:[zoom:0.93] min-[540px]:[zoom:1]'>
             <Coverflow
               items={PROJECT_LIST}
               handleClick={setProject}

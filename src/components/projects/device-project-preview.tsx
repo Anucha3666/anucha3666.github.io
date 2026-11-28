@@ -56,7 +56,7 @@ export const DeviceProjectPreview = ({
       <div
         className={cn(
           'absolute top-6 origin-top',
-          'scale-[0.3] sm:scale-[0.4] md:scale-[0.62] lg:scale-[0.70]'
+          'scale-[0.27] sm:scale-[0.4] md:scale-[0.62] lg:scale-[0.70]'
         )}>
         <DeviceFrameset device='MacBook Pro'>{content}</DeviceFrameset>
       </div>
