@@ -289,7 +289,7 @@ export const Navbar = () => {
                 <span className='hidden sm:inline'>Anucha Rampeungnit</span>
               </span>
 
-              <span className='hidden truncate text-[10px] font-semibold uppercase tracking-[0.16em] text-zinc-400 min-[450px]:block'>
+              <span className='hidden truncate text-xs font-semibold uppercase tracking-[0.16em] text-zinc-400 min-[450px]:block'>
                 Full-Stack Developer
               </span>
             </div>
@@ -414,7 +414,7 @@ export const Navbar = () => {
                     className={cn(
                       'flex h-6 w-6 items-center justify-center',
                       'rounded-full bg-zinc-100',
-                      'text-[10px] font-black text-zinc-400',
+                      'text-xs font-black text-zinc-400',
                       'transition-all duration-200',
                       'group-hover:bg-violet-500',
                       'group-hover:text-white',
@@ -447,7 +447,7 @@ export const Navbar = () => {
                   Appearance
                 </p>
 
-                <p className='mt-0.5 text-[10px] text-zinc-400'>
+                <p className='mt-0.5 text-xs text-zinc-400'>
                   Current theme: {theme === 'dark' ? 'Dark' : 'Light'}
                 </p>
               </div>

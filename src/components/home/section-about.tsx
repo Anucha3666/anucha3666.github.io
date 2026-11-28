@@ -488,7 +488,7 @@ export const SectionAbout = () => {
 
                         <div className='min-w-0'>
                           <div className='flex items-center gap-2'>
-                            <span className='text-[10px] font-bold text-zinc-400'>
+                            <span className='text-xs font-bold text-zinc-400'>
                               0{index + 1}
                             </span>
 
@@ -559,13 +559,13 @@ export const SectionAbout = () => {
                                   {group.label}
                                 </h3>
 
-                                <p className='mt-0.5 line-clamp-1 text-[11px] text-zinc-500 dark:text-zinc-400 xl:text-xs'>
+                                <p className='mt-0.5 line-clamp-1 text-xs text-zinc-500 dark:text-zinc-400'>
                                   {group.description}
                                 </p>
                               </div>
                             </div>
 
-                            <span className='shrink-0 rounded-full border border-zinc-200/80 bg-white/60 px-2.5 py-1 text-[10px] font-bold text-zinc-500 backdrop-blur dark:border-white/10 dark:bg-white/5 dark:text-zinc-400'>
+                            <span className='shrink-0 rounded-full border border-zinc-200/80 bg-white/60 px-2.5 py-1 text-xs font-bold text-zinc-500 backdrop-blur dark:border-white/10 dark:bg-white/5 dark:text-zinc-400'>
                               {group.technologies.length}
                             </span>
                           </div>

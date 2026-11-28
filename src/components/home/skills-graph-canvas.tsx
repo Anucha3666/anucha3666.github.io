@@ -8,6 +8,7 @@ import {
 } from '@/constants'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { GraphCanvas, GraphCanvasRef, darkTheme, useSelection } from 'reagraph'
+import { RotateCcw } from 'lucide-react'
 
 import type { GraphEdge, GraphNode } from 'reagraph'
 import { BanX } from '../skills'
@@ -161,9 +162,62 @@ export default function SkillsGraphCanvas() {
     }
   }, [isActive])
 
+  // มือถือ: ลากนิ้วเดียว = เลื่อนหน้า (touch-action: pan-y) / สองนิ้ว = หมุนกราฟ
+  useEffect(() => {
+    const element = stageRef.current
+
+    if (!element) return
+
+    let last: { x: number; y: number } | null = null
+
+    const centre = (touches: TouchList) => ({
+      x: (touches[0].clientX + touches[1].clientX) / 2,
+      y: (touches[0].clientY + touches[1].clientY) / 2
+    })
+
+    const onStart = (event: TouchEvent) => {
+      if (event.touches.length !== 2) return
+
+      isRotating.current = false
+      last = centre(event.touches)
+    }
+
+    const onMove = (event: TouchEvent) => {
+      if (event.touches.length !== 2 || !last) return
+
+      event.preventDefault()
+
+      const now = centre(event.touches)
+
+      graphRef.current
+        ?.getControls()
+        ?.rotate((now.x - last.x) * 0.006, (now.y - last.y) * 0.006, false)
+
+      last = now
+    }
+
+    const onEnd = () => {
+      last = null
+      lastTime.current = 0
+      isRotating.current = true
+    }
+
+    element.addEventListener('touchstart', onStart, { passive: true })
+    element.addEventListener('touchmove', onMove, { passive: false })
+    element.addEventListener('touchend', onEnd)
+    element.addEventListener('touchcancel', onEnd)
+
+    return () => {
+      element.removeEventListener('touchstart', onStart)
+      element.removeEventListener('touchmove', onMove)
+      element.removeEventListener('touchend', onEnd)
+      element.removeEventListener('touchcancel', onEnd)
+    }
+  }, [])
+
   return (
     <>
-      <div ref={stageRef} className=' w-[82vw] relative'>
+      <div ref={stageRef} className='graph-touch w-[82vw] relative'>
         <GraphCanvas
           ref={graphRef}
           nodes={nodes}
@@ -229,6 +283,18 @@ export default function SkillsGraphCanvas() {
           <gridHelper args={[-1000, 50]} /> */}
         </GraphCanvas>
       </div>
+      <button
+        type='button'
+        aria-label='Reset graph view'
+        onClick={() => {
+          setFocusId(null)
+          graphRef.current?.fitNodesInView(allNodes.map((node) => node.id))
+          lastTime.current = 0
+          isRotating.current = true
+        }}
+        className='absolute right-3 top-3 z-30 flex h-11 w-11 items-center justify-center rounded-full border border-white/15 bg-slate-950/70 text-slate-200 backdrop-blur transition-colors active:bg-slate-800 lg:hidden'>
+        <RotateCcw className='h-4 w-4' />
+      </button>
       <div className='group'>
         <BanX className={'left-0 top-[10%] h-[80%] w-[10%]'} />
         {/* <BanX className={'right-0 top-[10%] h-[80%] w-[10%]'} /> */}

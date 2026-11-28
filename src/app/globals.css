@@ -19,6 +19,21 @@ html {
   }
 }
 
+/* มือถือ: ลากนิ้วเดียวบนกราฟต้องเลื่อนหน้าได้ (หมุนกราฟด้วยสองนิ้ว)
+   three.js ตั้ง touch-action: none ไว้เป็น inline style จึงต้องบังคับด้วย !important */
+.graph-touch canvas {
+  touch-action: pan-y !important;
+}
+
+/* จอเล็ก: เป้าสัมผัสขั้นต่ำ 44px (ขนาดที่ออกแบบไว้ ≥1024 ไม่ถูกกระทบ) */
+@media (max-width: 1023px) {
+  button,
+  a[href],
+  [role='button'] {
+    min-height: 44px;
+  }
+}
+
 @theme inline {
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
