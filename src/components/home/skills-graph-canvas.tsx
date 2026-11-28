@@ -20,9 +20,12 @@ const allNodes: GraphNode[] = [...SKILL_NODES, ...HOBBIE_NODES]
 const allEdges: GraphEdge[] = [...SKILL_EDGES, ...HOBBIE_EDGES]
 
 // ย้ายมาจาก section-skills.tsx เดิมทั้งบล็อก โดยคงขนาด พฤติกรรม และค่าธีมเดิมทุกจุด
+// กรอบชั้นนอกสุดย้ายไปอยู่ที่ section-skills.tsx เพื่อให้สังเกตการเข้าจอได้จากที่เดียว
 export default function SkillsGraphCanvas() {
   const graphRef = useRef<GraphCanvasRef | null>(null)
+  const stageRef = useRef<HTMLDivElement | null>(null)
   const [focusId, setFocusId] = useState<string | null>(null)
+  const [isActive, setIsActive] = useState(false)
 
   const rafId = useRef<number>(0)
   const fitRafId = useRef<number>(0)
@@ -64,6 +67,45 @@ export default function SkillsGraphCanvas() {
     }
   }, [focusId])
 
+  // หยุดทำงานเมื่อกราฟพ้นจอ หรือแท็บถูกซ่อน แล้วกลับมาทำงานเมื่อเห็นอีกครั้ง
+  // (ผลลัพธ์ที่ผู้ใช้เห็นขณะกราฟอยู่ในจอยังเหมือนเดิมทุกอย่าง)
+  useEffect(() => {
+    const element = stageRef.current
+    let isVisible = false
+    let isPageVisible = !document.hidden
+
+    const sync = () => setIsActive(isVisible && isPageVisible)
+
+    if (!element || typeof IntersectionObserver === 'undefined') {
+      isVisible = true
+      sync()
+
+      return
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        isVisible = entries.some((entry) => entry.isIntersecting)
+        sync()
+      },
+      { threshold: 0 }
+    )
+
+    observer.observe(element)
+
+    const onVisibilityChange = () => {
+      isPageVisible = !document.hidden
+      sync()
+    }
+
+    document.addEventListener('visibilitychange', onVisibilityChange)
+
+    return () => {
+      observer.disconnect()
+      document.removeEventListener('visibilitychange', onVisibilityChange)
+    }
+  }, [])
+
   useEffect(() => {
     isRotating.current = false
     lastTime.current = 0
@@ -93,6 +135,11 @@ export default function SkillsGraphCanvas() {
   }, [focusId, nodes])
 
   useEffect(() => {
+    if (!isActive) return
+
+    isRotating.current = true
+    lastTime.current = 0
+
     const tick = (time: number) => {
       const controls = graphRef.current?.getControls()
 
@@ -112,11 +159,11 @@ export default function SkillsGraphCanvas() {
       cancelAnimationFrame(rafId.current)
       cancelAnimationFrame(fitRafId.current)
     }
-  }, [])
+  }, [isActive])
 
   return (
-    <div className=' w-screen h-[98vh] overflow-hidden flex justify-start rounded- -2xl  relative'>
-      <div className=' w-[82vw] relative'>
+    <>
+      <div ref={stageRef} className=' w-[82vw] relative'>
         <GraphCanvas
           ref={graphRef}
           nodes={nodes}
@@ -194,6 +241,6 @@ export default function SkillsGraphCanvas() {
         selectedId={focusId}
         onSelect={setFocusId}
       />
-    </div>
+    </>
   )
 }
