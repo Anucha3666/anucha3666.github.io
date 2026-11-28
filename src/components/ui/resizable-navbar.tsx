@@ -6,7 +6,7 @@ import {
   motion,
   useMotionValueEvent,
   useScroll,
-} from "framer-motion";
+} from "motion/react";
 
 import React, { useRef, useState } from "react";
 
