@@ -12,7 +12,8 @@ export const DATA_WORK_EXPERIENCE = [
     header: (
       <ExperienceHeader
         text={'SNC'}
-        label='Full Stack Developer | Marketing'
+        label='Software Engineer'
+        // label='Full Stack Developer | Marketing'
         placeName='SNC Former Public Company Limited'
         location='Rayong, TH'
         isCompany

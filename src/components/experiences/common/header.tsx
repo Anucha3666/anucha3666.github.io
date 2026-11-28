@@ -47,14 +47,14 @@ export const ExperienceHeader: FC<TExperienceHeaderProps> = ({
           <p className=' snc-logo text-4xl w-[5rem] text-center '>{text}</p>
         )}
         <div>
-          {label && (
-            <p className='text-xl font-bold text-neutral-800 dark:text-neutral-100'>
-              {label}
+          {placeName && (
+            <p className='text-[20px] font-normal text-neutral-800 dark:text-neutral-100'>
+              {placeName}
             </p>
           )}
-          {placeName && (
-            <p className='text-lg font-normal text-neutral-800 dark:text-neutral-100'>
-              {placeName}
+          {label && (
+            <p className='text-lg italic text-neutral-800 dark:text-neutral-100 -mt-1'>
+              {label}
             </p>
           )}
         </div>

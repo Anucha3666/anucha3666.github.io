@@ -88,7 +88,7 @@ export const Timeline = ({ data }: { data: TimelineEntry[] }) => {
                   ) : (
                     <>
                       {item?.header}
-                      <p className=' indent-8'>{item.summary}</p>
+                      <p className=' text-sm indent-8 my-1'>{item.summary}</p>
                       <Accordion type='multiple' className=' w-full'>
                         <AccordionItem value='shipping'>
                           <AccordionTrigger className='group'>

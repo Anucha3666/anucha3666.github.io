@@ -22,11 +22,11 @@ export default function Home() {
         <SectionHome />
         <SectionAbout />
         <Graph />
+        <SectionProjects />
       </div>
 
-      <SectionProjects />
-      <div className=' hidden  '>
-        <SectionExperience />
+      <SectionExperience />
+      <div className='   '>
         <SectionCertifications />
         <Footer />
       </div>
