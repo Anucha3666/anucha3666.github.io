@@ -233,7 +233,9 @@ export const Navbar = () => {
     <PhotoProvider>
       <header
         className={cn(
-          'sticky top-0 z-50 h-16 w-screen',
+          'sticky top-0 z-50 w-full',
+          'h-16 supports-[height:100dvh]:h-[calc(4rem+env(safe-area-inset-top))]',
+          'supports-[height:100dvh]:pt-[env(safe-area-inset-top)]',
           'border-b border-zinc-200/70',
           'bg-white/75 shadow-[0_8px_30px_-20px_rgba(0,0,0,0.35)]',
           'backdrop-blur-2xl',
@@ -356,6 +358,7 @@ export const Navbar = () => {
         <div
           className={cn(
             'fixed inset-x-0 top-16 z-50 lg:hidden',
+            'supports-[height:100dvh]:top-[calc(4rem+env(safe-area-inset-top))]',
             'transition-all duration-300 ease-out',
             isMobileMenuOpen
               ? 'pointer-events-auto visible opacity-100'
@@ -368,6 +371,7 @@ export const Navbar = () => {
             onClick={() => setIsMobileMenuOpen(false)}
             className={cn(
               'fixed inset-0 top-16 bg-zinc-950/45',
+              'supports-[height:100dvh]:top-[calc(4rem+env(safe-area-inset-top))]',
               'backdrop-blur-sm transition-opacity duration-300',
               isMobileMenuOpen ? 'opacity-100' : 'opacity-0'
             )}

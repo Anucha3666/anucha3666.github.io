@@ -5,7 +5,7 @@ import { useEffect, useRef, useState } from 'react'
 
 // คลาสของกรอบกราฟต้องเหมือนต้นฉบับทุกตัวอักษร ขนาดที่จองไว้จึงเท่าเดิม
 const GRAPH_FRAME =
-  ' w-screen h-[98vh] overflow-hidden flex justify-start rounded- -2xl  relative'
+  ' w-full h-[98vh] overflow-hidden flex justify-start rounded- -2xl  relative'
 
 // กราฟสามมิติ (reagraph + three.js ประมาณ 1.3MB) แยกเป็นคนละชั้นโค้ด
 // และจะเริ่มดาวน์โหลดเมื่อกรอบกราฟเข้าใกล้จอเท่านั้น (rootMargin ล่วงหน้า 400px)

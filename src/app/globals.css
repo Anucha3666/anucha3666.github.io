@@ -7,6 +7,18 @@ html {
   scroll-behavior: smooth;
 }
 
+/* ความสูงเต็มจอ: ใช้ 100vh เป็นค่าตั้งต้น แล้วเปลี่ยนเป็น dvh เมื่อเบราว์เซอร์รองรับ
+   (บนเดสก์ท็อปทั้งสองค่าเท่ากัน จึงไม่กระทบหน้าตาเดิม) */
+.app-viewport {
+  height: 100vh;
+}
+
+@supports (height: 100dvh) {
+  .app-viewport {
+    height: 100dvh;
+  }
+}
+
 @theme inline {
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
