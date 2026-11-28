@@ -116,6 +116,16 @@ export const CardItem = ({
   const ref = useRef<HTMLDivElement>(null);
   const [isMouseEntered] = useMouseEnter();
 
+  // React 19 types infer the dynamic element's children/ref as `never`;
+  // pin an explicit local component type (runtime behavior unchanged).
+  const Component = Tag as React.ComponentType<
+    React.PropsWithChildren<{
+      ref?: React.Ref<HTMLDivElement>;
+      className?: string;
+    }> &
+      Record<string, unknown>
+  >;
+
   const handleAnimations = React.useCallback(() => {
     if (!ref.current) return;
     if (isMouseEntered) {
@@ -138,12 +148,12 @@ export const CardItem = ({
   }, [handleAnimations]);
 
   return (
-    <Tag
+    <Component
       ref={ref}
       className={cn("w-fit transition duration-200 ease-linear", className)}
       {...rest}>
       {children}
-    </Tag>
+    </Component>
   );
 };
 
