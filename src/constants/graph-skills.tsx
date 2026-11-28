@@ -1,4 +1,4 @@
-import { GraphEdge, GraphNode } from 'reagraph'
+import type { GraphEdge, GraphNode } from 'reagraph'
 const NODE_SIZES: number[] = [160, 140, 120, 100, 90]
 
 // ! -------------------- Nodes --------------------
