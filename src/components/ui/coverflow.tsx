@@ -167,7 +167,7 @@ export function Coverflow({
   if (count === 0) return null
 
   const topOffset = itemHeight * 0.1
-  const containerHeight = itemHeight * (reflection ? 1.7 : 1.25)
+  const containerHeight = itemHeight * (reflection ? 1.7 : 1.25) * 0.93
   const mask =
     'linear-gradient(to bottom, transparent 55%, rgba(0,0,0,0.6) 100%)'
 

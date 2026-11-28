@@ -16,6 +16,7 @@ export const MaintenanceTechnicianWork = () => {
             <p>{info}</p>
           </div>
         ))}
+        {/* สไปสายไฟล์เบอร์ offtice, เดินสาย, ดูแลและซ่อมบำรุงห้อง server, service ลูกค้าที่หน้างาน, เทรนให้กับนักศึกษาที่มาดูงานที่บริษัท */}
       </div>
     </div>
   )
