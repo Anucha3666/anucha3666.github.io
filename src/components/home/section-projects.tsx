@@ -339,7 +339,7 @@ export const SectionProjects = () => {
         id='projects'
         className={cn(
           'relative isolate w-full overflow-hidden',
-          'px-4 text-zinc-950',
+          'px-4 text-zinc-950 pt-10',
           ' dark:text-white',
           'sm:px-6 lg:px-8'
         )}>

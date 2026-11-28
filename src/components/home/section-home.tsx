@@ -25,7 +25,8 @@ type SocialLink = {
 const galleryItems: GalleryItem[] = [
   {
     title: 'Sichuan, China 2019',
-    image: '/images/me/sichuan_2019.png',
+    image:
+      'https://res.cloudinary.com/dqj0esw62/image/upload/v1791275059/sichuan_2019_xqwyau.webp',
     className: cn(
       'absolute rotate-[-7deg]',
       'left-[2%] top-[45%]',
@@ -36,7 +37,8 @@ const galleryItems: GalleryItem[] = [
   },
   {
     title: 'Chanthaburi, Thailand 2024',
-    image: '/images/me/chanthaburi_2024.png',
+    image:
+      'https://res.cloudinary.com/dqj0esw62/image/upload/v1791275059/chanthaburi_2024_wiy9bc.webp',
     className: cn(
       'absolute rotate-[-5deg]',
       'left-[2%] top-[3%]',
@@ -46,19 +48,21 @@ const galleryItems: GalleryItem[] = [
     )
   },
   {
-    title: 'Rayong, Thailand 2024',
-    image: '/images/me/rayong_2024.png',
+    title: 'Chon Buri, Thailand 2024',
+    image:
+      'https://res.cloudinary.com/dqj0esw62/image/upload/v1791275059/chon_buri_2024_z7usbo.webp',
     className: cn(
       'absolute rotate-[8deg]',
-      'left-[40%] top-[2%]',
-      'sm:left-[39%] sm:top-[3%]',
-      'lg:left-[35%] lg:top-[4%]',
-      'xl:left-[40%] xl:top-[5%]'
+      'left-[30%] top-[2%]',
+      'sm:left-[29%] sm:top-[3%]',
+      'lg:left-[25%] lg:top-[4%]',
+      'xl:left-[30%] xl:top-[5%]'
     )
   },
   {
     title: 'Surat Thani, Thailand 2024',
-    image: '/images/me/surat-thani_2024.png',
+    image:
+      'https://res.cloudinary.com/dqj0esw62/image/upload/v1791275062/surat-thani_2024_h65znr.webp',
     className: cn(
       'absolute rotate-[10deg]',
       'right-[1%] top-[43%]',
@@ -69,7 +73,8 @@ const galleryItems: GalleryItem[] = [
   },
   {
     title: 'Kunming, China 2024',
-    image: '/images/me/kunming_2024.png',
+    image:
+      'https://res.cloudinary.com/dqj0esw62/image/upload/v1791275060/kunming_2024_o260wq.webp',
     className: cn(
       'absolute rotate-[2deg]',
       'bottom-[1%] left-[7%]',
@@ -80,7 +85,8 @@ const galleryItems: GalleryItem[] = [
   },
   {
     title: 'Rayong, Thailand 2025',
-    image: '/images/me/rayong_2025.png',
+    image:
+      'https://res.cloudinary.com/dqj0esw62/image/upload/v1791275059/rayong_2025_ezdiht.webp',
     className: cn(
       'absolute rotate-[-7deg]',
       'bottom-[1%] right-[8%]',
@@ -90,8 +96,21 @@ const galleryItems: GalleryItem[] = [
     )
   },
   {
-    title: 'Mahingsa',
-    image: '/images/me/mahingsa.jpeg',
+    title: 'Rayong, Thailand 2025',
+    image:
+      'https://res.cloudinary.com/dqj0esw62/image/upload/v1791271586/IMG_0166_escypn.webp',
+    className: cn(
+      'absolute rotate-[8deg]',
+      'bottom-[50%] right-[2%]',
+      'sm:bottom-[52%] sm:right-[7%]',
+      'lg:bottom-[48%] lg:right-[3%]',
+      'xl:bottom-[51%] xl:right-[6%]'
+    )
+  },
+  {
+    title: 'Chon Buri, Thailand 2026',
+    image:
+      'https://res.cloudinary.com/dqj0esw62/image/upload/v1791271587/IMG_5970_fqeaag.webp',
     className: cn(
       'absolute rotate-[4deg]',
       'left-[34%] top-[26%]',
@@ -100,6 +119,17 @@ const galleryItems: GalleryItem[] = [
       'xl:left-[35%] xl:top-[27%]'
     )
   }
+  // {
+  //   title: 'Mahingsa',
+  //   image: '/images/me/mahingsa.jpeg',
+  //   className: cn(
+  //     'absolute rotate-[4deg]',
+  //     'left-[34%] top-[26%]',
+  //     'sm:left-[36%] sm:top-[27%]',
+  //     'lg:left-[31%] lg:top-[24%]',
+  //     'xl:left-[35%] xl:top-[27%]'
+  //   )
+  // }
 ]
 
 const socialLinks: SocialLink[] = [
@@ -346,20 +376,20 @@ export const SectionHome = () => {
             )}>
             <p
               className={cn(
-                'text-balance font-black text-neutral-300',
+                'text-balance font-black text-neutral-300 select-none',
                 'text-xl leading-tight',
                 'sm:text-3xl',
                 'lg:text-3xl',
                 'xl:text-4xl',
-                'dark:text-neutral-800'
+                'dark:text-neutral-200'
               )}>
               The more knowledge we gain, the more we become aware of our
               ignorance.
             </p>
 
-            <p className='mt-3 text-[10px] font-bold uppercase tracking-[0.25em] text-neutral-400 sm:text-xs'>
+            {/* <p className='mt-3 text-[10px] font-bold uppercase tracking-[0.25em] text-neutral-400 sm:text-xs'>
               Drag the photos
-            </p>
+            </p> */}
           </div>
 
           {galleryItems.map((item, index) => (
