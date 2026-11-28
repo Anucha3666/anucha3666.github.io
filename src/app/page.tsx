@@ -17,19 +17,16 @@ export default function Home() {
     <div className=' w-full h-min min-h-full flex flex-col justify-center overflow-x-hidden items-center relative pb-10'>
       <DynamicBackground />
 
-      <div className=' hidden   '>
-        <Navbar />
-        <SectionHome />
-        <SectionAbout />
-        <Graph />
-        <SectionProjects />
-      </div>
+      <Navbar />
+      <SectionHome />
+      <SectionAbout />
+      <Graph />
+      <SectionProjects />
 
       <SectionExperience />
-      <div className=' hidden   '>
-        <SectionCertifications />
-        <Footer />
-      </div>
+
+      <SectionCertifications />
+      <Footer />
     </div>
   )
 }
