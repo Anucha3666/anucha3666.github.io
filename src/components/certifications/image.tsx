@@ -1,3 +1,4 @@
+import { cloudinaryImage } from '@/lib/cloudinary'
 import { Eye } from 'lucide-react' // หรือ icon ที่คุณใช้
 import Image from 'next/image'
 import { FC } from 'react'
@@ -15,7 +16,7 @@ export const ImageCertification: FC<ImageCertificationProps> = ({ src }) => {
       <PhotoView src={src}>
         <div className='relative group cursor-pointer overflow-hidden hover:scale-105 hover:rounded-2xl active:scale-95 transform transition-all duration-300 ease-in-out  '>
           <Image
-            src={src}
+            src={cloudinaryImage(src, 800)}
             width={400}
             height={300}
             className='object-contain h-full '

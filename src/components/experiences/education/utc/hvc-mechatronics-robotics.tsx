@@ -1,3 +1,4 @@
+import { cloudinaryImage } from '@/lib/cloudinary'
 import Image from 'next/image'
 
 export const HVCMechatronicsRobotics = () => {
@@ -6,9 +7,10 @@ export const HVCMechatronicsRobotics = () => {
       <div className='flex gap-4'>
         <div className='w-[20rem] h-min rounded-2xl shadow-2xl flex justify-center items-center overflow-hidden '>
           <Image
-            src={
-              'https://res.cloudinary.com/dqj0esw62/image/upload/v1748311483/IMG_7878_whcj65.jpg'
-            }
+            src={cloudinaryImage(
+              'https://res.cloudinary.com/dqj0esw62/image/upload/v1748311483/IMG_7878_whcj65.jpg',
+              800
+            )}
             alt='anucha-ram'
             width={64}
             height={64}
@@ -34,9 +36,10 @@ export const HVCMechatronicsRobotics = () => {
 
       <div className='w-[50rem] h-max flex justify-center items-center overflow-hidden '>
         <Image
-          src={
-            'https://res.cloudinary.com/dqj0esw62/image/upload/v1748311487/IMG_7880_cjliyt.jpg'
-          }
+          src={cloudinaryImage(
+            'https://res.cloudinary.com/dqj0esw62/image/upload/v1748311487/IMG_7880_cjliyt.jpg',
+            1600
+          )}
           alt='anucha-ram'
           width={64}
           height={64}

@@ -3,7 +3,7 @@ import { KeyCodesContent } from '@/components/projects'
 export const KeyCodesProject = {
   category: 'Developer Tools',
   title: 'KC | Key Codes',
-  src: '/images/projects/kc/home.jpg',
+  src: '/images/projects/kc/home.webp',
   description:
     'A keyboard interaction lab: a real-time key event tester, reference table, guides, live examples and FAQ.',
   demoUrl: 'https://36key-codes.vercel.app/',

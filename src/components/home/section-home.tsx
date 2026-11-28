@@ -4,6 +4,7 @@ import {
   DraggableCardBody,
   DraggableCardContainer
 } from '@/components/ui/draggable-card'
+import { cloudinaryImage } from '@/lib/cloudinary'
 import { cn } from '@/lib/utils'
 import Image from 'next/image'
 import Link from 'next/link'
@@ -335,7 +336,7 @@ export const SectionHome = () => {
                   color
                 )}>
                 <Image
-                  src={src}
+                  src={cloudinaryImage(src, 96)}
                   width={28}
                   height={28}
                   className='h-5 w-5 shrink-0 object-contain sm:h-6 sm:w-6'
@@ -409,7 +410,7 @@ export const SectionHome = () => {
                   'sm:p-2.5 lg:p-3'
                 )}>
                 <Image
-                  src={item.image}
+                  src={cloudinaryImage(item.image, 448)}
                   alt={item.title}
                   width={256}
                   height={256}

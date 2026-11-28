@@ -1,3 +1,4 @@
+import { cloudinaryImage } from '@/lib/cloudinary'
 import Image from 'next/image'
 
 export const BSMechatronicsRobotics = () => {
@@ -7,9 +8,10 @@ export const BSMechatronicsRobotics = () => {
         <div className=' gap-4'>
           <div className='w-[20rem] h-[20rem] rounded-2xl shadow-2xl flex justify-center items-center overflow-hidden '>
             <Image
-              src={
-                'https://res.cloudinary.com/dqj0esw62/image/upload/v1748311393/IMG_7879_j39x2j.jpg'
-              }
+              src={cloudinaryImage(
+                'https://res.cloudinary.com/dqj0esw62/image/upload/v1748311393/IMG_7879_j39x2j.jpg',
+                800
+              )}
               alt='anucha-ram'
               width={64}
               height={64}
@@ -27,9 +29,10 @@ export const BSMechatronicsRobotics = () => {
           </div>
         </div>
         <Image
-          src={
-            'https://res.cloudinary.com/dqj0esw62/image/upload/v1790995353/Graduation_certificate_ltdcr9.webp'
-          }
+          src={cloudinaryImage(
+            'https://res.cloudinary.com/dqj0esw62/image/upload/v1790995353/Graduation_certificate_ltdcr9.webp',
+            800
+          )}
           alt='anucha-ram'
           width={64}
           height={64}
@@ -39,9 +42,10 @@ export const BSMechatronicsRobotics = () => {
 
       <div className='w-[60rem] h-max flex justify-center items-center overflow-hidden '>
         <Image
-          src={
-            'https://res.cloudinary.com/dqj0esw62/image/upload/v1748318163/ipss_h6eiko.png'
-          }
+          src={cloudinaryImage(
+            'https://res.cloudinary.com/dqj0esw62/image/upload/v1748318163/ipss_h6eiko.png',
+            1600
+          )}
           alt='anucha-ram'
           width={64}
           height={64}

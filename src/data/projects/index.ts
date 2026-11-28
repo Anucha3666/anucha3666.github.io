@@ -9,7 +9,7 @@ export const PROJECT_LIST: TProject[] = [
   {
     category: 'AI Personality Assessment',
     title: 'iEnnea AI',
-    src: '/images/projects/iennea-ai/home.jpg',
+    src: '/images/projects/iennea-ai/home.webp',
     description:
       'An AI-powered personality assessment experience presented through a clean and accessible interface.'
   },
@@ -17,14 +17,14 @@ export const PROJECT_LIST: TProject[] = [
   {
     category: 'Management System',
     title: 'PTMS | Part Tag Management System',
-    src: '/images/projects/ptms/login.png',
+    src: '/images/projects/ptms/login.webp',
     description:
       'A management system focused on organizing and tracking part-tag information.'
   },
   {
     category: 'Logistics Management System',
     title: 'SDE | Speed Drone Express',
-    src: '/images/projects/sde/login.png',
+    src: '/images/projects/sde/login.webp',
     description:
       'A logistics management interface designed to support delivery and operational workflows.'
   },
@@ -34,21 +34,21 @@ export const PROJECT_LIST: TProject[] = [
   {
     category: 'Game',
     title: 'TTT | Tic Tac Toe',
-    src: '/images/projects/ttt/home.png',
+    src: '/images/projects/ttt/home.webp',
     description:
       'A modern browser-based version of the classic Tic Tac Toe game.'
   },
   {
     category: 'Web Application',
     title: 'WPD | Pokedex',
-    src: '/images/projects/pokedex/home.png',
+    src: '/images/projects/pokedex/home.webp',
     description:
       'A web-based Pokédex for browsing and exploring Pokémon information.'
   },
   {
     category: 'Food Ordering Platform',
     title: 'OFO | Online Food Ordering System',
-    src: '/images/projects/ofo/home.png',
+    src: '/images/projects/ofo/home.webp',
     description:
       'An online food ordering interface designed around a simple customer journey.'
   }

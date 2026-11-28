@@ -3,6 +3,7 @@
 import { NavItems } from '@/components/ui/resizable-navbar'
 import { cn } from '@/lib/utils'
 import { FileText, Menu, Monitor, Moon, Sun, X } from 'lucide-react'
+import { cloudinaryImage } from '@/lib/cloudinary'
 import Image from 'next/image'
 import { useEffect, useState } from 'react'
 import { PhotoProvider, PhotoView } from 'react-photo-view'
@@ -267,7 +268,10 @@ export const Navbar = () => {
                 'dark:border-white/10 dark:bg-white/90'
               )}>
               <Image
-                src='https://res.cloudinary.com/dqj0esw62/image/upload/v1782204364/AR_htyuyz.png'
+                src={cloudinaryImage(
+                  'https://res.cloudinary.com/dqj0esw62/image/upload/v1782204364/AR_htyuyz.png',
+                  96
+                )}
                 width={80}
                 height={80}
                 alt='Anucha Rampeungnit logo'

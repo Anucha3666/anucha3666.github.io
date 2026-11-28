@@ -3,7 +3,7 @@ import { ColorGuessingGameContent } from '@/components/projects/contents/color-g
 export const ColorGuessingGameProject = {
   category: 'Game',
   title: 'CGG | Color Guessing Game',
-  src: '/images/projects/ccg/home.png',
+  src: '/images/projects/ccg/home.webp',
   description:
     'A browser game where players spot the odd-shade tile: nine rounds, ten seconds each.',
   demoUrl: 'https://cgg-color-guessing-game.vercel.app/',

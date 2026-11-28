@@ -1,5 +1,6 @@
 'use client'
 
+import { cloudinaryImage } from '@/lib/cloudinary'
 import Image from 'next/image'
 import { useMemo, useState } from 'react'
 import type { GraphEdge, GraphNode } from 'reagraph'
@@ -65,7 +66,7 @@ export default function SkillPanel({
           className='flex w-full items-center gap-3 rounded-lg px-2 py-1.5 text-left text-sm text-slate-200 transition-colors hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#00d2ef]'>
           {node.icon && (
             <Image
-              src={node.icon}
+              src={cloudinaryImage(node.icon, 96)}
               alt='x'
               width={520}
               height={520}
@@ -135,7 +136,7 @@ export default function SkillPanel({
             <div className='mb-4 flex items-center gap-3'>
               {selected.icon && (
                 <Image
-                  src={selected.icon}
+                  src={cloudinaryImage(selected.icon, 128)}
                   alt='x'
                   width={520}
                   height={520}

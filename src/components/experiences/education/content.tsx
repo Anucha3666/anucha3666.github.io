@@ -1,3 +1,4 @@
+import { cloudinaryImage } from '@/lib/cloudinary'
 import { ExperienceHeader, TitleYear } from '../common'
 import { PrimaryEducation } from './bnm'
 import { LowerSecondarySchool } from './pc'
@@ -10,9 +11,10 @@ export const DATA_EDUCATION_EXPERIENCE = [
     title: <TitleYear strat='2021' end='2024' />,
     header: (
       <ExperienceHeader
-        logoUrl={
-          'https://res.cloudinary.com/dqj0esw62/image/upload/v1785741758/logo_dhh7tr.png'
-        }
+        logoUrl={cloudinaryImage(
+          'https://res.cloudinary.com/dqj0esw62/image/upload/v1785741758/logo_dhh7tr.png',
+          128
+        )}
         label='B.S. in Mechatronics and Robotics Engineering'
         placeName='Rajamangala University of Technology Tawan-ok'
         location='Chon Buri, TH'
@@ -93,7 +95,7 @@ export const DATA_EDUCATION_EXPERIENCE = [
     title: <TitleYear strat='2007' end='2013' />,
     header: (
       <ExperienceHeader
-        logoUrl={'/images/experience/education/bnm.jpg'}
+        logoUrl={'/images/experience/education/bnm.webp'}
         label='Primary Education (Prathom 1-6)'
         placeName='Bannaimuang School'
         location='Uttaradit, TH'

@@ -3,7 +3,7 @@ import { SaraburiSouvenirsContent } from '@/components/projects'
 export const SaraburiSouvenirsProject = {
   category: 'E-Commerce Platform',
   title: 'SS | Saraburi Souvenirs',
-  src: '/images/projects/ss/home.jpg',
+  src: '/images/projects/ss/home.webp',
   description:
     'A multilingual storefront for Saraburi souvenirs, built around the local curry puff and tourism promotion.',
   demoUrl: 'https://saraburi-souvenir.vercel.app/th',
