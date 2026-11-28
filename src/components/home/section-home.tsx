@@ -30,7 +30,8 @@ const galleryItems: GalleryItem[] = [
       'https://res.cloudinary.com/dqj0esw62/image/upload/v1791275059/sichuan_2019_xqwyau.webp',
     className: cn(
       'absolute rotate-[-7deg]',
-      'left-[2%] top-[45%]',
+      'bottom-[1%] left-[calc(50%-154px)]',
+      'min-[400px]:left-[calc(50%-172px)]',
       'sm:left-[8%] sm:top-[48%]',
       'lg:left-[5%] lg:top-[38%]',
       'xl:left-[10%] xl:top-[42%]'
@@ -42,7 +43,8 @@ const galleryItems: GalleryItem[] = [
       'https://res.cloudinary.com/dqj0esw62/image/upload/v1791275059/chanthaburi_2024_wiy9bc.webp',
     className: cn(
       'absolute rotate-[-5deg]',
-      'left-[2%] top-[3%]',
+      'left-[calc(50%-154px)] top-[1%]',
+      'min-[400px]:left-[calc(50%-172px)]',
       'sm:left-[5%] sm:top-[5%]',
       'lg:left-[1%] lg:top-[9%]',
       'xl:left-[2%] xl:top-[12%]'
@@ -54,7 +56,8 @@ const galleryItems: GalleryItem[] = [
       'https://res.cloudinary.com/dqj0esw62/image/upload/v1791275059/chon_buri_2024_z7usbo.webp',
     className: cn(
       'absolute rotate-[8deg]',
-      'left-[30%] top-[2%]',
+      'left-[calc(50%-86px)] top-[3%]',
+      'min-[400px]:left-[calc(50%-88px)]',
       'sm:left-[29%] sm:top-[3%]',
       'lg:left-[25%] lg:top-[4%]',
       'xl:left-[30%] xl:top-[5%]'
@@ -66,7 +69,8 @@ const galleryItems: GalleryItem[] = [
       'https://res.cloudinary.com/dqj0esw62/image/upload/v1791275062/surat-thani_2024_h65znr.webp',
     className: cn(
       'absolute rotate-[10deg]',
-      'right-[1%] top-[43%]',
+      'bottom-[2%] left-[calc(50%+50px)]',
+      'min-[400px]:left-[calc(50%+80px)]',
       'sm:right-[4%] sm:top-[46%]',
       'lg:right-[1%] lg:top-[37%]',
       'xl:right-[2%] xl:top-[42%]'
@@ -78,7 +82,8 @@ const galleryItems: GalleryItem[] = [
       'https://res.cloudinary.com/dqj0esw62/image/upload/v1791275060/kunming_2024_o260wq.webp',
     className: cn(
       'absolute rotate-[2deg]',
-      'bottom-[1%] left-[7%]',
+      'left-[calc(50%-18px)] top-0',
+      'min-[400px]:left-[calc(50%-4px)]',
       'sm:bottom-[2%] sm:left-[16%]',
       'lg:bottom-[2%] lg:left-[13%]',
       'xl:bottom-[3%] xl:left-[16%]'
@@ -90,7 +95,8 @@ const galleryItems: GalleryItem[] = [
       'https://res.cloudinary.com/dqj0esw62/image/upload/v1791275059/rayong_2025_ezdiht.webp',
     className: cn(
       'absolute rotate-[-7deg]',
-      'bottom-[1%] right-[8%]',
+      'bottom-0 left-[calc(50%-86px)]',
+      'min-[400px]:left-[calc(50%-88px)]',
       'sm:bottom-[2%] sm:right-[17%]',
       'lg:bottom-[2%] lg:right-[13%]',
       'xl:bottom-[3%] xl:right-[16%]'
@@ -102,7 +108,8 @@ const galleryItems: GalleryItem[] = [
       'https://res.cloudinary.com/dqj0esw62/image/upload/v1791271586/IMG_0166_escypn.webp',
     className: cn(
       'absolute rotate-[8deg]',
-      'bottom-[50%] right-[2%]',
+      'bottom-[3%] left-[calc(50%-18px)]',
+      'min-[400px]:left-[calc(50%-4px)]',
       'sm:bottom-[52%] sm:right-[7%]',
       'lg:bottom-[48%] lg:right-[3%]',
       'xl:bottom-[51%] xl:right-[6%]'
@@ -114,7 +121,8 @@ const galleryItems: GalleryItem[] = [
       'https://res.cloudinary.com/dqj0esw62/image/upload/v1791271587/IMG_5970_fqeaag.webp',
     className: cn(
       'absolute rotate-[4deg]',
-      'left-[34%] top-[26%]',
+      'left-[calc(50%+50px)] top-0',
+      'min-[400px]:left-[calc(50%+80px)]',
       'sm:left-[36%] sm:top-[27%]',
       'lg:left-[31%] lg:top-[24%]',
       'xl:left-[35%] xl:top-[27%]'
@@ -203,11 +211,13 @@ export const SectionHome = () => {
         'min-h-[calc(100svh-3rem)] gap-10 overflow-x-hidden',
         'px-4 pb-12 pt-20',
         'sm:px-6 sm:pb-16 sm:pt-24',
-        'lg:h-[calc(100svh-3rem)] lg:min-h-0',
+        'lg:h-[min(calc(100svh-3rem),54rem)] lg:min-h-0',
+        'xl:h-[calc(100svh-3rem)]',
         'lg:grid-cols-[0.9fr_1.1fr] lg:gap-6',
         'lg:overflow-hidden lg:px-8 lg:py-6',
         'xl:grid-cols-[0.85fr_1.15fr] xl:gap-10 xl:px-12',
-        '2xl:gap-16 2xl:px-20'
+        '2xl:gap-16 2xl:px-20',
+        'min-[1600px]:mx-auto min-[1600px]:max-w-[100rem]'
       )}>
       <div
         className={cn(
@@ -372,7 +382,8 @@ export const SectionHome = () => {
           <div
             className={cn(
               'pointer-events-none absolute left-1/2 top-1/2 z-0',
-              'w-[70%] -translate-x-1/2 -translate-y-1/2',
+              'w-[80%] -translate-x-1/2 -translate-y-1/2',
+              'min-[400px]:w-[82%] sm:w-[70%]',
               'text-center'
             )}>
             <p
@@ -398,6 +409,7 @@ export const SectionHome = () => {
               key={`${item.title}-${index}`}
               className={cn(
                 'group z-10 cursor-grab active:cursor-grabbing',
+                'p-1.5 sm:p-6',
                 item.className
               )}>
               <div
@@ -417,8 +429,8 @@ export const SectionHome = () => {
                   draggable={false}
                   className={cn(
                     'pointer-events-none relative z-10 rounded-lg object-cover',
-                    'h-24 w-24',
-                    'min-[400px]:h-28 min-[400px]:w-28',
+                    'h-14 w-14',
+                    'min-[400px]:h-16 min-[400px]:w-16',
                     'sm:h-36 sm:w-36',
                     'md:h-40 md:w-40',
                     'lg:h-36 lg:w-36',
@@ -429,9 +441,9 @@ export const SectionHome = () => {
 
                 <h2
                   className={cn(
-                    'mt-2 max-w-24 truncate text-center font-bold',
-                    'text-[9px] text-neutral-700',
-                    'min-[400px]:max-w-28',
+                    'mt-2 max-w-[4.5rem] truncate text-center font-bold',
+                    'text-xs text-neutral-700',
+                    'min-[400px]:max-w-20',
                     'sm:max-w-36 sm:text-xs',
                     'md:max-w-40',
                     'lg:max-w-36',
