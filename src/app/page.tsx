@@ -26,7 +26,7 @@ export default function Home() {
       </div>
 
       <SectionExperience />
-      <div className='   '>
+      <div className=' hidden   '>
         <SectionCertifications />
         <Footer />
       </div>
