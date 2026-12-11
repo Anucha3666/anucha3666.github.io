@@ -241,13 +241,13 @@ export const SectionHome = () => {
 
           <div
             className={cn(
-              'mt-1 flex min-h-16 w-full items-center justify-center',
+              'mt-1 flex max-h-12 w-full items-center justify-center',
               'overflow-hidden',
               'sm:min-h-20',
               'lg:justify-start',
               'xl:min-h-24'
             )}>
-            <div className='max-w-full scale-[0.78] sm:scale-90 lg:origin-left lg:scale-90 xl:scale-100'>
+            <div className='max-w-full '>
               <TypewriterEffectSmooth
                 words={[
                   {

@@ -6,9 +6,15 @@ import {
   SKILL_EDGES,
   SKILL_NODES
 } from '@/constants'
-import { useEffect, useMemo, useRef, useState } from 'react'
-import { GraphCanvas, GraphCanvasRef, darkTheme, useSelection } from 'reagraph'
 import { RotateCcw } from 'lucide-react'
+import { useEffect, useMemo, useRef, useState } from 'react'
+import {
+  GraphCanvas,
+  GraphCanvasRef,
+  darkTheme,
+  lightTheme,
+  useSelection
+} from 'reagraph'
 
 import type { GraphEdge, GraphNode } from 'reagraph'
 import { BanX } from '../skills'
@@ -20,18 +26,75 @@ const allNodes: GraphNode[] = [...SKILL_NODES, ...HOBBIE_NODES]
 
 const allEdges: GraphEdge[] = [...SKILL_EDGES, ...HOBBIE_EDGES]
 
-// ย้ายมาจาก section-skills.tsx เดิมทั้งบล็อก โดยคงขนาด พฤติกรรม และค่าธีมเดิมทุกจุด
-// กรอบชั้นนอกสุดย้ายไปอยู่ที่ section-skills.tsx เพื่อให้สังเกตการเข้าจอได้จากที่เดียว
 export default function SkillsGraphCanvas() {
   const graphRef = useRef<GraphCanvasRef | null>(null)
   const stageRef = useRef<HTMLDivElement | null>(null)
+
   const [focusId, setFocusId] = useState<string | null>(null)
   const [isActive, setIsActive] = useState(false)
+
+  const [isDark, setIsDark] = useState(false)
+
+  useEffect(() => {
+    const root = document.documentElement
+
+    const updateTheme = () => {
+      setIsDark(root.classList.contains('dark'))
+    }
+
+    updateTheme()
+
+    const observer = new MutationObserver(updateTheme)
+
+    observer.observe(root, {
+      attributes: true,
+      attributeFilter: ['class']
+    })
+
+    return () => observer.disconnect()
+  }, [])
 
   const rafId = useRef<number>(0)
   const fitRafId = useRef<number>(0)
   const lastTime = useRef<number>(0)
   const isRotating = useRef(true)
+
+  // Graph Theme
+  const graphTheme = useMemo(() => {
+    const baseTheme = isDark ? darkTheme : lightTheme
+
+    return {
+      ...baseTheme,
+      canvas: {
+        ...baseTheme?.canvas,
+        background: ''
+      },
+      node: {
+        ...baseTheme?.node,
+        activeFill: '#00d2ef',
+        label: {
+          ...baseTheme?.node?.label,
+          color: isDark ? '#e2e8f0' : '#334155',
+          stroke: ''
+        }
+      },
+      arrow: {
+        ...baseTheme?.arrow,
+        fill: isDark ? '#94a3b8' : '#64748b',
+        activeFill: '#00d2ef'
+      },
+      edge: {
+        ...baseTheme?.edge,
+        activeFill: '#00d2ef',
+        inactiveOpacity: 0.15,
+        label: {
+          ...baseTheme?.edge?.label,
+          fontSize: 1,
+          color: isDark ? '#cbd5e1' : '#475569'
+        }
+      }
+    }
+  }, [isDark])
 
   const { selections, actives, onNodePointerOver, onNodePointerOut } =
     useSelection({
@@ -68,8 +131,7 @@ export default function SkillsGraphCanvas() {
     }
   }, [focusId])
 
-  // หยุดทำงานเมื่อกราฟพ้นจอ หรือแท็บถูกซ่อน แล้วกลับมาทำงานเมื่อเห็นอีกครั้ง
-  // (ผลลัพธ์ที่ผู้ใช้เห็นขณะกราฟอยู่ในจอยังเหมือนเดิมทุกอย่าง)
+  // Visibility Observer
   useEffect(() => {
     const element = stageRef.current
     let isVisible = false
@@ -80,7 +142,6 @@ export default function SkillsGraphCanvas() {
     if (!element || typeof IntersectionObserver === 'undefined') {
       isVisible = true
       sync()
-
       return
     }
 
@@ -107,6 +168,7 @@ export default function SkillsGraphCanvas() {
     }
   }, [])
 
+  // Fit Graph
   useEffect(() => {
     isRotating.current = false
     lastTime.current = 0
@@ -135,6 +197,7 @@ export default function SkillsGraphCanvas() {
     }
   }, [focusId, nodes])
 
+  // Auto Rotate
   useEffect(() => {
     if (!isActive) return
 
@@ -162,7 +225,7 @@ export default function SkillsGraphCanvas() {
     }
   }, [isActive])
 
-  // มือถือ: ลากนิ้วเดียว = เลื่อนหน้า (touch-action: pan-y) / สองนิ้ว = หมุนกราฟ
+  // Touch Controls
   useEffect(() => {
     const element = stageRef.current
 
@@ -217,7 +280,7 @@ export default function SkillsGraphCanvas() {
 
   return (
     <>
-      <div ref={stageRef} className='graph-touch w-[82vw] relative'>
+      <div ref={stageRef} className='graph-touch relative w-[82vw]'>
         <GraphCanvas
           ref={graphRef}
           nodes={nodes}
@@ -232,8 +295,6 @@ export default function SkillsGraphCanvas() {
             premultipliedAlpha: false
           }}
           layoutOverrides={{
-            // linkDistance: 100,
-            // nodeStrength: -4000
             nodeStrength: -500,
             linkDistance: -50
           }}
@@ -250,39 +311,11 @@ export default function SkillsGraphCanvas() {
           }}
           onNodePointerOver={onNodePointerOver}
           onNodePointerOut={onNodePointerOut}
-          theme={{
-            ...darkTheme,
-            canvas: {
-              ...darkTheme?.canvas,
-              background: ''
-            },
-            node: {
-              ...darkTheme?.node,
-              activeFill: '#00d2ef',
-              label: {
-                ...darkTheme?.node?.label,
-                stroke: ''
-              }
-            },
-            arrow: {
-              ...darkTheme?.arrow,
-              fill: '#94a3b8',
-              activeFill: '#00d2ef'
-            },
-            edge: {
-              ...darkTheme?.edge,
-              activeFill: '#00d2ef',
-              inactiveOpacity: 0.15,
-              label: {
-                ...darkTheme?.edge?.label,
-                fontSize: 1
-              }
-            }
-          }}>
-          {/* <axesHelper args={[500]} />
-          <gridHelper args={[-1000, 50]} /> */}
-        </GraphCanvas>
+          theme={graphTheme}
+        />
       </div>
+
+      {/* Reset Graph */}
       <button
         type='button'
         aria-label='Reset graph view'
@@ -292,15 +325,20 @@ export default function SkillsGraphCanvas() {
           lastTime.current = 0
           isRotating.current = true
         }}
-        className='absolute right-3 top-3 z-30 flex h-11 w-11 items-center justify-center rounded-full border border-white/15 bg-slate-950/70 text-slate-200 backdrop-blur transition-colors active:bg-slate-800 lg:hidden'>
+        className='absolute right-3 top-3 z-30 flex h-11 w-11 items-center justify-center rounded-full border border-slate-300/70 bg-white/80 text-slate-600 shadow-sm backdrop-blur transition-colors hover:bg-slate-100 active:bg-slate-200 lg:hidden dark:border-white/15 dark:bg-slate-950/70 dark:text-slate-200 dark:hover:bg-slate-800 dark:active:bg-slate-800'>
         <RotateCcw className='h-4 w-4' />
       </button>
+
+      {/* Graph Decoration */}
       <div className='group'>
-        <BanX className={'left-0 top-[10%] h-[80%] w-[10%]'} />
-        {/* <BanX className={'right-0 top-[10%] h-[80%] w-[10%]'} /> */}
-        <BanX size='lg' className={'top-0 w-full h-[10%] rounded-t-full'} />
-        <BanX size='lg' className={'bottom-0 w-full h-[10%] rounded-b-full'} />
+        <BanX className='left-0 top-[10%] h-[80%] w-[10%]' />
+
+        <BanX size='lg' className='top-0 h-[10%] w-full rounded-t-full' />
+
+        <BanX size='lg' className='bottom-0 h-[10%] w-full rounded-b-full' />
       </div>
+
+      {/* Skill Panel */}
       <SkillPanel
         nodes={[...SKILL_NODES, ...HOBBIE_NODES]}
         edges={[...SKILL_EDGES, ...HOBBIE_EDGES]}

@@ -4,6 +4,39 @@ import { TStickyScrollCertificationProps } from './sticky-scroll-reveal-certific
 
 export const DATA_CERTIFICATIONS: TStickyScrollCertificationProps['content'] = [
   {
+    title: 'English Grammar for Work and Business',
+    tags: ['language', 'training_course'],
+    date_issue: '28/11/2026',
+    link: 'https://www.tockto.me/business-english-speaking',
+    description: (
+      <div className='relative'>
+        <p className='indent-4 leading-relaxed'>
+          ผมได้รับเกียรติบัตรจากการผ่านหลักสูตร
+          {` "English Grammar for Work and Business" `}
+          จัดโดยบริษัท Tockto Company Limited ภายใต้โครงการ “English Speaking
+          for the New Workforce”
+          ซึ่งเป็นโครงการที่มุ่งเน้นการพัฒนาทักษะภาษาอังกฤษ
+          เพื่อเตรียมความพร้อมให้กับกำลังคนยุคใหม่
+          โดยได้รับการสนับสนุนจากสำนักงานส่งเสริมเศรษฐกิจดิจิทัล (Digital
+          Economy Promotion Agency: depa) ผ่านกองทุน Digital Manpower Fund
+        </p>
+
+        <p className='indent-4 leading-relaxed mt-3'>
+          หลักสูตรนี้มุ่งเน้นการพัฒนาความรู้ด้านไวยากรณ์ภาษาอังกฤษ (English
+          Grammar) สำหรับการนำไปใช้ในการทำงานและการติดต่อธุรกิจ
+          เพื่อเสริมสร้างความเข้าใจในการใช้โครงสร้างประโยค
+          และหลักไวยากรณ์ภาษาอังกฤษอย่างถูกต้อง
+          ช่วยเพิ่มความมั่นใจในการสื่อสารภาษาอังกฤษ
+          และสามารถนำความรู้ไปประยุกต์ใช้ในการทำงาน การสื่อสารในองค์กร
+          และบริบททางธุรกิจได้อย่างมีประสิทธิภาพ
+        </p>
+      </div>
+    ),
+    content: (
+      <ImageCertification src='https://res.cloudinary.com/dqj0esw62/image/upload/v1796810574/2d758d36-e3c0-48d4-82a6-4f2d6ce28aaf_tiqnen.webp' />
+    )
+  },
+  {
     title: 'Boost Your Smart Digital Marketing with AI',
     tags: ['marketing', 'training_course'],
     date_issue: '18/09/2026',

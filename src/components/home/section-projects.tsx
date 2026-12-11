@@ -49,7 +49,8 @@ export const SectionProjects = () => {
                 My{' '}
                 <span className='bg-gradient-to-r from-cyan-500 via-violet-500 to-pink-500 bg-clip-text text-transparent'>
                   Projects
-                </span>
+                </span>{' '}
+                ({PROJECT_LIST.length})
               </h2>
             </div>
 

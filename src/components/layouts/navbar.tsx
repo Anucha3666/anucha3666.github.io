@@ -1,9 +1,9 @@
 'use client'
 
 import { NavItems } from '@/components/ui/resizable-navbar'
+import { cloudinaryImage } from '@/lib/cloudinary'
 import { cn } from '@/lib/utils'
 import { FileText, Menu, Monitor, Moon, Sun, X } from 'lucide-react'
-import { cloudinaryImage } from '@/lib/cloudinary'
 import Image from 'next/image'
 import { useEffect, useState } from 'react'
 import { PhotoProvider, PhotoView } from 'react-photo-view'
@@ -283,7 +283,7 @@ export const Navbar = () => {
             </div>
 
             <div className='min-w-0 text-left'>
-              <span className='block truncate text-sm font-black tracking-tight text-zinc-950 dark:text-white sm:text-base'>
+              <span className='block truncate text-2xl font-black tracking-tight text-zinc-950 dark:text-white sm:text-base'>
                 <span className='sm:hidden'>Anucha</span>
 
                 <span className='hidden sm:inline'>Anucha Rampeungnit</span>
