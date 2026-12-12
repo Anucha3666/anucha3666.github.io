@@ -5,6 +5,7 @@ import { OnlineFoodOrderingProject } from './online-food-ordering'
 import { PokedexProject } from './pokedex'
 import { SaraburiSouvenirsProject } from './saraburi-souvenirs'
 import { SpeedDroneExpressProject } from './speed-drone-express'
+import { TicTacToeProject } from './tic-tac-toe'
 import { WarelitProject } from './warelit'
 
 export const PROJECT_LIST: TProject[] = [
@@ -111,104 +112,112 @@ export const PROJECT_LIST: TProject[] = [
     category: 'Web Development',
     title: 'ระบบ Monitor คุณภาพดิน (Soil Quality)',
     src: 'https://res.cloudinary.com/dqj0esw62/image/upload/v1797095790/Soil_Quality_pztye7.webp',
-    description: ''
+    description: '',
+    lock: true
   },
   {
     category: 'Web Development',
     title: 'Durian Garden Management System 4.0',
     src: 'https://res.cloudinary.com/dqj0esw62/image/upload/v1797095746/Durian_Garden_Management_System_4.0_bnpvzr.webp',
-    description: ''
+    description: '',
+    lock: true
   },
   {
     category: 'Web Development',
     title: 'iDEM | Demeter Export Management',
     src: 'https://res.cloudinary.com/dqj0esw62/image/upload/v1797095741/Demeter_Export_Management_cthkfp.webp',
-    description: ''
+    description: '',
+    lock: true
   },
   {
     category: 'Industrial Solutions',
     title: 'iDPS | Digital Painting Systems',
     src: '/images/projects/iennea-ai/home.webp',
-    description: 'B17'
+    description: 'B17',
+    lock: true
   },
   {
     category: 'Web Development',
     title: 'iNPS | Name Plate Systems',
     src: 'https://res.cloudinary.com/dqj0esw62/image/upload/v1797097677/Name_Plate_Systems_r7poma.webp',
-    description: ''
+    description: '',
+    lock: true
   },
   {
     category: 'Web Development',
     title: 'iMRSD | Meeting Room Schedule Display',
     src: '/images/projects/iennea-ai/home.webp',
-    description: 'https://snc-services.sncformer.com/imrsd/'
+    description: 'https://snc-services.sncformer.com/imrsd/',
+    lock: true
   },
   {
     category: 'Web Development',
     title: 'Company Profile 99 IS',
     src: '/images/projects/iennea-ai/home.webp',
-    description: ''
+    description: '',
+    lock: true
   },
   {
     category: 'Web Development',
     title: 'Services Desk',
     src: '/images/projects/iennea-ai/home.webp',
-    description: ''
+    description: '',
+    lock: true
   },
   {
     category: 'Web Development',
     title: 'iCoDE | Project Management System (ISO) ',
     src: '/images/projects/iennea-ai/home.webp',
-    description: ''
+    description: '',
+    lock: true
   },
   {
     category: 'Web Development',
     title: 'SAITARN Coffee Table',
     src: 'https://res.cloudinary.com/dqj0esw62/image/upload/v1797095766/SAITARN_Coffee_Table_m5nlxs.webp',
-    description: ''
+    description: '',
+    lock: true
   },
   {
     category: 'Web Development',
     title: 'iSAS | Supplier Audit System',
     src: 'https://res.cloudinary.com/dqj0esw62/image/upload/v1797095796/Supplier_Audit_System_y5fyul.webp',
-    description: ''
+    description: '',
+    lock: true
   },
   {
     category: 'Web Development',
     title: 'iPMS | Project Management System',
     src: 'https://res.cloudinary.com/dqj0esw62/image/upload/v1797097660/Project_Management_System_xcmara.webp',
-    description: ''
+    description: '',
+    lock: true
   },
   {
     category: 'Web Development',
     title: 'iSOW | Snc One Way',
     src: 'https://res.cloudinary.com/dqj0esw62/image/upload/v1797095778/SNC_One_Way_huli7p.webp',
-    description: ''
+    description: '',
+    lock: true
   },
   {
     category: 'Web Development',
     title: 'iLMS | Locker Management System',
     src: 'https://res.cloudinary.com/dqj0esw62/image/upload/v1797095755/Locker_Management_System_klj1ej.webp',
-    description: ''
+    description: '',
+    lock: true
   },
   {
     category: 'Industrial Solutions',
     title: 'iPSS | Power supply system',
     src: 'https://res.cloudinary.com/dqj0esw62/image/upload/v1797097634/Power_supply_system_uarmks.webp',
-    description: 'B8, B12, B17, B18'
+    description: 'B8, B12, B17, B18',
+    lock: true
   },
 
   SpeedDroneExpressProject as TProject,
   ColorGuessingGameProject as TProject,
   KeyCodesProject as TProject,
-
-  {
-    category: 'Game',
-    title: 'TTT | Tic Tac Toe',
-    src: '/images/projects/ttt/home.webp',
-    description:
-      'A modern browser-based version of the classic Tic Tac Toe game.'
-  },
+  TicTacToeProject as TProject,
   PokedexProject as TProject,
   OnlineFoodOrderingProject as TProject,
   {
