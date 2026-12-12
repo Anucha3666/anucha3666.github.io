@@ -192,3 +192,24 @@ html {
     transform: translateY(-6px);
   }
 }
+
+.locked-element {
+  cursor:
+    url('/icons/lock-keyhole.svg') 12 12,
+    not-allowed;
+}
+
+.dark .locked-element {
+  cursor:
+    url('/icons/lock-keyhole-white.svg') 12 12,
+    not-allowed;
+}
+
+/* Or if using OS-level dark mode */
+@media (prefers-color-scheme: dark) {
+  .locked-element {
+    cursor:
+      url('/icons/lock-keyhole-white.svg') 12 12,
+      not-allowed;
+  }
+}

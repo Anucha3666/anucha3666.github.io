@@ -18,4 +18,5 @@ export type TProject = {
   demoUrl?: string
   overview?: TProjectOverview
   content?: ReactNode
+  lock?: boolean
 }

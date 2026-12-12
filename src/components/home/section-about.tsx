@@ -1,9 +1,11 @@
 'use client'
 
 import {
+  SKILL_BACK_END_NODES,
   SKILL_BUILD_TOOL_NODES,
   SKILL_DATA_NODES,
   SKILL_DATABASE_NODES,
+  SKILL_DEVOPS_NODES,
   SKILL_FRAMEWORK_NODES,
   SKILL_STATE_NODES,
   SKILL_STYLING_NODES,
@@ -126,43 +128,24 @@ const skillGroups: SkillGroup[] = [
     iconClassName:
       'bg-violet-500/10 text-violet-600 ring-violet-500/20 dark:text-violet-400',
     technologies: [
-      ...SKILL_DATABASE_NODES?.slice(1)?.map(({ label, icon }) => ({
+      {
+        name: 'Next.js',
+        image:
+          'https://res.cloudinary.com/dqj0esw62/image/upload/v1789444239/next.js_fgknl1.png'
+      },
+      ...SKILL_BACK_END_NODES?.slice(1)?.map(({ label, icon }) => ({
         name: label ?? '',
         image: icon ?? ''
       })),
       {
-        name: 'Next.js',
+        name: 'Nuxt.js',
         image:
-          'https://www.drupal.org/files/project-images/nextjs-icon-dark-background.png'
+          'https://res.cloudinary.com/dqj0esw62/image/upload/v1789444246/nuxt.js_ivagrq.png'
       },
-      {
-        name: 'PHP',
-        image:
-          'https://i.namu.wiki/i/JVA4oU1jDLzpr1ZvLr-efrz4u6UilD8Fl9SwjZ9HDLmkrXRJqp21grdW7Xf4hswGIc4XhMc2cGmgeQXhasHxUrFtFEW4xvIp50pwsYabnO3gVMluTHK6U6FoYShHTM8uqBskkXWmMDy_VyayxBf3wA.svg'
-      },
-      {
-        name: 'Laravel',
-        image: 'https://upload.wikimedia.org/wikipedia/commons/9/9a/Laravel.svg'
-      },
-      {
-        name: 'CodeIgniter',
-        image:
-          'https://webtechseosolutions.com/assets/front/images/Codeigniter.png'
-      },
-      {
-        name: 'Node.js',
-        image:
-          'https://cdn.hashnode.com/res/hashnode/image/upload/v1703155483443/e42a7be2-890a-4bd2-accf-306e53ccebbd.png?w=1600&h=840&fit=crop&crop=entropy&auto=compress,format&format=webp'
-      },
-      {
-        name: 'Express.js',
-        image:
-          'https://hire.codeclouds.com/_next/image/?url=https%3A%2F%2Fmedia.codeclouds.com%2Fxsmall%2Ficon-expressjs.svg&w=1080&q=75'
-      },
-      {
-        name: 'Flask',
-        image: 'https://icon.icepanel.io/Technology/png-shadow-512/Flask.png'
-      }
+      ...SKILL_DATABASE_NODES?.slice(1)?.map(({ label, icon }) => ({
+        name: label ?? '',
+        image: icon ?? ''
+      }))
     ]
   },
   {
@@ -210,14 +193,10 @@ const skillGroups: SkillGroup[] = [
     iconClassName:
       'bg-amber-500/10 text-amber-600 ring-amber-500/20 dark:text-amber-400',
     technologies: [
-      {
-        name: 'Git',
-        image: 'https://avatars.githubusercontent.com/u/18133?s=200&v=4'
-      },
-      {
-        name: 'Docker',
-        image: 'https://www.svgrepo.com/show/349342/docker.svg'
-      },
+      ...SKILL_DEVOPS_NODES?.slice(1)?.map(({ label, icon }) => ({
+        name: label ?? '',
+        image: icon ?? ''
+      })),
       {
         name: 'Visual Studio Code',
         image:

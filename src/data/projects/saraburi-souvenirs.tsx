@@ -1,20 +1,28 @@
 import { SaraburiSouvenirsContent } from '@/components/projects'
 
+// Cover is remote (Cloudinary). No local image files are needed for this project.
 export const SaraburiSouvenirsProject = {
-  category: 'E-Commerce Platform',
+  category: 'Tourism Website',
   title: 'SS | Saraburi Souvenirs',
-  src: '/images/projects/ss/home.webp',
+  src: 'https://res.cloudinary.com/dqj0esw62/image/upload/v1797042942/home_eazvzp.webp',
   description:
-    'A multilingual storefront for Saraburi souvenirs, built around the local curry puff and tourism promotion.',
+    'A trilingual website (Thai, English, Chinese) promoting Saraburi souvenirs and tourism, centered on the local curry puff.',
   demoUrl: 'https://saraburi-souvenir.vercel.app/th',
   overview: {
-    status: 'in-progress', // TODO: ยืนยัน (หน้าเว็บแสดง v1.0.2)
-    role: 'Developed the website.', // TODO: ระบุให้ชัดว่าทำส่วนไหนบ้าง
-    techStack: ['Next.js', 'Vercel', 'Cloudinary'], // TODO: เติม TypeScript / Tailwind ถ้าใช้จริง
+    status: 'completed',
+    role: 'Developed the website.',
+    techStack: [
+      'Next.js',
+      'TypeScript',
+      'Tailwind CSS',
+      'shadcn/ui',
+      'Cloudinary',
+      'Vercel'
+    ],
     highlights: [
       'Thai, English and Chinese language support',
+      'Reported #1 Google ranking for the keyword saraburi souvenirs',
       'Image delivery through Cloudinary',
-      'Open Graph, Twitter card and JSON-LD metadata',
       'Deployed on Vercel'
     ]
   },

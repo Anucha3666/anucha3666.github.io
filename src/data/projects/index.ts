@@ -1,28 +1,35 @@
 import { TProject } from '@/types'
 import { ColorGuessingGameProject } from './color-guessing-game'
 import { KeyCodesProject } from './key-codes'
+import { OnlineFoodOrderingProject } from './online-food-ordering'
+import { PokedexProject } from './pokedex'
 import { SaraburiSouvenirsProject } from './saraburi-souvenirs'
+import { SpeedDroneExpressProject } from './speed-drone-express'
 import { WarelitProject } from './warelit'
 
 export const PROJECT_LIST: TProject[] = [
   {
     category: 'Robotics & Automation',
     title: 'AR Robot Studio',
-    src: '/images/projects/iennea-ai/home.webp',
-    description: ''
+    src: 'https://res.cloudinary.com/dqj0esw62/image/upload/v1797069036/ar-robot-studio_p41eds.webp',
+    description: '',
+    lock: true
   },
   {
     category: 'Robotics & Automation',
-    title: 'Worker S2 Pro',
-    src: '/images/projects/iennea-ai/home.webp',
-    description: ''
+    title: 'Walker S2 Controller Stystem',
+    src: 'https://res.cloudinary.com/dqj0esw62/image/upload/v1797068750/Walker-S2-Controller-Stystem_zghl8h.webp',
+    description: '',
+    lock: true
   },
   WarelitProject as TProject,
   {
     category: 'Web Development',
-    title: 'we-love-golf Anarasi ',
-    src: '/images/projects/iennea-ai/home.webp',
-    description: ''
+    title: 'GreenRead',
+    src: 'https://res.cloudinary.com/dqj0esw62/image/upload/v1797068747/GreenRead_m89sak.webp',
+    description:
+      'A data analytics and forecasting platform for golf course managers, designed to assist with decision-making regarding pricing, tee-off slots, and workforce allocation. The system ingests eight different operational reports and consolidates them into a single, unified dataset.',
+    lock: true
   },
   {
     category: 'AI Personality Assessment',
@@ -35,59 +42,87 @@ export const PROJECT_LIST: TProject[] = [
   {
     category: 'Management System',
     title: 'PTMS | Part Tag Management System',
-    src: '/images/projects/ptms/login.webp',
+    src: 'https://res.cloudinary.com/dqj0esw62/image/upload/v1797064254/login_tvdsew.webp',
     description:
-      'A management system focused on organizing and tracking part-tag information.'
+      'A management system focused on organizing and tracking part-tag information.',
+    lock: true
+  },
+  {
+    category: 'Management System',
+    title: 'EWCS | EcoPower WTE Control System',
+    src: 'https://res.cloudinary.com/dqj0esw62/image/upload/v1797097629/EcoPower_WTE_Control_System_l5mh9j.webp',
+    description:
+      'A management system focused on organizing and tracking part-tag information.',
+    lock: true
   },
 
   // SNC
 
   {
     category: 'Robotics & Automation',
-    title: 'Humanoid Project X',
-    src: '/images/projects/iennea-ai/home.webp',
-    description: ''
+    title: 'SNC Humanoid Project',
+    src: 'https://res.cloudinary.com/dqj0esw62/image/upload/v1797069660/snc-humanoid_ysgz2z.webp',
+    description: '',
+    lock: true
+  },
+  {
+    category: 'Web Development',
+    title: 'PPS | Production Planning System',
+    src: 'https://res.cloudinary.com/dqj0esw62/image/upload/v1797095762/Production_Planning_System_hnbyxm.webp',
+    description: 'B12',
+    lock: true
+  },
+  {
+    category: 'Web Development',
+    title: 'iHMS | Hermes Management System',
+    src: 'https://res.cloudinary.com/dqj0esw62/image/upload/v1797095751/Hermes_Management_System_yfgubb.webp',
+    description: 'Hermes',
+    lock: true
   },
   {
     category: 'Industrial Solutions',
     title: 'MES | Manufacturing Execution System',
-    src: '/images/projects/iennea-ai/home.webp',
-    description: 'B8'
+    src: 'https://res.cloudinary.com/dqj0esw62/image/upload/v1797069959/manufacturing-sxecution-system_przwbx.webp',
+    description: 'B8',
+    lock: true
   },
   {
-    category: 'AI',
-    title: 'Locel AI',
-    src: '/images/projects/iennea-ai/home.webp',
-    description: ''
+    category: 'Artificial Intelligence',
+    title: 'SNC LLM',
+    src: 'https://res.cloudinary.com/dqj0esw62/image/upload/v1797095774/SNC_LLM_hnxsbw.webp',
+    description: '',
+    lock: true
   },
-  {
-    category: 'Robotics & Automation',
-    title: 'Peper',
-    src: '/images/projects/iennea-ai/home.webp',
-    description: ''
-  },
+  // {
+  //   category: 'Robotics & Automation',
+  //   title: 'Pepper',
+  //   src: '/images/projects/iennea-ai/home.webp',
+  //   description: 'https://github.com/snc-iiot/Pepper-Control/blob/front-end/v.2.01/src/pages/home.tsx',
+  //   lock: true
+  // },
   {
     category: 'Web Development',
     title: 'iBAG | Bag Tag System (Hermes Golf Club)',
-    src: '/images/projects/iennea-ai/home.webp',
-    description: ''
+    src: 'https://res.cloudinary.com/dqj0esw62/image/upload/v1797095737/Bag_Tag_System_rwvcvx.webp',
+    description: '',
+    lock: true
   },
   {
     category: 'Web Development',
     title: 'ระบบ Monitor คุณภาพดิน (Soil Quality)',
-    src: '/images/projects/iennea-ai/home.webp',
+    src: 'https://res.cloudinary.com/dqj0esw62/image/upload/v1797095790/Soil_Quality_pztye7.webp',
     description: ''
   },
   {
     category: 'Web Development',
     title: 'Durian Garden Management System 4.0',
-    src: '/images/projects/iennea-ai/home.webp',
+    src: 'https://res.cloudinary.com/dqj0esw62/image/upload/v1797095746/Durian_Garden_Management_System_4.0_bnpvzr.webp',
     description: ''
   },
   {
     category: 'Web Development',
     title: 'iDEM | Demeter Export Management',
-    src: '/images/projects/iennea-ai/home.webp',
+    src: 'https://res.cloudinary.com/dqj0esw62/image/upload/v1797095741/Demeter_Export_Management_cthkfp.webp',
     description: ''
   },
   {
@@ -99,14 +134,14 @@ export const PROJECT_LIST: TProject[] = [
   {
     category: 'Web Development',
     title: 'iNPS | Name Plate Systems',
-    src: '/images/projects/iennea-ai/home.webp',
+    src: 'https://res.cloudinary.com/dqj0esw62/image/upload/v1797097677/Name_Plate_Systems_r7poma.webp',
     description: ''
   },
   {
     category: 'Web Development',
     title: 'iMRSD | Meeting Room Schedule Display',
     src: '/images/projects/iennea-ai/home.webp',
-    description: ''
+    description: 'https://snc-services.sncformer.com/imrsd/'
   },
   {
     category: 'Web Development',
@@ -129,53 +164,41 @@ export const PROJECT_LIST: TProject[] = [
   {
     category: 'Web Development',
     title: 'SAITARN Coffee Table',
-    src: '/images/projects/iennea-ai/home.webp',
+    src: 'https://res.cloudinary.com/dqj0esw62/image/upload/v1797095766/SAITARN_Coffee_Table_m5nlxs.webp',
     description: ''
   },
   {
     category: 'Web Development',
     title: 'iSAS | Supplier Audit System',
-    src: '/images/projects/iennea-ai/home.webp',
+    src: 'https://res.cloudinary.com/dqj0esw62/image/upload/v1797095796/Supplier_Audit_System_y5fyul.webp',
     description: ''
   },
   {
     category: 'Web Development',
     title: 'iPMS | Project Management System',
-    src: '/images/projects/iennea-ai/home.webp',
-    description: ''
-  },
-  {
-    category: 'Web Development',
-    title: 'iPMS | Project Management System',
-    src: '/images/projects/iennea-ai/home.webp',
+    src: 'https://res.cloudinary.com/dqj0esw62/image/upload/v1797097660/Project_Management_System_xcmara.webp',
     description: ''
   },
   {
     category: 'Web Development',
     title: 'iSOW | Snc One Way',
-    src: '/images/projects/iennea-ai/home.webp',
+    src: 'https://res.cloudinary.com/dqj0esw62/image/upload/v1797095778/SNC_One_Way_huli7p.webp',
     description: ''
   },
   {
     category: 'Web Development',
     title: 'iLMS | Locker Management System',
-    src: '/images/projects/iennea-ai/home.webp',
+    src: 'https://res.cloudinary.com/dqj0esw62/image/upload/v1797095755/Locker_Management_System_klj1ej.webp',
     description: ''
   },
   {
     category: 'Industrial Solutions',
-    title: 'iPSS | Power supply system ',
-    src: '/images/projects/iennea-ai/home.webp',
+    title: 'iPSS | Power supply system',
+    src: 'https://res.cloudinary.com/dqj0esw62/image/upload/v1797097634/Power_supply_system_uarmks.webp',
     description: 'B8, B12, B17, B18'
   },
 
-  {
-    category: 'Logistics Management System',
-    title: 'SDE | Speed Drone Express',
-    src: '/images/projects/sde/login.webp',
-    description:
-      'A logistics management interface designed to support delivery and operational workflows.'
-  },
+  SpeedDroneExpressProject as TProject,
   ColorGuessingGameProject as TProject,
   KeyCodesProject as TProject,
 
@@ -186,20 +209,8 @@ export const PROJECT_LIST: TProject[] = [
     description:
       'A modern browser-based version of the classic Tic Tac Toe game.'
   },
-  {
-    category: 'Web Application',
-    title: 'WPD | Pokedex',
-    src: '/images/projects/pokedex/home.webp',
-    description:
-      'A web-based Pokédex for browsing and exploring Pokémon information.'
-  },
-  {
-    category: 'Food Ordering Platform',
-    title: 'OFO | Online Food Ordering System',
-    src: '/images/projects/ofo/home.webp',
-    description:
-      'An online food ordering interface designed around a simple customer journey.'
-  },
+  PokedexProject as TProject,
+  OnlineFoodOrderingProject as TProject,
   {
     category: 'IoT & Smart Monitoring',
     title: 'ระบบตรวจจับควันภายในโรงจอดรถ',

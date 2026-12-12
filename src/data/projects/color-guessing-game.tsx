@@ -3,13 +3,13 @@ import { ColorGuessingGameContent } from '@/components/projects/contents/color-g
 export const ColorGuessingGameProject = {
   category: 'Game',
   title: 'CGG | Color Guessing Game',
-  src: '/images/projects/ccg/home.webp',
+  src: 'https://res.cloudinary.com/dqj0esw62/image/upload/v1797042988/home_z4gcm9.webp',
   description:
     'A browser game where players spot the odd-shade tile: nine rounds, ten seconds each.',
   demoUrl: 'https://cgg-color-guessing-game.vercel.app/',
   overview: {
-    status: 'completed', // TODO: ยืนยัน
-    role: 'Designed and developed the game.', // TODO: ระบุให้ตรงกับที่ทำจริง
+    status: 'completed',
+    role: 'Designed and developed the game.',
     techStack: ['Vercel'], // TODO: เติม framework / styling ที่ใช้จริง
     highlights: [
       'Nine timed rounds of ten seconds each',

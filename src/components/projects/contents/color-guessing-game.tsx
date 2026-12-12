@@ -68,12 +68,6 @@ export const ColorGuessingGameContent = () => {
           ))}
         </ol>
       </section>
-
-      {/* TODO: confirm and add real mechanics (scoring, difficulty scaling,
-          how the color difference changes per round, saved best score). */}
-
-      {/* TODO: add "Challenges & learnings" from real experience, e.g.
-          generating similar shades, round timer, state handling. */}
     </div>
   )
 }

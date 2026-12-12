@@ -3,7 +3,7 @@ import { WarelitContent } from '@/components/projects'
 export const WarelitProject = {
   category: 'Warehouse Management SaaS',
   title: 'Warelit',
-  src: '/images/projects/warelit/home.webp',
+  src: 'https://res.cloudinary.com/dqj0esw62/image/upload/v1797043264/home_mxplzv.webp',
   description:
     'A lightweight warehouse and inventory management platform for small teams, with approval-based stock movements, QR code workflows, and role-based access.',
   demoUrl: 'https://warelit.vercel.app/',

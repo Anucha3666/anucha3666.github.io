@@ -4,20 +4,13 @@ import * as React from 'react'
 
 import { cn } from '@/lib/utils'
 
+import { TProject } from '@/types'
 import { motion } from 'motion/react'
 import Image from 'next/image'
 import { DirectionAwareHover } from './direction-aware-hover'
 
-export type CoverflowItem = {
-  category: string
-  title: string
-  src: string
-  description?: string
-  demoUrl?: string
-}
-
 export type CoverflowProps = {
-  items: CoverflowItem[]
+  items: TProject[]
   initialIndex?: number
   itemWidth?: number
   itemHeight?: number
@@ -244,7 +237,7 @@ export function Coverflow({
                   key={item.title}
                   card={item}
                   index={initialIndex}
-                  handleClick={handleClick}
+                  handleClick={item?.lock ? () => {} : handleClick}
                 />
               ) : (
                 <Image
@@ -290,7 +283,7 @@ export const Card = ({
   layout = false,
   handleClick
 }: {
-  card: CoverflowItem
+  card: TProject
   index: number
   layout?: boolean
   handleClick?: (title: string) => void
@@ -306,7 +299,10 @@ export const Card = ({
           width: 720 / 1.5,
           height: 600 / 1.5
         }}
-        className='relative z-10 cursor-pointer flex h-full w-full flex-col shadow-xl items-start justify-start overflow-hidden rounded-3xl bg-gray-100 dark:bg-neutral-900'>
+        className={cn(
+          card.lock ? 'locked-element text-white' : 'cursor-pointer',
+          'relative z-10 flex h-full w-full flex-col shadow-xl items-start justify-start overflow-hidden rounded-3xl bg-gray-100 dark:bg-neutral-900'
+        )}>
         <DirectionAwareHover className=' h-full! w-full! ' imageUrl={card.src}>
           <div className='relative z-40 p-4'>
             <motion.p

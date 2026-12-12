@@ -118,8 +118,6 @@ export const KeyCodesContent = () => {
           ))}
         </div>
       </section>
-
-      {/* TODO: add "Challenges & learnings" from real experience. */}
     </div>
   )
 }

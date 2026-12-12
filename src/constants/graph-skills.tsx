@@ -2,6 +2,142 @@ import type { GraphEdge, GraphNode } from 'reagraph'
 const NODE_SIZES: number[] = [160, 140, 120, 100, 90]
 
 // ! -------------------- Nodes --------------------
+// * -------------------- AI --------------------
+// ? ---------- AI Models
+export const SKILL_AI_MODELS_NODES: GraphNode[] = [
+  {
+    id: 'ai-models',
+    label: 'AI Models',
+    size: NODE_SIZES[2],
+    icon: 'https://res.cloudinary.com/dqj0esw62/image/upload/v1789370597/group-ai-models_pjgyff.png'
+  },
+  // * ---------- Sup Coding ----------
+  {
+    id: 'ai-mode',
+    label: 'AI Mode',
+    size: NODE_SIZES[3],
+    icon: 'https://res.cloudinary.com/dqj0esw62/image/upload/v1796977511/ai-mode_vecwrz.png'
+  },
+  {
+    id: 'claude',
+    label: 'Claude',
+    size: NODE_SIZES[3],
+    icon: 'https://res.cloudinary.com/dqj0esw62/image/upload/v1796977511/claude_h0ifso.png'
+  },
+  {
+    id: 'deepseek',
+    label: 'DeepSeek',
+    size: NODE_SIZES[3],
+    icon: 'https://res.cloudinary.com/dqj0esw62/image/upload/v1796977361/deepseek_ymdd2q.png'
+  },
+  {
+    id: 'freebuff',
+    label: 'Freebuff',
+    size: NODE_SIZES[3],
+    icon: 'https://res.cloudinary.com/dqj0esw62/image/upload/v1796977359/freebuff_zbksul.png'
+  },
+  {
+    id: 'gemini',
+    label: 'Gemini',
+    size: NODE_SIZES[3],
+    icon: 'https://res.cloudinary.com/dqj0esw62/image/upload/v1796977360/gemini_ujygpa.png'
+  },
+  {
+    id: 'glm',
+    label: 'GLM',
+    size: NODE_SIZES[3],
+    icon: 'https://res.cloudinary.com/dqj0esw62/image/upload/v1796977511/glm_uonbgo.png'
+  },
+  {
+    id: 'gpt',
+    label: 'GPT',
+    size: NODE_SIZES[3],
+    icon: 'https://res.cloudinary.com/dqj0esw62/image/upload/v1796977513/gpt_cai19k.png'
+  },
+  {
+    id: 'grok',
+    label: 'Grok',
+    size: NODE_SIZES[3],
+    icon: 'https://res.cloudinary.com/dqj0esw62/image/upload/v1796977509/grok_mq6zrn.png'
+  },
+  {
+    id: 'mimo',
+    label: 'MiMo',
+    size: NODE_SIZES[3],
+    icon: 'https://res.cloudinary.com/dqj0esw62/image/upload/v1796977510/mimo_sjf6oc.png'
+  },
+  {
+    id: 'kimi',
+    label: 'Kimi',
+    size: NODE_SIZES[3],
+    icon: 'https://res.cloudinary.com/dqj0esw62/image/upload/v1796977509/kimi_vv4i8e.png'
+  },
+  {
+    id: 'hermes',
+    label: 'Hermes',
+    size: NODE_SIZES[3],
+    icon: 'https://res.cloudinary.com/dqj0esw62/image/upload/v1796977362/hermes_t3okwl.png'
+  },
+  {
+    id: 'ollama',
+    label: 'Ollama',
+    size: NODE_SIZES[3],
+    icon: 'https://res.cloudinary.com/dqj0esw62/image/upload/v1796977948/ollama_ycxjfz.png'
+  },
+  {
+    id: 'qwen',
+    label: 'Qwen',
+    size: NODE_SIZES[3],
+    icon: 'https://res.cloudinary.com/dqj0esw62/image/upload/v1796977362/qwen_jutuut.png'
+  },
+  {
+    id: 'v0',
+    label: 'v0',
+    size: NODE_SIZES[3],
+    icon: 'https://res.cloudinary.com/dqj0esw62/image/upload/v1796981274/v0_x0j8na.png'
+  }
+]
+// ? ---------- AI Speech
+export const SKILL_AI_SPEECH_NODES: GraphNode[] = [
+  {
+    id: 'speech',
+    label: 'Speech',
+    size: NODE_SIZES[2],
+    icon: 'https://res.cloudinary.com/dqj0esw62/image/upload/v1789370590/group-speech_kqrmp5.png'
+  },
+  // * ---------- Sup Coding ----------
+  {
+    id: 'elevenlabs',
+    label: 'ElevenLabs',
+    size: NODE_SIZES[3],
+    icon: 'https://res.cloudinary.com/dqj0esw62/image/upload/v1796978077/elevenlabs_eskmsm.png'
+  },
+  {
+    id: 'vachana',
+    label: 'Vachana TTS',
+    size: NODE_SIZES[3],
+    icon: 'https://res.cloudinary.com/dqj0esw62/image/upload/v1796978082/vachana_zcsbu1.png'
+  },
+  {
+    id: 'py-thai-tts',
+    label: 'PyThaiTTS',
+    size: NODE_SIZES[3],
+    icon: 'https://res.cloudinary.com/dqj0esw62/image/upload/v1796978080/py-thai-tts_eidjym.png'
+  },
+  {
+    id: 'luvvoice',
+    label: 'Luvvoice',
+    size: NODE_SIZES[3],
+    icon: 'https://res.cloudinary.com/dqj0esw62/image/upload/v1796978079/luvvoice_xjbunj.png'
+  },
+  {
+    id: 'google-cloud-tts',
+    label: 'Google Cloud TTS',
+    size: NODE_SIZES[3],
+    icon: 'https://res.cloudinary.com/dqj0esw62/image/upload/v1796978078/google-cloud-tts_iqkiac.png'
+  }
+]
+// ---------- Main
 export const SKILL_AI_NODES: GraphNode[] = [
   {
     id: 'group-ai',
@@ -10,21 +146,11 @@ export const SKILL_AI_NODES: GraphNode[] = [
     icon: 'https://res.cloudinary.com/dqj0esw62/image/upload/v1789370573/group-ai_lei9ty.png'
   },
   // * ---------- Sup ----------
-  {
-    id: 'ai-models',
-    label: 'AI Models',
-    size: NODE_SIZES[2],
-    icon: 'https://res.cloudinary.com/dqj0esw62/image/upload/v1789370597/group-ai-models_pjgyff.png'
-  },
-  {
-    id: 'speech',
-    label: 'Speech',
-    size: NODE_SIZES[2],
-    icon: 'https://res.cloudinary.com/dqj0esw62/image/upload/v1789370590/group-speech_kqrmp5.png'
-  }
+  ...SKILL_AI_MODELS_NODES,
+  ...SKILL_AI_SPEECH_NODES
 ]
 // * -------------------- Software --------------------
-// ---------- Coding
+// ? ---------- Coding
 export const SKILL_SOFTWARE_CODING_NODES: GraphNode[] = [
   {
     id: 'coding',
@@ -106,7 +232,7 @@ export const SKILL_SOFTWARE_CODING_NODES: GraphNode[] = [
     icon: 'https://res.cloudinary.com/dqj0esw62/image/upload/v1789379073/c_yrg7er.png'
   }
 ]
-// ---------- Front End
+// ? ---------- Front End
 // - Framework
 export const SKILL_FRAMEWORK_NODES: GraphNode[] = [
   {
@@ -428,7 +554,73 @@ export const SKILL_FRONT_END_NODES: GraphNode[] = [
   ...SKILL_DATA_NODES,
   ...SKILL_VISUALIZATION_NODES
 ]
-// ---------- Database
+// ? ---------- Back End
+// - Main
+export const SKILL_BACK_END_NODES: GraphNode[] = [
+  {
+    id: 'back-end',
+    label: 'Back End',
+    size: NODE_SIZES[2],
+    icon: 'https://res.cloudinary.com/dqj0esw62/image/upload/v1789371285/group-backend_eealkv.png'
+  },
+  // * ---------- Sup ----------
+  {
+    id: 'nestjs',
+    label: 'NestJS',
+    size: NODE_SIZES[3],
+    icon: 'https://res.cloudinary.com/dqj0esw62/image/upload/v1796980383/nestjs_w8lmo9.png'
+  },
+  {
+    id: 'laraver',
+    label: 'Laraver',
+    size: NODE_SIZES[3],
+    icon: 'https://res.cloudinary.com/dqj0esw62/image/upload/v1796979112/laraver_dwbyhi.png'
+  },
+  {
+    id: 'nodejs',
+    label: 'Node.js',
+    size: NODE_SIZES[3],
+    icon: 'https://res.cloudinary.com/dqj0esw62/image/upload/v1796979117/nodejs_ub7uph.png'
+  },
+  {
+    id: 'expressjs',
+    label: 'Express.js',
+    size: NODE_SIZES[3],
+    icon: 'https://res.cloudinary.com/dqj0esw62/image/upload/v1796978894/expressjs_xxvxya.png'
+  },
+  {
+    id: 'fast-api',
+    label: 'Fast API',
+    size: NODE_SIZES[3],
+    icon: 'https://res.cloudinary.com/dqj0esw62/image/upload/v1796979114/fast-api_dc3bwf.png'
+  },
+  {
+    id: 'codeigniter',
+    label: 'CodeIgniter',
+    size: NODE_SIZES[3],
+    icon: 'https://res.cloudinary.com/dqj0esw62/image/upload/v1796978895/codeIgniter_nhydbt.png'
+  },
+
+  {
+    id: 'strapi',
+    label: 'Strapi',
+    size: NODE_SIZES[3],
+    icon: 'https://res.cloudinary.com/dqj0esw62/image/upload/v1796979119/strapi_oljitk.png'
+  },
+  {
+    id: 'flask',
+    label: 'Flask',
+    size: NODE_SIZES[3],
+    icon: 'https://res.cloudinary.com/dqj0esw62/image/upload/v1796979112/flask_zg3ptx.png'
+  },
+  {
+    id: 'node-red',
+    label: 'Node-RED',
+    size: NODE_SIZES[3],
+    icon: 'https://res.cloudinary.com/dqj0esw62/image/upload/v1796979115/node-red_eufucs.png'
+  }
+]
+// ? ---------- Database
 export const SKILL_DATABASE_NODES: GraphNode[] = [
   {
     id: 'database',
@@ -474,6 +666,52 @@ export const SKILL_DATABASE_NODES: GraphNode[] = [
     icon: 'https://res.cloudinary.com/dqj0esw62/image/upload/v1789456691/microsoft-sql_d5wpio.png'
   }
 ]
+// ? ---------- DevOps
+export const SKILL_DEVOPS_NODES: GraphNode[] = [
+  {
+    id: 'devops',
+    label: 'DevOps',
+    size: NODE_SIZES[2],
+    icon: 'https://res.cloudinary.com/dqj0esw62/image/upload/v1789371331/group-davops_bughhx.png'
+  },
+  // * ---------- Sup ----------
+  {
+    id: 'github',
+    label: 'GitHub',
+    size: NODE_SIZES[3],
+    icon: 'https://res.cloudinary.com/dqj0esw62/image/upload/v1796981449/github_msyxcf.png'
+  },
+  {
+    id: 'vercel',
+    label: 'Vercel',
+    size: NODE_SIZES[3],
+    icon: 'https://res.cloudinary.com/dqj0esw62/image/upload/v1796981452/vercel_e5p05c.png'
+  },
+  {
+    id: 'git',
+    label: 'Git',
+    size: NODE_SIZES[3],
+    icon: 'https://res.cloudinary.com/dqj0esw62/image/upload/v1796981448/git_udzziu.png'
+  },
+  {
+    id: 'docker',
+    label: 'Docker',
+    size: NODE_SIZES[3],
+    icon: 'https://res.cloudinary.com/dqj0esw62/image/upload/v1796981357/docker_ja8oid.png'
+  },
+  {
+    id: 'netlify',
+    label: 'Netlify',
+    size: NODE_SIZES[3],
+    icon: 'https://res.cloudinary.com/dqj0esw62/image/upload/v1796981451/netlify_z4srnk.png'
+  },
+  {
+    id: 'linux',
+    label: 'Linux',
+    size: NODE_SIZES[3],
+    icon: 'https://res.cloudinary.com/dqj0esw62/image/upload/v1796981450/linux_bkijmu.png'
+  }
+]
 // ---------- Main
 export const SKILL_SOFTWARE_NODES: GraphNode[] = [
   {
@@ -485,19 +723,9 @@ export const SKILL_SOFTWARE_NODES: GraphNode[] = [
   // * ---------- Sup ----------
   ...SKILL_SOFTWARE_CODING_NODES,
   ...SKILL_FRONT_END_NODES,
-  {
-    id: 'back-end',
-    label: 'Back End',
-    size: NODE_SIZES[2],
-    icon: 'https://res.cloudinary.com/dqj0esw62/image/upload/v1789371285/group-backend_eealkv.png'
-  },
+  ...SKILL_BACK_END_NODES,
   ...SKILL_DATABASE_NODES,
-  {
-    id: 'devops',
-    label: 'DevOps',
-    size: NODE_SIZES[2],
-    icon: 'https://res.cloudinary.com/dqj0esw62/image/upload/v1789371331/group-davops_bughhx.png'
-  }
+  ...SKILL_DEVOPS_NODES
 ]
 // * -------------------- Hardware --------------------
 export const SKILL_HARDWARE_NODES: GraphNode[] = [
@@ -693,6 +921,142 @@ export const SKILL_TOOL_NODES: GraphNode[] = [
 ]
 
 // ! -------------------- Edges --------------------
+// * -------------------- AI --------------------
+// ---------- AI Models
+export const SKILL_AI_MODELS_EDGES: GraphEdge[] = [
+  {
+    id: 'root-ai-models',
+    source: 'group-ai',
+    target: 'ai-models',
+    interpolation: 'curved'
+  },
+  // * ---------- Sup ----------
+  {
+    id: 'root-ai-mode',
+    source: 'ai-models',
+    target: 'ai-mode',
+    interpolation: 'curved'
+  },
+  {
+    id: 'root-claude',
+    source: 'ai-models',
+    target: 'claude',
+    interpolation: 'curved'
+  },
+  {
+    id: 'root-deepseek',
+    source: 'ai-models',
+    target: 'deepseek',
+    interpolation: 'curved'
+  },
+  {
+    id: 'root-freebuff',
+    source: 'ai-models',
+    target: 'freebuff',
+    interpolation: 'curved'
+  },
+  {
+    id: 'root-gemini',
+    source: 'ai-models',
+    target: 'gemini',
+    interpolation: 'curved'
+  },
+  {
+    id: 'root-glm',
+    source: 'ai-models',
+    target: 'glm',
+    interpolation: 'curved'
+  },
+  {
+    id: 'root-gpt',
+    source: 'ai-models',
+    target: 'gpt',
+    interpolation: 'curved'
+  },
+  {
+    id: 'root-grok',
+    source: 'ai-models',
+    target: 'grok',
+    interpolation: 'curved'
+  },
+  {
+    id: 'root-mimo',
+    source: 'ai-models',
+    target: 'mimo',
+    interpolation: 'curved'
+  },
+  {
+    id: 'root-kimi',
+    source: 'ai-models',
+    target: 'kimi',
+    interpolation: 'curved'
+  },
+  {
+    id: 'root-hermes',
+    source: 'ai-models',
+    target: 'hermes',
+    interpolation: 'curved'
+  },
+  {
+    id: 'root-ollama',
+    source: 'ai-models',
+    target: 'ollama',
+    interpolation: 'curved'
+  },
+  {
+    id: 'root-qwen',
+    source: 'ai-models',
+    target: 'qwen',
+    interpolation: 'curved'
+  },
+  {
+    id: 'root-v0',
+    source: 'ai-models',
+    target: 'v0',
+    interpolation: 'curved'
+  }
+]
+// ---------- AI Speech
+export const SKILL_AI_SPEECH_EDGES: GraphEdge[] = [
+  {
+    id: 'root-speech',
+    source: 'group-ai',
+    target: 'speech',
+    interpolation: 'curved'
+  },
+  // * ---------- Sup ----------
+  {
+    id: 'root-luvvoice',
+    source: 'speech',
+    target: 'luvvoice',
+    interpolation: 'curved'
+  },
+  {
+    id: 'root-elevenlabs',
+    source: 'speech',
+    target: 'elevenlabs',
+    interpolation: 'curved'
+  },
+  {
+    id: 'root-google-cloud-tts',
+    source: 'speech',
+    target: 'google-cloud-tts',
+    interpolation: 'curved'
+  },
+  {
+    id: 'root-py-thai-tts',
+    source: 'speech',
+    target: 'py-thai-tts',
+    interpolation: 'curved'
+  },
+  {
+    id: 'root-vachana',
+    source: 'speech',
+    target: 'vachana',
+    interpolation: 'curved'
+  }
+]
+// ---------- Main
 export const SKILL_AI_EDGES: GraphEdge[] = [
   {
     id: 'root-ai',
@@ -701,21 +1065,11 @@ export const SKILL_AI_EDGES: GraphEdge[] = [
     interpolation: 'curved'
   },
   // * ---------- Sup ----------
-  {
-    id: 'root-ai-models',
-    source: 'group-ai',
-    target: 'ai-models',
-    interpolation: 'curved'
-  },
-  {
-    id: 'root-speech',
-    source: 'group-ai',
-    target: 'speech',
-    interpolation: 'curved'
-  }
+  ...SKILL_AI_MODELS_EDGES,
+  ...SKILL_AI_SPEECH_EDGES
 ]
 // * -------------------- Software --------------------
-// ---------- Coding
+// ? ---------- Coding
 export const SKILL_CODING_EDGES: GraphEdge[] = [
   {
     id: 'root-coding',
@@ -797,7 +1151,7 @@ export const SKILL_CODING_EDGES: GraphEdge[] = [
     interpolation: 'curved'
   }
 ]
-// ---------- Front End
+// ? ---------- Front End
 // - Frameworks
 export const SKILL_FRAMEWORK_EDGES: GraphEdge[] = [
   {
@@ -1120,7 +1474,83 @@ export const SKILL_FRONT_END_EDGES: GraphEdge[] = [
   ...SKILL_DATA_EDGES,
   ...SKILL_VISUALIZATION_EDGES
 ]
-// ---------- Database
+// ? ---------- Back End
+export const SKILL_BACK_END_EDGES: GraphEdge[] = [
+  {
+    id: 'root-back-end',
+    source: 'group-software',
+    target: 'back-end',
+    interpolation: 'curved'
+  },
+  // * ---------- Sup ----------
+  {
+    id: 'root-fast-api',
+    source: 'back-end',
+    target: 'fast-api',
+    interpolation: 'curved'
+  },
+  {
+    id: 'root-laraver',
+    source: 'back-end',
+    target: 'laraver',
+    interpolation: 'curved'
+  },
+  {
+    id: 'root-codeigniter',
+    source: 'back-end',
+    target: 'codeigniter',
+    interpolation: 'curved'
+  },
+  {
+    id: 'root-nodejs',
+    source: 'back-end',
+    target: 'nodejs',
+    interpolation: 'curved'
+  },
+  {
+    id: 'root-expressjs',
+    source: 'back-end',
+    target: 'expressjs',
+    interpolation: 'curved'
+  },
+  {
+    id: 'root-strapi',
+    source: 'back-end',
+    target: 'strapi',
+    interpolation: 'curved'
+  },
+  {
+    id: 'root-flask',
+    source: 'back-end',
+    target: 'flask',
+    interpolation: 'curved'
+  },
+  {
+    id: 'root-node-red',
+    source: 'back-end',
+    target: 'node-red',
+    interpolation: 'curved'
+  },
+  {
+    id: 'root-next-back-end',
+    source: 'back-end',
+    target: 'next',
+    interpolation: 'curved'
+  },
+  {
+    id: 'root-nuxt-back-end',
+    source: 'back-end',
+    target: 'nuxt',
+    interpolation: 'curved'
+  },
+  {
+    id: 'root-nestjs',
+    source: 'back-end',
+    target: 'nestjs',
+    interpolation: 'curved'
+  }
+]
+// ? ---------- Database
 export const SKILL_DATABASE_EDGES: GraphEdge[] = [
   {
     id: 'root-database',
@@ -1166,6 +1596,52 @@ export const SKILL_DATABASE_EDGES: GraphEdge[] = [
     interpolation: 'curved'
   }
 ]
+// ? ---------- DevOps
+export const SKILL_DEVOPS_EDGES: GraphEdge[] = [
+  {
+    id: 'root-devops',
+    source: 'group-software',
+    target: 'devops',
+    interpolation: 'curved'
+  },
+  // * ---------- Sup ----------
+  {
+    id: 'root-git',
+    source: 'devops',
+    target: 'git',
+    interpolation: 'curved'
+  },
+  {
+    id: 'root-github',
+    source: 'devops',
+    target: 'github',
+    interpolation: 'curved'
+  },
+  {
+    id: 'root-vercel',
+    source: 'devops',
+    target: 'vercel',
+    interpolation: 'curved'
+  },
+  {
+    id: 'root-linux',
+    source: 'devops',
+    target: 'linux',
+    interpolation: 'curved'
+  },
+  {
+    id: 'root-docker',
+    source: 'devops',
+    target: 'docker',
+    interpolation: 'curved'
+  },
+  {
+    id: 'root-netlify',
+    source: 'devops',
+    target: 'netlify',
+    interpolation: 'curved'
+  }
+]
 // ---------- Main
 export const SKILL_SOFTWARE_EDGES: GraphEdge[] = [
   {
@@ -1177,19 +1653,9 @@ export const SKILL_SOFTWARE_EDGES: GraphEdge[] = [
   // * ---------- Sup ----------
   ...SKILL_CODING_EDGES,
   ...SKILL_FRONT_END_EDGES,
-  {
-    id: 'root-back-end',
-    source: 'group-software',
-    target: 'back-end',
-    interpolation: 'curved'
-  },
+  ...SKILL_BACK_END_EDGES,
   ...SKILL_DATABASE_EDGES,
-  {
-    id: 'root-devops',
-    source: 'group-software',
-    target: 'devops',
-    interpolation: 'curved'
-  }
+  ...SKILL_DEVOPS_EDGES
 ]
 // * -------------------- Hardware --------------------
 export const SKILL_HARDWARE_EDGES: GraphEdge[] = [
@@ -1916,6 +2382,24 @@ export const SKILL_RELATION_EDGES: GraphEdge[] = [
   {
     id: 'relation-php-back-end',
     source: 'php',
+    target: 'back-end',
+    interpolation: 'curved'
+  },
+  {
+    id: 'relation-javascript-back-end',
+    source: 'javascript',
+    target: 'back-end',
+    interpolation: 'curved'
+  },
+  {
+    id: 'relation-typescript-back-end',
+    source: 'typescript',
+    target: 'back-end',
+    interpolation: 'curved'
+  },
+  {
+    id: 'relation-python-back-end',
+    source: 'python',
     target: 'back-end',
     interpolation: 'curved'
   },
