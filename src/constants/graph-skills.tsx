@@ -814,12 +814,24 @@ export const SKILL_HARDWARE_NODES: GraphNode[] = [
     icon: 'https://res.cloudinary.com/dqj0esw62/image/upload/v1789377691/tien-kung-3.0_zakkoc.png'
   },
   // --------------------
-
   {
     id: 'robot-arm',
     label: 'Robot Arm',
     size: NODE_SIZES[3],
     icon: 'https://res.cloudinary.com/dqj0esw62/image/upload/v1789373728/group-robot-arm_cljx7d.png'
+  },
+  // ---------- Sup Robot Arm ----------
+  {
+    id: 'kuka',
+    label: 'KUKA',
+    size: NODE_SIZES[4],
+    icon: 'https://res.cloudinary.com/dqj0esw62/image/upload/v1797176001/kuka_utygvk.webp'
+  },
+  {
+    id: 'abb',
+    label: 'ABB',
+    size: NODE_SIZES[4],
+    icon: 'https://res.cloudinary.com/dqj0esw62/image/upload/v1797176001/abb_wfl0fv.webp'
   },
   // ? --------------------
   {
@@ -1754,6 +1766,19 @@ export const SKILL_HARDWARE_EDGES: GraphEdge[] = [
     id: 'root-robot-arm',
     source: 'robotics',
     target: 'robot-arm',
+    interpolation: 'curved'
+  },
+  // ---------- Sup Robot Arm ----------
+  {
+    id: 'root-abb',
+    source: 'robot-arm',
+    target: 'abb',
+    interpolation: 'curved'
+  },
+  {
+    id: 'root-kuka',
+    source: 'robot-arm',
+    target: 'kuka',
     interpolation: 'curved'
   },
   // ? --------------------
