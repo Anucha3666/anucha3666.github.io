@@ -135,6 +135,12 @@ export const SKILL_AI_SPEECH_NODES: GraphNode[] = [
     label: 'Google Cloud TTS',
     size: NODE_SIZES[3],
     icon: 'https://res.cloudinary.com/dqj0esw62/image/upload/v1796978078/google-cloud-tts_iqkiac.png'
+  },
+  {
+    id: 'paxalabs',
+    label: 'Paxa Labs',
+    size: NODE_SIZES[3],
+    icon: 'https://res.cloudinary.com/dqj0esw62/image/upload/v1797175857/paxalabs_bvno7u.webp'
   }
 ]
 // ---------- Main
@@ -1053,6 +1059,12 @@ export const SKILL_AI_SPEECH_EDGES: GraphEdge[] = [
     id: 'root-vachana',
     source: 'speech',
     target: 'vachana',
+    interpolation: 'curved'
+  },
+  {
+    id: 'root-paxalabs',
+    source: 'speech',
+    target: 'paxalabs',
     interpolation: 'curved'
   }
 ]
