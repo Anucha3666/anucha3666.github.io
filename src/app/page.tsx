@@ -6,6 +6,7 @@ import Graph from '@/components/home/section-skills'
 import {
   SectionAbout,
   SectionCertifications,
+  SectionContact,
   SectionExperience,
   SectionHome,
   SectionProjects
@@ -17,7 +18,6 @@ export default function Home() {
   return (
     <div className=' w-full h-min min-h-full flex flex-col justify-center overflow-x-hidden items-center relative pb-10'>
       <DynamicBackground />
-
       <Navbar />
       <SectionHome />
       <SectionAbout />
@@ -25,9 +25,9 @@ export default function Home() {
       <SectionProjects />
       <SectionExperience />
       <SectionCertifications />
-      <div className=' pt-6'>
-        <Footer />
-      </div>
+      <SectionContact />
+
+      <Footer />
     </div>
   )
 }
