@@ -5,6 +5,7 @@ import {
   SKILL_BUILD_TOOL_NODES,
   SKILL_DATA_NODES,
   SKILL_DATABASE_NODES,
+  SKILL_DESIGN_NODES,
   SKILL_DEVOPS_NODES,
   SKILL_FRAMEWORK_NODES,
   SKILL_STATE_NODES,
@@ -197,20 +198,18 @@ const skillGroups: SkillGroup[] = [
         name: label ?? '',
         image: icon ?? ''
       })),
-      {
-        name: 'Visual Studio Code',
-        image:
-          'https://store-images.s-microsoft.com/image/apps.16970.13851527096222888.2b60149a-04a5-4578-a6b2-d7b7377332d5.807ee9a5-23e5-4fec-846e-4073ccd4d00b?h=307'
-      },
-      {
-        name: 'Android Studio',
-        image:
-          'https://upload.wikimedia.org/wikipedia/commons/5/51/Android_Studio_Logo_2024.svg'
-      },
-      {
-        name: 'Postman',
-        image: 'https://img.icons8.com/?size=48&id=bpip0gGiBLT1&format=png'
-      }
+      ...SKILL_DESIGN_NODES?.slice(2, 4)?.map(({ label, icon }) => ({
+        name: label ?? '',
+        image: icon ?? ''
+      })),
+      ...SKILL_DESIGN_NODES?.slice(5, 7)?.map(({ label, icon }) => ({
+        name: label ?? '',
+        image: icon ?? ''
+      })),
+      ...SKILL_DESIGN_NODES?.slice(8)?.map(({ label, icon }) => ({
+        name: label ?? '',
+        image: icon ?? ''
+      }))
     ]
   }
 ]

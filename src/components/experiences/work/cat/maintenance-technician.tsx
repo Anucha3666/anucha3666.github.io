@@ -20,7 +20,7 @@ const workAreas = [
     icon: Server,
     title: 'Server room & infrastructure',
     description:
-      'ดูแลระบบหลังบ้านให้พร้อมใช้งาน ตั้งแต่จัดระเบียบตู้แร็ค ตรวจเช็กอุปกรณ์ ไปจนถึงแก้ปัญหา network infrastructure',
+      'Keeping back-end systems ready to run, from organizing server racks and inspecting equipment to resolving network infrastructure issues.',
     tags: ['Rack setup', 'Network care', 'Maintenance']
   },
   {
@@ -28,7 +28,7 @@ const workAreas = [
     icon: Cable,
     title: 'Fiber optic & cabling',
     description:
-      'ติดตั้ง เดินสาย และซ่อมสาย fiber optic รวมถึง signal cable systems ให้เป็นระเบียบและส่งสัญญาณได้เต็มประสิทธิภาพ',
+      'Installing, routing and repairing fiber optic and signal cable systems, keeping them tidy and performing at full capacity.',
     tags: ['Fiber optic', 'Signal cable', 'Installation']
   },
   {
@@ -36,17 +36,17 @@ const workAreas = [
     icon: Router,
     title: 'On-site network service',
     description:
-      'ลงหน้างานจริงเพื่อ set router, troubleshoot internet และแก้ปัญหาให้ลูกค้ากลับมาใช้งานได้อย่างรวดเร็ว',
+      'Working on site to set up routers, troubleshoot internet connections and get customers back online quickly.',
     tags: ['Router setup', 'Troubleshooting', 'On-site']
   }
 ]
 
 const capabilities = [
-  'ติดตั้งและอัปเกรดระบบสายสัญญาณและอุปกรณ์สื่อสาร',
-  'ตรวจสอบและบำรุงรักษาระบบเครือข่ายและอุปกรณ์ telecommunication',
-  'ให้บริการลูกค้าหน้างาน พร้อมวิเคราะห์และแก้ปัญหาอย่างเป็นระบบ',
-  'จัดทำ maintenance report และสรุปงานทางเทคนิคให้ทีมที่เกี่ยวข้อง',
-  'ถ่ายทอดความรู้และเทรนนักศึกษาเกี่ยวกับระบบโทรคมนาคม'
+  'Install and upgrade cabling systems and communication equipment',
+  'Inspect and maintain networks and telecommunication equipment',
+  'Provide on-site customer service with systematic diagnosis and problem solving',
+  'Prepare maintenance reports and technical summaries for relevant teams',
+  'Share knowledge and train students on telecommunication systems'
 ]
 
 export function MaintenanceTechnicianWork() {
@@ -74,9 +74,9 @@ export function MaintenanceTechnicianWork() {
           </div>
           <div className='lg:pb-2'>
             <p className='max-w-xl text-base leading-8 text-muted-foreground sm:text-lg'>
-              งานของผมไม่ได้อยู่แค่จุดใดจุดหนึ่ง
-              แต่ครอบคลุมตั้งแต่การดูแลระบบหลังบ้าน
-              ไปจนถึงการลงพื้นที่แก้ปัญหาให้ลูกค้าใช้งานได้จริง
+              My work isn&apos;t limited to one place. It covers everything from
+              maintaining back-end systems to going into the field and solving
+              problems so customers can get on with their work.
             </p>
             <div className='mt-7 flex flex-wrap gap-3 text-sm text-muted-foreground'>
               <span className='inline-flex items-center gap-2'>
@@ -143,7 +143,7 @@ export function MaintenanceTechnicianWork() {
                   CORE SKILLS
                 </p>
                 <h3 className='mt-3 max-w-md text-3xl font-semibold tracking-tight sm:text-4xl'>
-                  ทำงานจริง แก้ปัญหาจริง และส่งต่องานอย่างเป็นระบบ
+                  Real work, real solutions and a structured handover.
                 </h3>
                 <div className='mt-8 flex items-center gap-3 text-sm text-muted-foreground'>
                   <Cpu className='size-4' /> Technical support across every
@@ -161,7 +161,7 @@ export function MaintenanceTechnicianWork() {
               <div>
                 <p className='text-sm font-medium'>A complete toolkit</p>
                 <p className='text-xs text-muted-foreground'>
-                  ทักษะที่ใช้ในแต่ละวัน
+                  Skills I use every day
                 </p>
               </div>
             </div>

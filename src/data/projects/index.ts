@@ -37,7 +37,8 @@ export const PROJECT_LIST: TProject[] = [
     title: 'iEnnea AI',
     src: '/images/projects/iennea-ai/home.webp',
     description:
-      'An AI-powered personality assessment experience presented through a clean and accessible interface.'
+      'An AI-powered personality assessment experience presented through a clean and accessible interface.',
+    lock: true
   },
   SaraburiSouvenirsProject as TProject,
   {
@@ -94,13 +95,14 @@ export const PROJECT_LIST: TProject[] = [
     description: '',
     lock: true
   },
-  // {
-  //   category: 'Robotics & Automation',
-  //   title: 'Pepper',
-  //   src: '/images/projects/iennea-ai/home.webp',
-  //   description: 'https://github.com/snc-iiot/Pepper-Control/blob/front-end/v.2.01/src/pages/home.tsx',
-  //   lock: true
-  // },
+  {
+    category: 'Robotics & Automation',
+    title: 'Pepper',
+    src: 'https://res.cloudinary.com/dqj0esw62/image/upload/v1797239309/no-information_found-yet._zsqrra.webp',
+    description:
+      'https://github.com/snc-iiot/Pepper-Control/blob/front-end/v.2.01/src/pages/home.tsx',
+    lock: true
+  },
   {
     category: 'Web Development',
     title: 'iBAG | Bag Tag System (Hermes Golf Club)',
@@ -132,7 +134,7 @@ export const PROJECT_LIST: TProject[] = [
   {
     category: 'Industrial Solutions',
     title: 'iDPS | Digital Painting Systems',
-    src: '/images/projects/iennea-ai/home.webp',
+    src: 'https://res.cloudinary.com/dqj0esw62/image/upload/v1797239309/no-information_found-yet._zsqrra.webp',
     description: 'B17',
     lock: true
   },
@@ -146,28 +148,28 @@ export const PROJECT_LIST: TProject[] = [
   {
     category: 'Web Development',
     title: 'iMRSD | Meeting Room Schedule Display',
-    src: '/images/projects/iennea-ai/home.webp',
+    src: 'https://res.cloudinary.com/dqj0esw62/image/upload/v1797239309/no-information_found-yet._zsqrra.webp',
     description: 'https://snc-services.sncformer.com/imrsd/',
     lock: true
   },
   {
     category: 'Web Development',
     title: 'Company Profile 99 IS',
-    src: '/images/projects/iennea-ai/home.webp',
+    src: 'https://res.cloudinary.com/dqj0esw62/image/upload/v1797239309/no-information_found-yet._zsqrra.webp',
     description: '',
     lock: true
   },
   {
     category: 'Web Development',
     title: 'Services Desk',
-    src: '/images/projects/iennea-ai/home.webp',
+    src: 'https://res.cloudinary.com/dqj0esw62/image/upload/v1797239309/no-information_found-yet._zsqrra.webp',
     description: '',
     lock: true
   },
   {
     category: 'Web Development',
     title: 'iCoDE | Project Management System (ISO) ',
-    src: '/images/projects/iennea-ai/home.webp',
+    src: 'https://res.cloudinary.com/dqj0esw62/image/upload/v1797239309/no-information_found-yet._zsqrra.webp',
     description: '',
     lock: true
   },
@@ -223,29 +225,33 @@ export const PROJECT_LIST: TProject[] = [
   {
     category: 'IoT & Smart Monitoring',
     title: 'ระบบตรวจจับควันภายในโรงจอดรถ',
-    src: '/images/projects/smoke-detection-system/home.webp',
+    src: 'https://res.cloudinary.com/dqj0esw62/image/upload/v1797239309/no-information_found-yet._zsqrra.webp',
     description:
-      'An IoT-based smoke detection system for parking garages, featuring real-time monitoring and a web dashboard for displaying sensor data, system status, and potential fire hazards.'
+      'An IoT-based smoke detection system for parking garages, featuring real-time monitoring and a web dashboard for displaying sensor data, system status, and potential fire hazards.',
+    lock: true
   },
   {
     category: 'Robotics & Automation',
     title: 'ชุดฝึกความรู้การควบคุมแขนกลเบื้องต้น',
-    src: '/images/projects/robot-arm-training/home.webp',
+    src: 'https://res.cloudinary.com/dqj0esw62/image/upload/v1797239309/no-information_found-yet._zsqrra.webp',
     description:
-      'An educational training kit designed to teach fundamental robotic arm control concepts through hands-on learning and practical exercises.'
+      'An educational training kit designed to teach fundamental robotic arm control concepts through hands-on learning and practical exercises.',
+    lock: true
   },
   {
     category: 'IoT & Embedded Systems',
     title: 'เครื่องวัดส่วนสูงไร้สัมผัส',
-    src: '/images/projects/contactless-height-measurement/home.webp',
+    src: 'https://res.cloudinary.com/dqj0esw62/image/upload/v1797239309/no-information_found-yet._zsqrra.webp',
     description:
-      'A contactless height measurement device designed to provide convenient and accurate height measurements using sensor-based technology.'
+      'A contactless height measurement device designed to provide convenient and accurate height measurements using sensor-based technology.',
+    lock: true
   },
   {
     category: 'Embedded Systems & Automation',
     title: 'เครื่องจำหน่ายน้ำยาซักผ้าหยอดเหรียญ',
-    src: '/images/projects/coin-operated-detergent-dispenser/home.webp',
+    src: 'https://res.cloudinary.com/dqj0esw62/image/upload/v1797239309/no-information_found-yet._zsqrra.webp',
     description:
-      'A coin-operated detergent dispensing machine designed to automate product dispensing and provide a convenient self-service experience.'
+      'A coin-operated detergent dispensing machine designed to automate product dispensing and provide a convenient self-service experience.',
+    lock: true
   }
 ]

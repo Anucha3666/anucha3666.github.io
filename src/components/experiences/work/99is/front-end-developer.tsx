@@ -65,7 +65,7 @@ export const FrontEndDeveloperWork = () => {
         </div>
 
         {/* Timeline */}
-        <div className='relative'>
+        <div className='relative hidden'>
           {/* เส้นแกนกลาง */}
           <div className='absolute left-1/2 top-0 bottom-0 w-px bg-green-200 -translate-x-1/2 hidden md:block' />
 
