@@ -12,7 +12,7 @@ interface TimelineEntry {
   header?: string | React.ReactNode | React.ReactNode[]
   title: string | React.ReactNode
   summary?: string | string[]
-  content: React.ReactNode | React.ReactNode[]
+  content?: React.ReactNode | React.ReactNode[]
 }
 
 export const Timeline = ({ data }: { data: TimelineEntry[] }) => {
@@ -69,28 +69,33 @@ export const Timeline = ({ data }: { data: TimelineEntry[] }) => {
                   <h3 className='md:hidden block text-2xl mb-4 text-left font-bold text-neutral-500 dark:text-neutral-100'>
                     {item.title}
                   </h3>
-                  {Array.isArray(item?.header) &&
-                  Array.isArray(item?.content) &&
-                  Array.isArray(item?.summary) ? (
+
+                  {Array.isArray(item?.header) ? (
                     item?.header?.map((header, i) => {
                       const contents = React.Children.toArray(item.content)
                       return (
                         <React.Fragment key={i}>
-                          {header}
-                          <p className=' indent-8'>{item?.summary?.[i]}</p>
-                          <Accordion type='multiple' className=' w-full'>
-                            <AccordionItem value='shipping'>
-                              <AccordionTrigger className='group'>
-                                <span className='group-data-[state=open]:hidden'>
-                                  View Details
-                                </span>
-                                <span className='hidden group-data-[state=open]:inline'>
-                                  Hide Details
-                                </span>
-                              </AccordionTrigger>
-                              <AccordionContent>{contents}</AccordionContent>
-                            </AccordionItem>
-                          </Accordion>
+                          <div className={i > 0 ? 'pt-4' : ''}>{header}</div>
+                          <p className=' indent-8'>
+                            {Array.isArray(item?.summary) && item?.summary[i]}
+                          </p>
+                          {item?.content !== undefined && (
+                            <Accordion type='multiple' className=' w-full'>
+                              <AccordionItem value='shipping'>
+                                <AccordionTrigger className='group'>
+                                  <span className='group-data-[state=open]:hidden'>
+                                    View Details
+                                  </span>
+                                  <span className='hidden group-data-[state=open]:inline'>
+                                    Hide Details
+                                  </span>
+                                </AccordionTrigger>
+                                <AccordionContent>
+                                  {contents[i]}
+                                </AccordionContent>
+                              </AccordionItem>
+                            </Accordion>
+                          )}
                         </React.Fragment>
                       )
                     })
@@ -98,19 +103,21 @@ export const Timeline = ({ data }: { data: TimelineEntry[] }) => {
                     <>
                       {item?.header}
                       <p className=' text-sm indent-8 my-1'>{item.summary}</p>
-                      <Accordion type='multiple' className=' w-full'>
-                        <AccordionItem value='shipping'>
-                          <AccordionTrigger className='group'>
-                            <span className='group-data-[state=open]:hidden'>
-                              View Details
-                            </span>
-                            <span className='hidden group-data-[state=open]:inline'>
-                              Hide Details
-                            </span>
-                          </AccordionTrigger>
-                          <AccordionContent>{item.content}</AccordionContent>
-                        </AccordionItem>
-                      </Accordion>
+                      {item?.content !== undefined && (
+                        <Accordion type='multiple' className=' w-full'>
+                          <AccordionItem value='shipping'>
+                            <AccordionTrigger className='group'>
+                              <span className='group-data-[state=open]:hidden'>
+                                View Details
+                              </span>
+                              <span className='hidden group-data-[state=open]:inline'>
+                                Hide Details
+                              </span>
+                            </AccordionTrigger>
+                            <AccordionContent>{item.content}</AccordionContent>
+                          </AccordionItem>
+                        </Accordion>
+                      )}
                     </>
                   )}
                 </div>

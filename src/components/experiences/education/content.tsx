@@ -1,10 +1,6 @@
 import { cloudinaryImage } from '@/lib/cloudinary'
 import { ExperienceHeader, TitleYear } from '../common'
-import { PrimaryEducation } from './bnm'
-import { LowerSecondarySchool } from './pc'
 import { BSMechatronicsRobotics } from './rmutto'
-import { RobotIntlStudent } from './setc'
-import { HVCMechatronicsRobotics, VCElectronics } from './utc'
 
 export const DATA_EDUCATION_EXPERIENCE = [
   {
@@ -51,15 +47,15 @@ export const DATA_EDUCATION_EXPERIENCE = [
     summary: [
       'Continued from electronics into a Higher Vocational Certificate in Mechatronics and Robotics, combining mechanical, electrical, and programming skills into one discipline. Studied PLC and industrial automation, sensors and actuators, pneumatics, and robot control through workshop-based learning, where most of the coursework meant building, wiring, and debugging real machines rather than only reading about them.',
       'Took part in the Robot International Student Program at Sichuan Engineering Technical College in China, studying robotics in a foreign academic environment. Worked alongside international classmates, adapted to a new language and culture, and saw robotics practice from a different technical perspective, an experience that built independence, adaptability, and cross-cultural communication skills.'
-    ],
-    content: [
-      <div key={'HVCMechatronicsRobotics'}>
-        <HVCMechatronicsRobotics />
-      </div>,
-      <div key={'RobotIntlStudent'}>
-        <RobotIntlStudent />
-      </div>
     ]
+    // content: [
+    //   <div key={'HVCMechatronicsRobotics'}>
+    //     <HVCMechatronicsRobotics />
+    //   </div>,
+    //   <div key={'RobotIntlStudent'}>
+    //     <RobotIntlStudent />
+    //   </div>
+    // ]
   },
   {
     title: <TitleYear strat='2016' end='2019' />,
@@ -74,8 +70,8 @@ export const DATA_EDUCATION_EXPERIENCE = [
       />
     ),
     summary:
-      'Studied electronics at the vocational level, learning to read schematics, build and test circuits, use measuring instruments, and diagnose faults in electronic equipment. Learning was workshop-driven, with regular practice in soldering, assembling, and troubleshooting. Gained real-world exposure through a vocational internship at CAT Telecom in 2018, working in the field and in the network operations room, which complemented the classroom with experience on live communications infrastructure.',
-    content: <VCElectronics />
+      'Studied electronics at the vocational level, learning to read schematics, build and test circuits, use measuring instruments, and diagnose faults in electronic equipment. Learning was workshop-driven, with regular practice in soldering, assembling, and troubleshooting. Gained real-world exposure through a vocational internship at CAT Telecom in 2018, working in the field and in the network operations room, which complemented the classroom with experience on live communications infrastructure.'
+    // content: <VCElectronics />
   },
   {
     title: <TitleYear strat='2013' end='2016' />,
@@ -88,8 +84,8 @@ export const DATA_EDUCATION_EXPERIENCE = [
       />
     ),
     summary:
-      'Completed Matthayom 1-3 in the Arts program at Phichai School, with a focus on languages and social studies alongside general science and mathematics. Built habits of reading, writing, and communicating clearly, and developed a growing interest in technology that led to the decision to move into vocational and engineering education afterward.',
-    content: <LowerSecondarySchool />
+      'Completed Matthayom 1-3 in the Arts program at Phichai School, with a focus on languages and social studies alongside general science and mathematics. Built habits of reading, writing, and communicating clearly, and developed a growing interest in technology that led to the decision to move into vocational and engineering education afterward.'
+    // content: <LowerSecondarySchool />
   },
   {
     title: <TitleYear strat='2007' end='2013' />,
@@ -102,7 +98,7 @@ export const DATA_EDUCATION_EXPERIENCE = [
       />
     ),
     summary:
-      'Completed Prathom 1-6 at Bannaimuang School in Uttaradit, building the foundations in Thai language, mathematics, science, and social studies, along with early habits of curiosity and learning together with classmates.',
-    content: <PrimaryEducation />
+      'Completed Prathom 1-6 at Bannaimuang School in Uttaradit, building the foundations in Thai language, mathematics, science, and social studies, along with early habits of curiosity and learning together with classmates.'
+    // content: <PrimaryEducation />
   }
 ]
