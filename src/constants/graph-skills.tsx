@@ -888,6 +888,20 @@ export const SKILL_DESIGN_NODES: GraphNode[] = [
     size: NODE_SIZES[2],
     icon: 'https://res.cloudinary.com/dqj0esw62/image/upload/v1789374928/group-uiux_jv7utr.png'
   },
+  // ---------- Sup UX / UI ----------
+  {
+    id: 'figma',
+    label: 'Figma',
+    size: NODE_SIZES[3],
+    icon: 'https://res.cloudinary.com/dqj0esw62/image/upload/v1797210455/figma_i38ykk.webp'
+  },
+  {
+    id: 'framer',
+    label: 'Framer',
+    size: NODE_SIZES[3],
+    icon: 'https://res.cloudinary.com/dqj0esw62/image/upload/v1797210458/framer_xpedyb.webp'
+  },
+  // --------------------
   {
     id: '3d-design',
     label: '3D Design',
@@ -1836,6 +1850,20 @@ export const SKILL_DESIGN_EDGES: GraphEdge[] = [
     target: 'ux-ui',
     interpolation: 'curved'
   },
+  // ---------- Sup UX / UI ----------
+  {
+    id: 'root-figma',
+    source: 'ux-ui',
+    target: 'figma',
+    interpolation: 'curved'
+  },
+  {
+    id: 'root-framer',
+    source: 'ux-ui',
+    target: 'framer',
+    interpolation: 'curved'
+  },
+  // --------------------
   {
     id: 'root-3d-design',
     source: 'group-design',
