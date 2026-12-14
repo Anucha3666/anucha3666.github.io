@@ -908,7 +908,7 @@ export const SKILL_DESIGN_NODES: GraphNode[] = [
     size: NODE_SIZES[2],
     icon: 'https://res.cloudinary.com/dqj0esw62/image/upload/v1789374981/group-3d-design_bb41pm.png'
   },
-  // ---------- Sup UX / UI ----------
+  // ---------- Sup 3D Design ----------
   {
     id: 'solidworks',
     label: 'SolidWorks',
@@ -927,7 +927,57 @@ export const SKILL_DESIGN_NODES: GraphNode[] = [
     label: 'System Design',
     size: NODE_SIZES[2],
     icon: 'https://res.cloudinary.com/dqj0esw62/image/upload/v1789375046/group-system-design_t281nh.png'
+  },
+  // ---------- Sup System Design ----------
+  {
+    id: 'excalidraw',
+    label: 'Excalidraw',
+    size: NODE_SIZES[3],
+    icon: 'https://res.cloudinary.com/dqj0esw62/image/upload/v1797212866/excalidraw_bu3rzl.webp'
+  },
+  {
+    id: 'tldraw',
+    label: 'tldraw',
+    size: NODE_SIZES[3],
+    icon: 'https://res.cloudinary.com/dqj0esw62/image/upload/v1797212866/tldraw_ojxz2t.webp'
+  },
+  {
+    id: 'lucid',
+    label: 'Lucid',
+    size: NODE_SIZES[3],
+    icon: 'https://res.cloudinary.com/dqj0esw62/image/upload/v1797212865/lucid_mdzkor.webp'
+  },
+  {
+    id: 'mermaid',
+    label: 'Mermaid',
+    size: NODE_SIZES[3],
+    icon: 'https://res.cloudinary.com/dqj0esw62/image/upload/v1797212866/mermaid_fvsylq.webp'
+  },
+  {
+    id: 'icepanel',
+    label: 'IcePanel',
+    size: NODE_SIZES[3],
+    icon: 'https://res.cloudinary.com/dqj0esw62/image/upload/v1797212865/icepanel_jx3rcf.webp'
+  },
+  {
+    id: 'dbdiagram',
+    label: 'dbdiagram',
+    size: NODE_SIZES[3],
+    icon: 'https://res.cloudinary.com/dqj0esw62/image/upload/v1797212864/dbdiagram_tsdbyb.webp'
+  },
+  {
+    id: 'chartdb',
+    label: 'chartdb',
+    size: NODE_SIZES[3],
+    icon: 'https://res.cloudinary.com/dqj0esw62/image/upload/v1797212865/chartdb_a6onnp.webp'
+  },
+  {
+    id: 'jetbrains',
+    label: 'JetBrains',
+    size: NODE_SIZES[3],
+    icon: 'https://res.cloudinary.com/dqj0esw62/image/upload/v1797212866/jetbrains_mak6if.webp'
   }
+  // --------------------
 ]
 export const SKILL_LANGUAGE_NODES: GraphNode[] = [
   {
@@ -1903,7 +1953,57 @@ export const SKILL_DESIGN_EDGES: GraphEdge[] = [
     source: 'group-design',
     target: 'system-design',
     interpolation: 'curved'
+  },
+  // ---------- Sup System Design ----------
+  {
+    id: 'root-excalidraw',
+    source: 'system-design',
+    target: 'excalidraw',
+    interpolation: 'curved'
+  },
+  {
+    id: 'root-tldraw',
+    source: 'system-design',
+    target: 'tldraw',
+    interpolation: 'curved'
+  },
+  {
+    id: 'root-lucid',
+    source: 'system-design',
+    target: 'lucid',
+    interpolation: 'curved'
+  },
+  {
+    id: 'root-mermaid',
+    source: 'system-design',
+    target: 'mermaid',
+    interpolation: 'curved'
+  },
+  {
+    id: 'root-icepanel',
+    source: 'system-design',
+    target: 'icepanel',
+    interpolation: 'curved'
+  },
+  {
+    id: 'root-dbdiagram',
+    source: 'system-design',
+    target: 'dbdiagram',
+    interpolation: 'curved'
+  },
+  {
+    id: 'root-chartdb',
+    source: 'system-design',
+    target: 'chartdb',
+    interpolation: 'curved'
+  },
+  {
+    id: 'root-jetbrains',
+    source: 'system-design',
+    target: 'jetbrains',
+    interpolation: 'curved'
   }
+  // --------------------
 ]
 export const SKILL_LANGUAGE_EDGES: GraphEdge[] = [
   {
