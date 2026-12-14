@@ -908,6 +908,20 @@ export const SKILL_DESIGN_NODES: GraphNode[] = [
     size: NODE_SIZES[2],
     icon: 'https://res.cloudinary.com/dqj0esw62/image/upload/v1789374981/group-3d-design_bb41pm.png'
   },
+  // ---------- Sup UX / UI ----------
+  {
+    id: 'solidworks',
+    label: 'SolidWorks',
+    size: NODE_SIZES[3],
+    icon: 'https://res.cloudinary.com/dqj0esw62/image/upload/v1797212526/solidworks_ifotsz.webp'
+  },
+  {
+    id: 'blender',
+    label: 'Blender',
+    size: NODE_SIZES[3],
+    icon: 'https://res.cloudinary.com/dqj0esw62/image/upload/v1797212525/blender_ix2xzv.webp'
+  },
+  // --------------------
   {
     id: 'system-design',
     label: 'System Design',
@@ -1870,6 +1884,20 @@ export const SKILL_DESIGN_EDGES: GraphEdge[] = [
     target: '3d-design',
     interpolation: 'curved'
   },
+  // ---------- Sup UX / UI ----------
+  {
+    id: 'root-solidworks',
+    source: '3d-design',
+    target: 'solidworks',
+    interpolation: 'curved'
+  },
+  {
+    id: 'root-blender',
+    source: '3d-design',
+    target: 'blender',
+    interpolation: 'curved'
+  },
+  // --------------------
   {
     id: 'root-system-design',
     source: 'group-design',
