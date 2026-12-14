@@ -40,6 +40,8 @@ export const Vortex = (props: VortexProps) => {
 
   // Use refs for mutable values
   const tickRef = useRef(0)
+  const rafRef = useRef(0)
+  const stoppedRef = useRef(false)
   const noise3D = useMemo(() => createNoise3D(), [])
   const particlePropsRef = useRef(new Float32Array(particlePropsLength))
   const centerRef = useRef<[number, number]>([0, 0])
@@ -231,6 +233,9 @@ export const Vortex = (props: VortexProps) => {
 
   const draw = useCallback(
     (canvas: HTMLCanvasElement, ctx: CanvasRenderingContext2D) => {
+      // หยุด rAF loop ทันทีเมื่อ component ถูกถอดออก (กัน leak เมื่อ unmount กลางเฟรม)
+      if (stoppedRef.current) return
+
       tickRef.current++
 
       ctx.clearRect(0, 0, canvas.width, canvas.height)
@@ -242,7 +247,7 @@ export const Vortex = (props: VortexProps) => {
       renderGlow(canvas, ctx)
       renderToScreen(canvas, ctx)
 
-      window.requestAnimationFrame(() => draw(canvas, ctx))
+      rafRef.current = window.requestAnimationFrame(() => draw(canvas, ctx))
     },
     [backgroundColor, drawParticles, renderGlow, renderToScreen]
   )
@@ -272,6 +277,7 @@ export const Vortex = (props: VortexProps) => {
   }, [resize, initParticles, draw])
 
   useEffect(() => {
+    stoppedRef.current = false
     setup()
 
     const handleResize = () => {
@@ -284,6 +290,8 @@ export const Vortex = (props: VortexProps) => {
     window.addEventListener('resize', handleResize)
 
     return () => {
+      stoppedRef.current = true
+      window.cancelAnimationFrame(rafRef.current)
       window.removeEventListener('resize', handleResize)
     }
   }, [setup, resize])

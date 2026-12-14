@@ -7,6 +7,33 @@ html {
   scroll-behavior: smooth;
 }
 
+/* ความสูงเต็มจอ: ใช้ 100vh เป็นค่าตั้งต้น แล้วเปลี่ยนเป็น dvh เมื่อเบราว์เซอร์รองรับ
+   (บนเดสก์ท็อปทั้งสองค่าเท่ากัน จึงไม่กระทบหน้าตาเดิม) */
+.app-viewport {
+  height: 100vh;
+}
+
+@supports (height: 100dvh) {
+  .app-viewport {
+    height: 100dvh;
+  }
+}
+
+/* มือถือ: ลากนิ้วเดียวบนกราฟต้องเลื่อนหน้าได้ (หมุนกราฟด้วยสองนิ้ว)
+   three.js ตั้ง touch-action: none ไว้เป็น inline style จึงต้องบังคับด้วย !important */
+.graph-touch canvas {
+  touch-action: pan-y !important;
+}
+
+/* จอเล็ก: เป้าสัมผัสขั้นต่ำ 44px (ขนาดที่ออกแบบไว้ ≥1024 ไม่ถูกกระทบ) */
+@media (max-width: 1023px) {
+  button,
+  a[href],
+  [role='button'] {
+    min-height: 44px;
+  }
+}
+
 @theme inline {
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
@@ -140,13 +167,6 @@ html {
   font-display: swap;
 }
 
-@font-face {
-  font-family: 'upclb';
-  src: url('https://static.wfonts.com/data/2016/03/29/lilyupc/upclb.ttf')
-    format('truetype');
-  font-display: swap;
-}
-
 .snc-logo {
   font-family:
     'upclb',
@@ -161,4 +181,35 @@ html {
 
 .graph-wrapper {
   background: transparent;
+}
+
+@keyframes float-bubble {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+.locked-element {
+  cursor:
+    url('/icons/lock-keyhole.svg') 12 12,
+    not-allowed;
+}
+
+.dark .locked-element {
+  cursor:
+    url('/icons/lock-keyhole-white.svg') 12 12,
+    not-allowed;
+}
+
+/* Or if using OS-level dark mode */
+@media (prefers-color-scheme: dark) {
+  .locked-element {
+    cursor:
+      url('/icons/lock-keyhole-white.svg') 12 12,
+      not-allowed;
+  }
 }

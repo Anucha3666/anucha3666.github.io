@@ -1,6 +1,7 @@
 'use client'
 
 import { NavItems } from '@/components/ui/resizable-navbar'
+import { cloudinaryImage } from '@/lib/cloudinary'
 import { cn } from '@/lib/utils'
 import { FileText, Menu, Monitor, Moon, Sun, X } from 'lucide-react'
 import Image from 'next/image'
@@ -232,7 +233,9 @@ export const Navbar = () => {
     <PhotoProvider>
       <header
         className={cn(
-          'sticky top-0 z-50 h-16 w-screen',
+          'sticky top-0 z-50 w-full',
+          'h-16 supports-[height:100dvh]:h-[calc(4rem+env(safe-area-inset-top))]',
+          'supports-[height:100dvh]:pt-[env(safe-area-inset-top)]',
           'border-b border-zinc-200/70',
           'bg-white/75 shadow-[0_8px_30px_-20px_rgba(0,0,0,0.35)]',
           'backdrop-blur-2xl',
@@ -267,7 +270,10 @@ export const Navbar = () => {
                 'dark:border-white/10 dark:bg-white/90'
               )}>
               <Image
-                src='https://res.cloudinary.com/dqj0esw62/image/upload/v1782204364/AR_htyuyz.png'
+                src={cloudinaryImage(
+                  'https://res.cloudinary.com/dqj0esw62/image/upload/v1782204364/AR_htyuyz.png',
+                  96
+                )}
                 width={80}
                 height={80}
                 alt='Anucha Rampeungnit logo'
@@ -277,13 +283,13 @@ export const Navbar = () => {
             </div>
 
             <div className='min-w-0 text-left'>
-              <span className='block truncate text-sm font-black tracking-tight text-zinc-950 dark:text-white sm:text-base'>
+              <span className='block truncate text-2xl font-black tracking-tight text-zinc-950 dark:text-white sm:text-base'>
                 <span className='sm:hidden'>Anucha</span>
 
                 <span className='hidden sm:inline'>Anucha Rampeungnit</span>
               </span>
 
-              <span className='hidden truncate text-[10px] font-semibold uppercase tracking-[0.16em] text-zinc-400 min-[450px]:block'>
+              <span className='hidden truncate text-xs font-semibold uppercase tracking-[0.16em] text-zinc-400 min-[450px]:block'>
                 Full-Stack Developer
               </span>
             </div>
@@ -352,6 +358,7 @@ export const Navbar = () => {
         <div
           className={cn(
             'fixed inset-x-0 top-16 z-50 lg:hidden',
+            'supports-[height:100dvh]:top-[calc(4rem+env(safe-area-inset-top))]',
             'transition-all duration-300 ease-out',
             isMobileMenuOpen
               ? 'pointer-events-auto visible opacity-100'
@@ -364,6 +371,7 @@ export const Navbar = () => {
             onClick={() => setIsMobileMenuOpen(false)}
             className={cn(
               'fixed inset-0 top-16 bg-zinc-950/45',
+              'supports-[height:100dvh]:top-[calc(4rem+env(safe-area-inset-top))]',
               'backdrop-blur-sm transition-opacity duration-300',
               isMobileMenuOpen ? 'opacity-100' : 'opacity-0'
             )}
@@ -406,7 +414,7 @@ export const Navbar = () => {
                     className={cn(
                       'flex h-6 w-6 items-center justify-center',
                       'rounded-full bg-zinc-100',
-                      'text-[10px] font-black text-zinc-400',
+                      'text-xs font-black text-zinc-400',
                       'transition-all duration-200',
                       'group-hover:bg-violet-500',
                       'group-hover:text-white',
@@ -439,7 +447,7 @@ export const Navbar = () => {
                   Appearance
                 </p>
 
-                <p className='mt-0.5 text-[10px] text-zinc-400'>
+                <p className='mt-0.5 text-xs text-zinc-400'>
                   Current theme: {theme === 'dark' ? 'Dark' : 'Light'}
                 </p>
               </div>

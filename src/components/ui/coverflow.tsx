@@ -4,20 +4,13 @@ import * as React from 'react'
 
 import { cn } from '@/lib/utils'
 
+import { TProject } from '@/types'
 import { motion } from 'motion/react'
 import Image from 'next/image'
 import { DirectionAwareHover } from './direction-aware-hover'
 
-export type CoverflowItem = {
-  category: string
-  title: string
-  src: string
-  description?: string
-  demoUrl?: string
-}
-
 export type CoverflowProps = {
-  items: CoverflowItem[]
+  items: TProject[]
   initialIndex?: number
   itemWidth?: number
   itemHeight?: number
@@ -68,8 +61,17 @@ export function Coverflow({
     startPos: 0,
     lastX: 0,
     lastT: 0,
-    velocity: 0
+    velocity: 0,
+    zoom: 1
   })
+
+  // บนจอเล็ก section ย่อทั้งบล็อกด้วย CSS zoom ดราจจึงต้องชดเชยหน่วยที่ย่อไป
+  const getZoom = () => {
+    const el = rootRef.current
+    if (!el || !el.offsetWidth) return 1
+    const ratio = el.getBoundingClientRect().width / el.offsetWidth
+    return ratio > 0 ? ratio : 1
+  }
 
   const active = clampIndex(Math.round(position))
 
@@ -106,7 +108,8 @@ export function Coverflow({
       startPos: position,
       lastX: e.clientX,
       lastT: performance.now(),
-      velocity: 0
+      velocity: 0,
+      zoom: getZoom()
     }
   }
 
@@ -126,7 +129,7 @@ export function Coverflow({
     d.lastX = e.clientX
     d.lastT = now
 
-    const next = d.startPos - dx / spacing
+    const next = d.startPos - dx / (spacing * d.zoom)
     setPosition(Math.min(Math.max(next, -0.25), count - 1 + 0.25))
   }
 
@@ -139,7 +142,10 @@ export function Coverflow({
     if (e.currentTarget.hasPointerCapture(e.pointerId)) {
       e.currentTarget.releasePointerCapture(e.pointerId)
     }
-    const flick = Math.max(Math.min((-d.velocity * 200) / spacing, 3), -3)
+    const flick = Math.max(
+      Math.min((-d.velocity * 200) / (spacing * d.zoom), 3),
+      -3
+    )
     setPosition(clampIndex(Math.round(position + flick)))
   }
 
@@ -167,7 +173,7 @@ export function Coverflow({
   if (count === 0) return null
 
   const topOffset = itemHeight * 0.1
-  const containerHeight = itemHeight * (reflection ? 1.7 : 1.25)
+  const containerHeight = itemHeight * (reflection ? 1.7 : 1.25) * 0.93
   const mask =
     'linear-gradient(to bottom, transparent 55%, rgba(0,0,0,0.6) 100%)'
 
@@ -231,7 +237,7 @@ export function Coverflow({
                   key={item.title}
                   card={item}
                   index={initialIndex}
-                  handleClick={handleClick}
+                  handleClick={item?.lock ? () => {} : handleClick}
                 />
               ) : (
                 <Image
@@ -277,7 +283,7 @@ export const Card = ({
   layout = false,
   handleClick
 }: {
-  card: CoverflowItem
+  card: TProject
   index: number
   layout?: boolean
   handleClick?: (title: string) => void
@@ -293,7 +299,10 @@ export const Card = ({
           width: 720 / 1.5,
           height: 600 / 1.5
         }}
-        className='relative z-10 cursor-pointer flex h-full w-full flex-col shadow-xl items-start justify-start overflow-hidden rounded-3xl bg-gray-100 dark:bg-neutral-900'>
+        className={cn(
+          card.lock ? 'locked-element text-white' : 'cursor-pointer',
+          'relative z-10 flex h-full w-full flex-col shadow-xl items-start justify-start overflow-hidden rounded-3xl bg-gray-100 dark:bg-neutral-900'
+        )}>
         <DirectionAwareHover className=' h-full! w-full! ' imageUrl={card.src}>
           <div className='relative z-40 p-4'>
             <motion.p

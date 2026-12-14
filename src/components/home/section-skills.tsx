@@ -1,198 +1,54 @@
 'use client'
 
-import {
-  HOBBIE_EDGES,
-  HOBBIE_NODES,
-  SKILL_EDGES,
-  SKILL_NODES
-} from '@/constants'
-import { useEffect, useMemo, useRef, useState } from 'react'
-import { GraphCanvas, GraphCanvasRef, darkTheme, useSelection } from 'reagraph'
+import dynamic from 'next/dynamic'
+import { useEffect, useRef, useState } from 'react'
 
-import type { GraphEdge, GraphNode } from 'reagraph'
-import { BanX } from '../skills'
-import SkillPanel from '../skills/skill-panel'
+// คลาสของกรอบกราฟต้องเหมือนต้นฉบับทุกตัวอักษร ขนาดที่จองไว้จึงเท่าเดิม
+const GRAPH_FRAME =
+  ' w-full h-[98vh] overflow-hidden flex justify-start rounded- -2xl  relative'
 
-const AUTO_ROTATE_SPEED = 0.05
-
-const allNodes: GraphNode[] = [...SKILL_NODES, ...HOBBIE_NODES]
-
-const allEdges: GraphEdge[] = [...SKILL_EDGES, ...HOBBIE_EDGES]
+// กราฟสามมิติ (reagraph + three.js ประมาณ 1.3MB) แยกเป็นคนละชั้นโค้ด
+// และจะเริ่มดาวน์โหลดเมื่อกรอบกราฟเข้าใกล้จอเท่านั้น (rootMargin ล่วงหน้า 400px)
+const SkillsGraphCanvas = dynamic(() => import('./skills-graph-canvas'), {
+  ssr: false,
+  loading: () => null
+})
 
 export default function Graph() {
-  const graphRef = useRef<GraphCanvasRef | null>(null)
-  const [focusId, setFocusId] = useState<string | null>(null)
+  const frameRef = useRef<HTMLDivElement | null>(null)
+  const [shouldLoad, setShouldLoad] = useState(false)
 
-  const rafId = useRef<number>(0)
-  const fitRafId = useRef<number>(0)
-  const lastTime = useRef<number>(0)
-  const isRotating = useRef(true)
+  useEffect(() => {
+    if (shouldLoad) return
 
-  const { selections, actives, onNodePointerOver, onNodePointerOut } =
-    useSelection({
-      ref: graphRef,
-      nodes: allNodes,
-      edges: allEdges,
-      pathSelectionType: 'all',
-      pathHoverType: 'all',
-      focusOnSelect: false
-    })
+    const element = frameRef.current
 
-  const { nodes, edges } = useMemo(() => {
-    if (!focusId) {
-      return {
-        nodes: allNodes,
-        edges: allEdges
-      }
+    if (!element) return
+
+    if (typeof IntersectionObserver === 'undefined') {
+      setShouldLoad(true)
+
+      return
     }
 
-    const relatedEdges = allEdges.filter(
-      (edge) => edge.source === focusId || edge.target === focusId
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          setShouldLoad(true)
+          observer.disconnect()
+        }
+      },
+      { rootMargin: '400px 0px' }
     )
 
-    const relatedIds = new Set<string>([
-      focusId,
-      ...relatedEdges.map((edge) =>
-        edge.source === focusId ? edge.target : edge.source
-      )
-    ])
+    observer.observe(element)
 
-    return {
-      nodes: allNodes.filter((node) => relatedIds.has(node.id)),
-      edges: relatedEdges
-    }
-  }, [focusId])
-
-  useEffect(() => {
-    isRotating.current = false
-    lastTime.current = 0
-
-    cancelAnimationFrame(fitRafId.current)
-
-    fitRafId.current = requestAnimationFrame(() => {
-      fitRafId.current = requestAnimationFrame(() => {
-        const ref = graphRef.current
-
-        if (ref) {
-          if (focusId) {
-            ref.fitNodesInView(nodes.map((node) => node.id))
-          } else {
-            ref.fitNodesInView(allNodes.map((node) => node.id))
-          }
-        }
-
-        isRotating.current = true
-        lastTime.current = 0
-      })
-    })
-
-    return () => {
-      cancelAnimationFrame(fitRafId.current)
-    }
-  }, [focusId, nodes])
-
-  useEffect(() => {
-    const tick = (time: number) => {
-      const controls = graphRef.current?.getControls()
-
-      if (controls && isRotating.current) {
-        const delta = lastTime.current ? (time - lastTime.current) / 1000 : 0
-
-        controls.rotate(AUTO_ROTATE_SPEED * delta, 0, false)
-      }
-
-      lastTime.current = time
-      rafId.current = requestAnimationFrame(tick)
-    }
-
-    rafId.current = requestAnimationFrame(tick)
-
-    return () => {
-      cancelAnimationFrame(rafId.current)
-      cancelAnimationFrame(fitRafId.current)
-    }
-  }, [])
+    return () => observer.disconnect()
+  }, [shouldLoad])
 
   return (
-    <div className=' w-screen h-[98vh] overflow-hidden flex justify-start rounded- -2xl  relative'>
-      <div className=' w-[82vw] relative'>
-        <GraphCanvas
-          ref={graphRef}
-          nodes={nodes}
-          edges={edges}
-          labelType='all'
-          layoutType='radialOut3d'
-          cameraMode='rotate'
-          actives={focusId ? [] : actives}
-          selections={focusId ? [] : selections}
-          glOptions={{
-            alpha: true,
-            premultipliedAlpha: false
-          }}
-          layoutOverrides={{
-            // linkDistance: 100,
-            // nodeStrength: -4000
-            nodeStrength: -500,
-            linkDistance: -50
-          }}
-          onNodeClick={(node) => {
-            if (node.id === focusId) {
-              setFocusId(null)
-              return
-            }
-
-            setFocusId((currentId) => (currentId === node.id ? null : node.id))
-          }}
-          onCanvasClick={() => {
-            setFocusId(null)
-          }}
-          onNodePointerOver={onNodePointerOver}
-          onNodePointerOut={onNodePointerOut}
-          theme={{
-            ...darkTheme,
-            canvas: {
-              ...darkTheme?.canvas,
-              background: ''
-            },
-            node: {
-              ...darkTheme?.node,
-              activeFill: '#00d2ef',
-              label: {
-                ...darkTheme?.node?.label,
-                stroke: ''
-              }
-            },
-            arrow: {
-              ...darkTheme?.arrow,
-              fill: '#94a3b8',
-              activeFill: '#00d2ef'
-            },
-            edge: {
-              ...darkTheme?.edge,
-              activeFill: '#00d2ef',
-              inactiveOpacity: 0.15,
-              label: {
-                ...darkTheme?.edge?.label,
-                fontSize: 1
-              }
-            }
-          }}>
-          {/* <axesHelper args={[500]} />
-        <gridHelper args={[-1000, 50]} /> */}
-        </GraphCanvas>
-      </div>
-      <div className='group'>
-        <BanX className={'left-0 top-[10%] h-[80%] w-[10%]'} />
-        {/* <BanX className={'right-0 top-[10%] h-[80%] w-[10%]'} /> */}
-        <BanX size='lg' className={'top-0 w-full h-[10%] rounded-t-full'} />
-        <BanX size='lg' className={'bottom-0 w-full h-[10%] rounded-b-full'} />
-      </div>
-      <SkillPanel
-        nodes={[...SKILL_NODES, ...HOBBIE_NODES]}
-        edges={[...SKILL_EDGES, ...HOBBIE_EDGES]}
-        selectedId={focusId}
-        onSelect={setFocusId}
-      />
+    <div ref={frameRef} className={GRAPH_FRAME}>
+      {shouldLoad ? <SkillsGraphCanvas /> : null}
     </div>
   )
 }

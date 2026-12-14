@@ -6,7 +6,7 @@ import {
   motion,
   useMotionValueEvent,
   useScroll,
-} from "framer-motion";
+} from "motion/react";
 
 import React, { useRef, useState } from "react";
 
@@ -254,12 +254,22 @@ export const NavbarButton = ({
       "bg-gradient-to-b from-blue-500 to-blue-700 text-white shadow-[0px_2px_0px_0px_rgba(255,255,255,0.3)_inset]",
   };
 
+  // React 19 types infer the dynamic element's children as `never`;
+  // pin an explicit local component type (runtime behavior unchanged).
+  const Component = Tag as React.ComponentType<
+    React.PropsWithChildren<{
+      href?: string;
+      className?: string;
+    }> &
+      Record<string, unknown>
+  >;
+
   return (
-    <Tag
+    <Component
       href={href || undefined}
       className={cn(baseStyles, variantStyles[variant], className)}
       {...props}>
       {children}
-    </Tag>
+    </Component>
   );
 };

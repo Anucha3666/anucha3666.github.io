@@ -1,9 +1,12 @@
 'use client'
 
 import {
+  SKILL_BACK_END_NODES,
   SKILL_BUILD_TOOL_NODES,
   SKILL_DATA_NODES,
   SKILL_DATABASE_NODES,
+  SKILL_DESIGN_NODES,
+  SKILL_DEVOPS_NODES,
   SKILL_FRAMEWORK_NODES,
   SKILL_STATE_NODES,
   SKILL_STYLING_NODES,
@@ -126,43 +129,24 @@ const skillGroups: SkillGroup[] = [
     iconClassName:
       'bg-violet-500/10 text-violet-600 ring-violet-500/20 dark:text-violet-400',
     technologies: [
-      ...SKILL_DATABASE_NODES?.slice(1)?.map(({ label, icon }) => ({
+      {
+        name: 'Next.js',
+        image:
+          'https://res.cloudinary.com/dqj0esw62/image/upload/v1789444239/next.js_fgknl1.png'
+      },
+      ...SKILL_BACK_END_NODES?.slice(1)?.map(({ label, icon }) => ({
         name: label ?? '',
         image: icon ?? ''
       })),
       {
-        name: 'Next.js',
+        name: 'Nuxt.js',
         image:
-          'https://www.drupal.org/files/project-images/nextjs-icon-dark-background.png'
+          'https://res.cloudinary.com/dqj0esw62/image/upload/v1789444246/nuxt.js_ivagrq.png'
       },
-      {
-        name: 'PHP',
-        image:
-          'https://i.namu.wiki/i/JVA4oU1jDLzpr1ZvLr-efrz4u6UilD8Fl9SwjZ9HDLmkrXRJqp21grdW7Xf4hswGIc4XhMc2cGmgeQXhasHxUrFtFEW4xvIp50pwsYabnO3gVMluTHK6U6FoYShHTM8uqBskkXWmMDy_VyayxBf3wA.svg'
-      },
-      {
-        name: 'Laravel',
-        image: 'https://upload.wikimedia.org/wikipedia/commons/9/9a/Laravel.svg'
-      },
-      {
-        name: 'CodeIgniter',
-        image:
-          'https://webtechseosolutions.com/assets/front/images/Codeigniter.png'
-      },
-      {
-        name: 'Node.js',
-        image:
-          'https://cdn.hashnode.com/res/hashnode/image/upload/v1703155483443/e42a7be2-890a-4bd2-accf-306e53ccebbd.png?w=1600&h=840&fit=crop&crop=entropy&auto=compress,format&format=webp'
-      },
-      {
-        name: 'Express.js',
-        image:
-          'https://hire.codeclouds.com/_next/image/?url=https%3A%2F%2Fmedia.codeclouds.com%2Fxsmall%2Ficon-expressjs.svg&w=1080&q=75'
-      },
-      {
-        name: 'Flask',
-        image: 'https://icon.icepanel.io/Technology/png-shadow-512/Flask.png'
-      }
+      ...SKILL_DATABASE_NODES?.slice(1)?.map(({ label, icon }) => ({
+        name: label ?? '',
+        image: icon ?? ''
+      }))
     ]
   },
   {
@@ -197,7 +181,7 @@ const skillGroups: SkillGroup[] = [
       {
         name: 'Blender',
         image:
-          'https://static-00.iconduck.com/assets.00/blender-icon-512x419-whopcj5o.png'
+          'https://upload.wikimedia.org/wikipedia/commons/0/0c/Blender_logo_no_text.svg'
       }
     ]
   },
@@ -210,28 +194,22 @@ const skillGroups: SkillGroup[] = [
     iconClassName:
       'bg-amber-500/10 text-amber-600 ring-amber-500/20 dark:text-amber-400',
     technologies: [
-      {
-        name: 'Git',
-        image: 'https://avatars.githubusercontent.com/u/18133?s=200&v=4'
-      },
-      {
-        name: 'Docker',
-        image: 'https://www.svgrepo.com/show/349342/docker.svg'
-      },
-      {
-        name: 'Visual Studio Code',
-        image:
-          'https://store-images.s-microsoft.com/image/apps.16970.13851527096222888.2b60149a-04a5-4578-a6b2-d7b7377332d5.807ee9a5-23e5-4fec-846e-4073ccd4d00b?h=307'
-      },
-      {
-        name: 'Android Studio',
-        image:
-          'https://upload.wikimedia.org/wikipedia/commons/5/51/Android_Studio_Logo_2024.svg'
-      },
-      {
-        name: 'Postman',
-        image: 'https://img.icons8.com/?size=48&id=bpip0gGiBLT1&format=png'
-      }
+      ...SKILL_DEVOPS_NODES?.slice(1)?.map(({ label, icon }) => ({
+        name: label ?? '',
+        image: icon ?? ''
+      })),
+      ...SKILL_DESIGN_NODES?.slice(2, 4)?.map(({ label, icon }) => ({
+        name: label ?? '',
+        image: icon ?? ''
+      })),
+      ...SKILL_DESIGN_NODES?.slice(5, 7)?.map(({ label, icon }) => ({
+        name: label ?? '',
+        image: icon ?? ''
+      })),
+      ...SKILL_DESIGN_NODES?.slice(8)?.map(({ label, icon }) => ({
+        name: label ?? '',
+        image: icon ?? ''
+      }))
     ]
   }
 ]
@@ -488,7 +466,7 @@ export const SectionAbout = () => {
 
                         <div className='min-w-0'>
                           <div className='flex items-center gap-2'>
-                            <span className='text-[10px] font-bold text-zinc-400'>
+                            <span className='text-xs font-bold text-zinc-400'>
                               0{index + 1}
                             </span>
 
@@ -559,13 +537,13 @@ export const SectionAbout = () => {
                                   {group.label}
                                 </h3>
 
-                                <p className='mt-0.5 line-clamp-1 text-[11px] text-zinc-500 dark:text-zinc-400 xl:text-xs'>
+                                <p className='mt-0.5 line-clamp-1 text-xs text-zinc-500 dark:text-zinc-400'>
                                   {group.description}
                                 </p>
                               </div>
                             </div>
 
-                            <span className='shrink-0 rounded-full border border-zinc-200/80 bg-white/60 px-2.5 py-1 text-[10px] font-bold text-zinc-500 backdrop-blur dark:border-white/10 dark:bg-white/5 dark:text-zinc-400'>
+                            <span className='shrink-0 rounded-full border border-zinc-200/80 bg-white/60 px-2.5 py-1 text-xs font-bold text-zinc-500 backdrop-blur dark:border-white/10 dark:bg-white/5 dark:text-zinc-400'>
                               {group.technologies.length}
                             </span>
                           </div>

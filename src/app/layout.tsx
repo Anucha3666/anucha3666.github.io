@@ -1,4 +1,3 @@
-import { Navbar } from '@/components/layouts'
 import type { Metadata } from 'next'
 import { Geist, Geist_Mono } from 'next/font/google'
 import 'react-photo-view/dist/react-photo-view.css'
@@ -27,11 +26,8 @@ export default function RootLayout({
   return (
     <html lang='en' className='dark'>
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased w-screen h-screen overflow-hidden `}>
+        className={`${geistSans.variable} ${geistMono.variable} antialiased app-viewport w-full overflow-hidden`}>
         <div className=' w-full h-full min-h-screen overflow-auto relative '>
-          <div className=' hidden'>
-            <Navbar />
-          </div>
           {children}
         </div>
       </body>

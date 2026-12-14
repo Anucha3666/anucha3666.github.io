@@ -77,7 +77,7 @@ export const StickyScrollCertification: FC<TStickyScrollCertificationProps> = ({
     const container = ref.current
     if (!container) return
 
-    container.addEventListener('scroll', handleScroll)
+    container.addEventListener('scroll', handleScroll, { passive: true })
     // เรียกทันทีเพื่อ set initial state
     handleScroll()
 
@@ -138,9 +138,9 @@ export const StickyScrollCertification: FC<TStickyScrollCertificationProps> = ({
         duration: 0.5,
         ease: 'easeInOut'
       }}
-      className='relative flex h-full justify-center space-x-0 overflow-y-auto rounded-md p-10 gap-0'
+      className='relative flex h-full flex-col justify-center overflow-y-auto rounded-md p-3 sm:p-6 lg:flex-row lg:p-10'
       ref={ref}>
-      <div className='div w-2/3 relative flex items-start px-2'>
+      <div className='relative flex w-full items-start px-1 lg:w-2/3 lg:px-2'>
         <div className='w-full'>
           {/* ลด padding ด้านบนให้น้อยลง */}
           <div className='h-[10vh]' />
@@ -177,6 +177,7 @@ export const StickyScrollCertification: FC<TStickyScrollCertificationProps> = ({
                     className='absolute top-0 right-0 text-white hover:text-blue-500 cursor-pointer hover:scale-105 active:scale-95'>
                     <Tooltip value={item?.link} position='top'>
                       <a
+                        aria-label='Open certificate'
                         href={item.link}
                         target='_blank'
                         rel='noopener noreferrer'>
@@ -240,7 +241,9 @@ export const StickyScrollCertification: FC<TStickyScrollCertificationProps> = ({
 
       <div
         className={cn(
-          'sticky -top-0 hidden h-full w-1/3 lg:block px-3 ',
+          'sticky top-0 order-first z-10 h-[34vh] w-full shrink-0 px-1',
+          'max-lg:bg-[#0b0f1a]',
+          'lg:order-none lg:h-full lg:w-1/3 lg:px-3',
           contentClassName
         )}>
         <div className='w-full h-full flex justify-center items-center'>
