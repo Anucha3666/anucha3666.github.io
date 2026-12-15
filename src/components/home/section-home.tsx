@@ -226,7 +226,7 @@ export const SectionHome = () => {
           'lg:mx-0 lg:items-start lg:text-left'
         )}>
         <div className='mb-4 inline-flex items-center gap-2 rounded-full border border-zinc-200 bg-white/70 px-4 py-2 text-xs font-bold uppercase tracking-[0.18em] text-zinc-600 shadow-sm backdrop-blur-xl dark:border-white/10 dark:bg-white/5 dark:text-zinc-300'>
-          Full-Stack Developer
+          Engineering & Technology Project Professional
         </div>
 
         <div className='flex w-full flex-col items-center lg:items-start'>
@@ -264,19 +264,20 @@ export const SectionHome = () => {
             </div>
           </div>
 
-          <p
-            className={cn(
-              'mt-1 max-w-xl text-pretty',
-              'text-sm leading-7 text-muted-foreground',
-              'sm:text-base md:text-lg',
-              'lg:text-left xl:text-xl xl:leading-8'
-            )}>
-            Full-Stack Developer & UX/UI Designer with{' '}
-            <span className='font-bold text-foreground'>
-              {getExperienceText()}
-            </span>{' '}
-            of experience building useful and modern web applications.
-          </p>
+<p
+  className={cn(
+    'mt-1 max-w-xl text-pretty',
+    'text-sm leading-7 text-muted-foreground',
+    'sm:text-base md:text-lg',
+    'lg:text-left xl:text-xl xl:leading-8'
+  )}>
+  Engineering & Technology Professional with{' '}
+  <span className='font-bold text-foreground'>
+    {getExperienceText()}
+  </span>{' '}
+  of experience developing industrial software, automation systems,
+  and technology solutions that connect engineering and digital innovation.
+</p>
         </div>
 
         {/* CTA */}
