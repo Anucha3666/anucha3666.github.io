@@ -46,14 +46,14 @@ const navItems: NavItem[] = [
 ]
 
 const documents: DocumentItem[] = [
-  {
-    label: 'Resume',
-    image:
-      'https://res.cloudinary.com/dqj0esw62/image/upload/v1757298454/Resume_rjjbme.png',
-    iconClassName: 'text-orange-500',
-    hoverClassName:
-      'hover:border-orange-300 hover:bg-orange-50 hover:text-orange-700 dark:hover:border-orange-400/40 dark:hover:bg-orange-400/10 dark:hover:text-orange-300'
-  },
+  // {
+  //   label: 'Resume',
+  //   image:
+  //     'https://res.cloudinary.com/dqj0esw62/image/upload/v1757298454/Resume_rjjbme.png',
+  //   iconClassName: 'text-orange-500',
+  //   hoverClassName:
+  //     'hover:border-orange-300 hover:bg-orange-50 hover:text-orange-700 dark:hover:border-orange-400/40 dark:hover:bg-orange-400/10 dark:hover:text-orange-300'
+  // },
   {
     label: 'C.V.',
     image:
@@ -290,7 +290,7 @@ export const Navbar = () => {
               </span>
 
               <span className='hidden truncate text-xs font-semibold uppercase tracking-[0.16em] text-zinc-400 min-[450px]:block'>
-                Full-Stack Developer
+                Engineering & Technology
               </span>
             </div>
           </button>
